@@ -1,0 +1,78 @@
+---
+/**
+ * Dấu ấn của trang: bảng nhật ký in dần từng dòng như máy đang ghi.
+ * Dòng "hỏng" đánh dấu ✕ đỏ, dòng "gỡ" đánh dấu ✓ màu nhấn. Không JS hoặc giảm chuyển động: hiện sẵn cả bảng.
+ */
+import { NHAT_KY } from '../data/nhat-ky';
+const KY_HIEU = { lam: '·', hong: '✕', go: '✓' } as const;
+const NHAN = { lam: 'làm', hong: 'hỏng', go: 'gỡ' } as const;
+---
+<figure class="nk" aria-label="Trích nhật ký làm việc">
+  <figcaption class="nk__dau mono">
+    <span>log.md</span>
+    <span class="nk__dem"><span class="nk__den" aria-hidden="true"></span>đang ghi</span>
+  </figcaption>
+  <ol class="nk__ds mono">
+    {NHAT_KY.map((d) => (
+      <li class={`nk__dong nk__dong--${d.loai}`}>
+        <span class="nk__ky" aria-label={NHAN[d.loai]}>{KY_HIEU[d.loai]}</span>
+        <time datetime={d.ngay}>{d.ngay.slice(5).replace('-', '/')}</time>
+        <span class="nk__da">{d.du_an}</span>
+        <span class="nk__nd">{d.noi_dung}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .nk {
+    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--bg-sunk) 85%, transparent);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .nk__dau {
+    display: flex; justify-content: space-between;
+    padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--line);
+    color: var(--ink-dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .nk__dem { display: inline-flex; align-items: center; gap: 0.45em; }
+  .nk__den { width: 7px; height: 7px; border-radius: 50%; background: var(--loi); animation: nhay 1.4s steps(2) infinite; }
+  @keyframes nhay { 50% { opacity: 0.2; } }
+
+  .nk__ds { list-style: none; padding: 0.7rem 0; margin: 0; font-size: 0.78rem; line-height: 1.5; }
+  .nk__dong {
+    display: grid; grid-template-columns: 1.2em 3.4em 7.5em 1fr; gap: 0.5em;
+    padding: 0.32rem 0.9rem; color: var(--ink-dim);
+  }
+  .nk__ky { text-align: center; }
+  .nk__da { color: var(--ink); }
+  .nk__dong--hong .nk__ky { color: var(--loi); }
+  .nk__dong--hong .nk__nd { color: var(--ink); }
+  .nk__dong--go .nk__ky { color: var(--accent); }
+  .nk__dong--go { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+  /* In dần từng dòng khi đã có JS */
+  :global(html:not(.no-js)) .nk__dong { opacity: 0; transform: translateX(-6px); }
+  :global(html:not(.no-js)) .nk.dang-in .nk__dong {
+    animation: in-dong 0.4s ease forwards;
+    animation-delay: calc(var(--i) * 0.45s + 0.3s);
+  }
+  @keyframes in-dong { to { opacity: 1; transform: none; } }
+
+  @media (max-width: 640px) {
+    .nk__dong { grid-template-columns: 1.2em 3.4em 1fr; }
+    .nk__da { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) .nk__dong { opacity: 1 !important; transform: none !important; }
+    .nk__den { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.nk').forEach((nk) => {
+    nk.querySelectorAll<HTMLElement>('.nk__dong').forEach((d, i) => d.style.setProperty('--i', String(i)));
+    nk.classList.add('dang-in');
+  });
+</script>

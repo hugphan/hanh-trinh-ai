@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import { coThatBai, nhanTrangThai, thangVN, type DuAn } from '../lib/du-an';
+
+interface Props { duAn: DuAn; lon?: boolean }
+const { duAn, lon = false } = Astro.props;
+const d = duAn.data;
+const soSuCo = d.su_co.length;
+---
+<a
+  href={`/du-an/${duAn.id}/`}
+  class:list={['the', { 'the--lon': lon }]}
+  data-nghieng
+  data-nay
+  data-trang-thai={d.trang_thai}
+  data-chu-de={d.chu_de.join(' ')}
+>
+  <div class="the__anh">
+    {d.anh_bia ? (
+      <Image src={d.anh_bia} alt="" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 50vw" />
+    ) : (
+      <div class="the__trong" aria-hidden="true">
+        <span>{d.so_hieu ?? '··'}</span>
+      </div>
+    )}
+  </div>
+  <div class="the__than">
+    <p class="the__meta mono">
+      {d.so_hieu && <span>Dự án {d.so_hieu}</span>}
+      <span>{thangVN(d.bat_dau)}</span>
+      <span class={`the__tt the__tt--${d.trang_thai}`}>{nhanTrangThai(d.trang_thai)}</span>
+    </p>
+    <h3 class="the__ten">{d.ten}</h3>
+    <p class="the__mo-ta">{d.mo_ta}</p>
+    {coThatBai(duAn) && (
+      <p class="the__hong mono">✕ {soSuCo} lần hỏng, đã gỡ</p>
+    )}
+  </div>
+</a>
+
+<style>
+  .the {
+    display: flex; flex-direction: column; height: 100%;
+    background: var(--bg-raised); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.4s ease;
+  }
+  .the:hover, .the:focus-visible { border-color: var(--accent); }
+  .the__anh { aspect-ratio: 16 / 9; background: var(--bg-sunk); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .the__anh :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .the:hover .the__anh :global(img) { transform: scale(1.04); }
+  .the__trong {
+    height: 100%; display: grid; place-items: center;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .the__trong span { font-family: var(--font-display); font-weight: 800; font-size: 4rem; color: var(--line-strong); }
+  .the__than { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+  .the__meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; color: var(--ink-dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .the__tt { color: var(--ink); }
+  .the__tt--dang-lam::before, .the__tt--dang-dung::before { content: '● '; color: var(--accent); }
+  .the__ten { font-size: var(--step-2); }
+  .the__mo-ta { color: var(--ink-dim); font-size: 0.95rem; }
+  .the__hong { margin-top: auto; padding-top: 0.4rem; color: var(--loi); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .the--lon { display: grid; grid-template-columns: 1.3fr 1fr; }
+  .the--lon .the__anh { aspect-ratio: auto; min-height: 320px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .the--lon .the__than { padding: 2rem; justify-content: center; }
+  .the--lon .the__ten { font-size: var(--step-3); }
+  @media (max-width: 760px) {
+    .the--lon { display: flex; }
+    .the--lon .the__anh { min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line); }
+    .the--lon .the__than { padding: 1.2rem; }
+  }
+</style>

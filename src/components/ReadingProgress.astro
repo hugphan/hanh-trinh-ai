@@ -1,0 +1,15 @@
+<div class="tien-do" aria-hidden="true"><span></span></div>
+<style>
+  .tien-do { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30; pointer-events: none; }
+  .tien-do span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+</style>
+<script>
+  const thanh = document.querySelector<HTMLElement>('.tien-do span');
+  const capNhat = () => {
+    const h = document.documentElement;
+    const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    thanh?.style.setProperty('--p', p.toFixed(4));
+  };
+  addEventListener('scroll', capNhat, { passive: true });
+  capNhat();
+</script>

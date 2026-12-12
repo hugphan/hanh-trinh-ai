@@ -1,0 +1,82 @@
+---
+/**
+ * Món đặc sản bài Thư viện sách: ô tìm trên 200 cuốn mẫu.
+ * Cả 200 cuốn render sẵn thành <details> (không JS vẫn đọc được 20 cuốn đầu và mở tóm tắt).
+ * JS chỉ ẩn/hiện và xếp lại theo timSach, dữ liệu đọc ngược từ DOM nên không tải JSON lần hai.
+ */
+import duLieu from '../../data/dac-san/thu-vien.json';
+import { NHOM, type Sach } from '../../lib/dac-san/thu-vien';
+const ds = duLieu as Sach[];
+const HIEN_SAN = 20;
+---
+<div class="ts">
+  <label class="ts__nhan mono" for="ts-o">Tìm theo tên sách hoặc tác giả</label>
+  <input id="ts-o" class="ts__o" type="search" autocomplete="off" spellcheck="false"
+    placeholder="vd: de men, Tolkien, Pushkin…" />
+  <p class="ts__dem mono" aria-live="polite">{HIEN_SAN} / {ds.length} cuốn</p>
+  <ol class="ts__ds">
+    {ds.map((x, i) => (
+      <li data-t={x.t} data-a={x.a} hidden={i >= HIEN_SAN}>
+        <details>
+          <summary>
+            <span class="ts__ten">{x.t}</span>
+            <span class="ts__tg">{x.a}</span>
+          </summary>
+          <p class="ts__mo mono">{NHOM[x.g] ?? x.g}{x.n && ` · ${x.n}`}</p>
+          <p class="ts__tt">{x.s}</p>
+        </details>
+      </li>
+    ))}
+  </ol>
+  <p class="ts__trong" hidden>Không thấy cuốn nào. Thử gõ tên tác giả, hoặc bỏ bớt chữ.</p>
+</div>
+
+<style>
+  .ts__nhan { display: block; color: var(--ink-dim); font-size: var(--step--1); margin-bottom: 0.4rem; }
+  .ts__o {
+    width: 100%; font: inherit; font-size: var(--step-1); color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.6rem 0.8rem;
+  }
+  .ts__o::placeholder { color: var(--ink-dim); opacity: 0.7; }
+  .ts__o:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+  .ts__dem { color: var(--ink-dim); font-size: var(--step--1); margin: 0.6rem 0; }
+  .ts__ds { list-style: none; padding: 0; margin: 0; max-height: 30rem; overflow-y: auto; border-top: 1px solid var(--line); }
+  .ts__ds li { border-bottom: 1px solid var(--line); }
+  summary {
+    cursor: pointer; padding: 0.65rem 0.2rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem;
+    align-items: baseline; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '+'; font-family: var(--font-mono); color: var(--accent); width: 1ch; }
+  details[open] summary::before { content: '−'; }
+  summary:hover .ts__ten { color: var(--accent); }
+  .ts__ten { font-weight: 600; }
+  .ts__tg { color: var(--ink-dim); font-size: 0.92em; }
+  .ts__mo { color: var(--accent); font-size: var(--step--1); padding-left: 1.8ch; }
+  .ts__tt { padding: 0.3rem 0.2rem 0.9rem 1.8ch; color: var(--ink); max-width: 60ch; }
+  .ts__trong { padding: 1rem 0; color: var(--ink-dim); }
+</style>
+
+<script>
+  import { timSach, type Sach } from '../../lib/dac-san/thu-vien';
+  document.querySelectorAll<HTMLElement>('.ts').forEach((khoi) => {
+    const o = khoi.querySelector<HTMLInputElement>('.ts__o')!;
+    const ol = khoi.querySelector<HTMLOListElement>('.ts__ds')!;
+    const dem = khoi.querySelector<HTMLElement>('.ts__dem')!;
+    const trong = khoi.querySelector<HTMLElement>('.ts__trong')!;
+    const muc = [...ol.querySelectorAll<HTMLLIElement>('li')];
+    const ds: Sach[] = muc.map((li) => ({ t: li.dataset.t!, a: li.dataset.a!, g: '', n: '', s: '' }));
+    const viTri = new Map(ds.map((x, i) => [x, i]));
+    o.addEventListener('input', () => {
+      const kq = timSach(ds, o.value);
+      muc.forEach((li) => (li.hidden = true));
+      kq.forEach((x) => {
+        const li = muc[viTri.get(x)!];
+        li.hidden = false;
+        ol.appendChild(li); // xếp theo thứ tự khớp
+      });
+      trong.hidden = kq.length > 0;
+      dem.textContent = `${kq.length} / ${ds.length} cuốn`;
+    });
+  });
+</script>

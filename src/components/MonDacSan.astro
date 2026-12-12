@@ -1,0 +1,22 @@
+---
+/** Khung "món đặc sản": khối tương tác riêng của mỗi dự án. ghi_chu là dòng nhỏ ở chân khối (nguồn dữ liệu...). */
+interface Props { tieu_de?: string; huong_dan: string; ghi_chu?: string }
+const { tieu_de = 'Thử luôn', huong_dan, ghi_chu } = Astro.props;
+---
+<section class="mds" aria-label={tieu_de}>
+  <header class="mds__dau">
+    <span class="mono mds__nhan">▸ {tieu_de}</span>
+    <p class="mds__hd">{huong_dan}</p>
+  </header>
+  <div class="mds__than"><slot /></div>
+  {ghi_chu && <p class="mono mds__chan">{ghi_chu}</p>}
+</section>
+
+<style>
+  .mds { border: 1px solid var(--accent); margin-block: 3rem; background: var(--bg-sunk); }
+  .mds__dau { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--line-strong); display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; }
+  .mds__nhan { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+  .mds__hd { color: var(--ink-dim); font-size: 0.95rem; }
+  .mds__than { padding: 1.2rem; min-height: 12rem; }
+  .mds__chan { padding: 0.6rem 1.2rem; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: var(--step--1); }
+</style>

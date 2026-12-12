@@ -1,0 +1,108 @@
+---
+ten: Bảng điều khiển cho chiếc máy chủ tự dựng
+so_hieu: "08"
+mo_ta: Biến chiếc máy cấu hình cao ở công ty thành máy chủ riêng chạy cả ngày lẫn đêm, trông nó từ điện thoại ở đâu cũng được.
+trang_thai: dang-dung
+chu_de: [ai-tu-host, cong-cu-ca-nhan]
+bat_dau: 2026-11
+con_so:
+  - { gia_tri: "5", nhan: "dịch vụ theo dõi" }
+  - { gia_tri: "17s → 0,1s", nhan: "thời gian tải trang" }
+  - { gia_tri: "4 giây", nhan: "một lần cập nhật" }
+cong_cu: [Tailscale, SSH, Python, FastAPI, HTML, Windows Task Scheduler, Claude Code, Codex]
+su_co:
+  - tieu_de: Trang đơ 17 giây mỗi lần mở
+    hien_tuong: Bản đầu tiên chạy đúng hết, chỉ trừ một điều. Mở trang lên là màn hình trống, chờ chừng 17 giây mới hiện đèn xanh đỏ. Mà trang lại tự làm mới bốn giây một lần, tức là lần này chưa trả lời xong thì lần sau đã tới.
+    nguyen_nhan: Muốn biết một dịch vụ có đang chạy không, chương trình phải tìm nó trong danh sách mọi chương trình đang mở trên máy, mà máy Windows lúc nào cũng có vài trăm cái. Với từng cái, nó hỏi Windows xem chương trình này được mở bằng câu lệnh nào, để nhận ra đâu là dịch vụ của mình. Câu hỏi đó chậm. Tệ hơn, cứ mỗi lần làm mới là nó hỏi lại từ đầu cả vài trăm cái, dù gần như chẳng cái nào thay đổi.
+    cach_go: Ghi nhớ câu trả lời. Mỗi chương trình đang chạy có một mã số riêng, nên hỏi một lần rồi ghi lại theo mã số đó, lần sau chỉ hỏi những chương trình mới xuất hiện. Từ 17 giây còn 0,1 giây. Lúc đầu mình đoán lỗi nằm ở phần web, phải đo từng bước mới thấy thủ phạm thật.
+    noi_bat: true
+  - tieu_de: Bấm nút trên trang thì dịch vụ đứng hình
+    hien_tuong: Bấm Bật hay Khởi động lại trên trang, nút báo đã chạy nhưng dịch vụ không lên. Vào máy xem thì thấy tác vụ cứ ở trạng thái "đang chạy" mãi mà chẳng làm gì.
+    nguyen_nhan: Mỗi dịch vụ được Windows chạy ngầm bằng Task Scheduler, một công cụ có sẵn để hẹn máy tự chạy việc. Ở bản đầu, lệnh khởi chạy đi vòng qua một cửa sổ dòng lệnh trung gian cho tiện ghi nhật ký ra file. Khi lệnh được gọi từ trang web, cửa sổ trung gian đó bị kẹt và giữ cả tác vụ lại, chờ mãi không xong.
+    cach_go: Bỏ lớp trung gian, cho dịch vụ ghi nhật ký theo cách cũ. Lỗi này không hiện ra lúc đọc code, cũng không hiện ra khi chạy tay, chỉ lộ ra khi bấm nút thật trên dịch vụ thật. Từ đó nút nào mình cũng bấm thử trên máy thật rồi mới coi là xong.
+anh_bia: ../../assets/du-an/bang-dieu-khien/bang-dieu-khien.webp
+ten_app: "Máy chủ"
+giao_dien:
+  nen: "#f4f5f7"
+  nen_noi: "#ffffff"
+  nen_chim: "#e9ebef"
+  net: "#e3e5e9"
+  net_dam: "#c4c8cf"
+  chu: "#16181d"
+  chu_phu: "#4b5563"
+  nhan: "#1d4ed8"
+  chu_tren_nhan: "#ffffff"
+  loi: "#b91c1c"
+  font_tieu_de: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+  font_than: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+  kieu_tieu_de: "none"
+  do_dam_tieu_de: "700"
+dac_san:
+  ten: BangDieuKhien
+  huong_dan: "Bấm Bật, Tắt hoặc Khởi động lại để xem đèn đổi màu. Ô card đồ hoạ tự nhảy số bốn giây một lần như trang thật."
+  ghi_chu: "Bảng giả lập trên trình duyệt. Trang thật chỉ mở được trong mạng riêng của mình."
+thu_tu: 4
+nhap: true
+---
+
+## Vì sao làm
+
+Ở công ty mình có một máy tính cấu hình cao: chip i9, 64 GB RAM, card đồ hoạ 16 GB. Nó gánh được những việc nặng như tạo video bằng AI hay chạy mô hình AI ngay trên máy, khỏi thuê dịch vụ bên ngoài. Có điều mình chỉ ngồi trước nó vào giờ làm. Tối về nhà, hay những hôm không lên công ty, cả cỗ máy nằm im, phí.
+
+Thế là mình biến nó thành máy chủ riêng. Các dự án nhỏ mình tự làm (web thư viện sách, web theo dõi hồ sơ xin việc) chạy trên đó, mô hình AI Qwen chạy trên đó, công cụ tạo video cũng vậy. Mỗi thứ là một dịch vụ chạy ngầm, máy bật là tự lên.
+
+Rắc rối mới xuất hiện ngay: mình không ngồi trước máy, nên một dịch vụ chết là mình không biết, tới lúc cần dùng mới phát hiện. Muốn khởi động lại thì phải điều khiển máy từ xa, đăng nhập, mò đúng chỗ. Cầm điện thoại thì gần như chịu.
+
+## Kết nối từ xa
+
+Trước cả bảng điều khiển là một câu hỏi cơ bản hơn: ngồi ở nhà thì làm sao chạm tới chiếc máy ở công ty, mà không mở cửa cho cả internet vào?
+
+Mình dùng **Tailscale**. Hiểu đơn giản, nó nối các máy của mình (máy chủ, MacBook, điện thoại) thành một mạng riêng, như thể chúng cùng bắt một cục wifi dù mỗi máy một nơi. Chỉ những máy đăng nhập tài khoản của mình mới thấy nhau. Không phải mở cổng trên router công ty, không cần thuê địa chỉ IP cố định.
+
+Trên mạng riêng đó có hai đường vào máy chủ:
+
+- **SSH**, cho lúc ngồi máy tính: từ MacBook gõ một lệnh là vào được cửa sổ dòng lệnh của máy chủ, đẩy file sang, chạy việc nặng, kéo kết quả về. Claude cũng đi đường này mỗi khi cần chạy gì trên máy chủ. Đăng nhập bằng khoá chứ không bằng mật khẩu.
+- **Trang web**, cho lúc chỉ cầm điện thoại: chính là bảng điều khiển trong bài này.
+
+Tường lửa trên máy chủ chỉ nhận kết nối đến từ mạng Tailscale. Người ngoài, kể cả người dùng chung mạng nội bộ công ty, không vào được.
+
+## Bài toán
+
+Mình muốn một trang web duy nhất, mở trên điện thoại là thấy ngay:
+
+1. **Dịch vụ nào đang chạy**, dịch vụ nào chết, mỗi cái một cái đèn xanh, vàng, đỏ.
+2. **Bật, tắt, khởi động lại** bằng một nút bấm, xem được 50 dòng nhật ký cuối khi có lỗi.
+3. **Sức khoẻ máy**: CPU, RAM, card đồ hoạ nóng bao nhiêu, ổ đĩa còn trống bao nhiêu.
+4. **Ai đang giữ card đồ hoạ**: tạo video và Qwen dùng chung một card, nên phải biết bên nào đang chiếm để khỏi dẫm chân nhau.
+
+Không làm đăng nhập, vì trang chỉ mở được trong mạng Tailscale ở trên. Nếu sau này cho người khác vào mạng đó thì mới thêm mật khẩu.
+
+<HongODau />
+
+## Đã làm thế nào
+
+Phần máy là một chương trình Python nhỏ chạy trên máy chủ, cứ bốn giây hỏi Windows tình trạng từng dịch vụ một lần. Phần người xem là một trang web tự cập nhật theo, không cần bấm tải lại.
+
+Claude viết bản đầu trong một buổi, thử thật trên điện thoại. Hai ngày sau Codex sắp lại giao diện cho gọn. Còn mình đóng vai người dùng khó tính: chỉ ra chỗ nào khó nhìn, chỗ nào thừa chữ.
+
+## Kết quả
+
+Giờ mình có một bảng điều khiển luôn online. Ở nhà, ngoài quán hay đang đi đường, mở điện thoại là thấy:
+
+- dịch vụ nào đang chạy, dịch vụ nào đang tắt hoặc lỗi;
+- mỗi dịch vụ đang ngốn bao nhiêu RAM, chạy được bao lâu rồi;
+- máy nóng bao nhiêu, RAM, card đồ hoạ và ổ đĩa còn bao nhiêu;
+- card đồ hoạ đang thuộc về công cụ tạo video hay Qwen.
+
+Dịch vụ nào đỏ thì bấm một nút, vài giây sau xanh lại. Có lỗi thì xem 50 dòng nhật ký cuối ngay trên điện thoại. Hiện bảng trông năm dịch vụ, cộng phần Qwen và khoá card đồ hoạ.
+
+Chiếc máy trước kia chỉ có ích tám tiếng một ngày, giờ chạy cả ngày lẫn đêm, và lúc nào mình cũng biết nó đang làm gì.
+
+Thứ mình thích nhất lại là con số nhỏ nhất: trang mở ra mất 0,1 giây. Bản đầu mất 17 giây.
+
+## Bài học
+
+- **Gọn quan trọng hơn đủ.** Bản sau bỏ bớt mô tả, gom sức khoẻ máy về một hàng bảy ô. Ít chữ hơn mà nhìn nhanh hơn.
+- **Chậm thì đo trước, sửa sau.** Trang đơ 17 giây không phải do phần web. Đo từng bước mới thấy thủ phạm là một bước đọc lặp đi lặp lại.
+- **Nút bấm phải được bấm thử thật.** Lỗi tác vụ treo không hiện ra lúc đọc code, chỉ lộ ra khi chạy thật trên dịch vụ thật.
+- **Mạng riêng trước, tiện lợi sau.** Trang không có mật khẩu mà có nút tắt dịch vụ, nên nó chỉ được phép sống trong mạng Tailscale. Đó là hàng rào duy nhất, và mình không bao giờ mở nó ra ngoài.

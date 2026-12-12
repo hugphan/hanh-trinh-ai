@@ -1,0 +1,197 @@
+---
+/**
+ * Món đặc sản bài Cửa sổ AI: mô phỏng tab dự án + Grid/Focus. Không JS thì đứng yên ở dự án đầu, chế độ Focus.
+ * Vị trí các cửa sổ tính bằng boCuc() (src/lib/dac-san/bo-cuc.ts, có test).
+ */
+import { boCuc } from '../../lib/dac-san/bo-cuc';
+
+interface CuaSoMau { ten: string; dong: number[]; dangChay?: boolean }
+interface DuAnMau { ten: string; cuaSo: CuaSoMau[] }
+
+const DU_AN: DuAnMau[] = [
+  {
+    ten: '11.Hanh-Trinh-AI',
+    cuaSo: [
+      { ten: 'Claude', dong: [92, 70, 84, 40] },
+      { ten: 'Codex', dong: [60, 88, 75, 66] },
+      { ten: 'Antigravity', dong: [80, 55, 90, 35], dangChay: true },
+      { ten: 'Claude 2', dong: [70, 85, 50, 78] },
+    ],
+  },
+  {
+    ten: '07.Thu-Vien-Sach',
+    cuaSo: [
+      { ten: 'Claude', dong: [85, 62, 90, 48] },
+      { ten: 'Codex', dong: [72, 94, 58, 74] },
+    ],
+  },
+  {
+    ten: '08.May-Chu-AI',
+    cuaSo: [
+      { ten: 'Codex', dong: [78, 64, 88, 52], dangChay: true },
+      { ten: 'Antigravity', dong: [90, 45, 76, 68] },
+      { ten: 'Claude', dong: [65, 82, 54, 86] },
+    ],
+  },
+  {
+    ten: 'Claude Project',
+    cuaSo: [
+      { ten: 'Claude', dong: [88, 74, 62, 50] },
+      { ten: 'Gemini', dong: [66, 84, 78, 42] },
+    ],
+  },
+  {
+    ten: 'Chưa rõ',
+    cuaSo: [
+      { ten: 'Claude', dong: [76, 58, 82, 46] },
+    ],
+  },
+];
+
+const tongCuaSo = DU_AN.reduce((s, d) => s + d.cuaSo.length, 0);
+const boCucDau = DU_AN.map((d) => boCuc('focus', d.cuaSo.length, 0));
+---
+<div class="lcs">
+  <div class="lcs__nut" role="group" aria-label="Chế độ xếp cửa sổ">
+    <button type="button" data-che-do="grid" aria-pressed="false">Grid</button>
+    <button type="button" data-che-do="focus" aria-pressed="true">Focus</button>
+  </div>
+  <div class="lcs__man" aria-label="Màn hình mô phỏng">
+    <div class="lcs__thanh mono" aria-hidden="true">
+      <span>AI Window Hub</span>
+      <span class="lcs__tong">{tongCuaSo} cửa sổ · {DU_AN.length} dự án</span>
+    </div>
+    <div class="lcs__tabs" role="tablist" aria-label="Chọn dự án">
+      {DU_AN.map((da, p) => {
+        const coDangChay = da.cuaSo.some((c) => c.dangChay);
+        return (
+          <button
+            type="button"
+            class="lcs__tab mono"
+            role="tab"
+            data-du-an={p}
+            aria-selected={p === 0 ? 'true' : 'false'}
+          >
+            {coDangChay && <i class="lcs__cham" aria-hidden="true"></i>}
+            <span>{da.ten}</span>
+            <em class="lcs__dem">{da.cuaSo.length}</em>
+          </button>
+        );
+      })}
+    </div>
+    {DU_AN.map((da, p) => (
+      <div class="lcs__vung" role="tabpanel" data-du-an-vung={p} hidden={p !== 0}>
+        {da.cuaSo.map((c, i) => (
+          <button type="button" class="lcs__cs" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-label={`Chọn cửa sổ ${c.ten} trong ${da.ten}`}
+            style={`left:${boCucDau[p][i].x}%;top:${boCucDau[p][i].y}%;width:${boCucDau[p][i].w}%;height:${boCucDau[p][i].h}%`}>
+            <span class="lcs__dau mono">
+              <i></i><i></i><i></i>
+              <span>{c.ten}</span>
+              {c.dangChay && <span class="lcs__chay" title="Đang chạy" aria-hidden="true"></span>}
+            </span>
+            <span class="lcs__than" aria-hidden="true">
+              {c.dong.map((w) => <span class="lcs__dong" style={`width:${w}%`}></span>)}
+            </span>
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .lcs__nut { display: flex; gap: 0.4rem; margin-bottom: 0.8rem; }
+  .lcs__nut button {
+    font: inherit; font-size: 0.92rem; color: var(--ink-dim); background: transparent; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.4rem 0.9rem;
+  }
+  .lcs__nut button[aria-pressed='true'] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .lcs__man { border: 1px solid var(--line-strong); background: var(--bg); }
+  .lcs__thanh {
+    display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; color: var(--ink-dim); padding: 0.35rem 0.65rem; border-bottom: 1px solid var(--line);
+  }
+  .lcs__tong { opacity: 0.8; }
+  .lcs__tabs {
+    display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.45rem 0.65rem;
+    border-bottom: 1px solid var(--line); background: var(--bg-sunk);
+  }
+  .lcs__tab {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.72rem; color: var(--ink-dim); background: var(--bg-raised); cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.28rem 0.6rem;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .lcs__tab:hover { color: var(--ink); border-color: var(--ink-dim); }
+  .lcs__tab[aria-selected='true'] {
+    color: var(--accent-ink); background: var(--accent); border-color: var(--accent);
+  }
+  .lcs__dem {
+    font-style: normal; font-size: 0.66rem; opacity: 0.75;
+    padding-left: 0.15rem;
+  }
+  .lcs__tab[aria-selected='true'] .lcs__dem { opacity: 0.9; }
+  .lcs__cham {
+    width: 6px; height: 6px; border-radius: 50%; background: #30d158; flex: none;
+  }
+  .lcs__tab[aria-selected='true'] .lcs__cham { box-shadow: 0 0 0 1px var(--accent-ink); }
+  .lcs__vung { position: relative; aspect-ratio: 16 / 9; margin: 6px; }
+  .lcs__vung[hidden] { display: none; }
+  .lcs__cs {
+    position: absolute; padding: 3px; background: none; border: 0; cursor: pointer; text-align: left;
+    transition: left 0.35s var(--ease-nay), top 0.35s var(--ease-nay), width 0.35s var(--ease-nay), height 0.35s var(--ease-nay);
+  }
+  .lcs__cs > span { display: block; }
+  .lcs__dau {
+    display: flex !important; align-items: center; gap: 4px; font-size: 0.66rem; color: var(--ink);
+    background: var(--bg-raised); border: 1px solid var(--line-strong); border-bottom: 0; padding: 3px 6px;
+    white-space: nowrap; overflow: hidden;
+  }
+  .lcs__dau i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); flex: none; }
+  .lcs__chay {
+    width: 6px; height: 6px; border-radius: 50%; background: #30d158; margin-left: auto; flex: none;
+  }
+  .lcs__than {
+    height: calc(100% - 1.3rem); background: var(--bg-sunk); border: 1px solid var(--line-strong);
+    padding: 8%; overflow: hidden; display: flex !important; flex-direction: column; gap: 9%;
+  }
+  .lcs__dong { display: block; height: 6px; background: var(--line-strong); flex: none; }
+  .lcs__cs[aria-pressed='true'] .lcs__dau, .lcs__cs[aria-pressed='true'] .lcs__than { border-color: var(--accent); }
+  .lcs__cs[aria-pressed='true'] .lcs__dau { color: var(--accent); }
+  .lcs__cs:hover .lcs__than { border-color: var(--ink-dim); }
+  @media (prefers-reduced-motion: reduce) { .lcs__cs, .lcs__tab { transition: none; } }
+</style>
+
+<script>
+  import { boCuc } from '../../lib/dac-san/bo-cuc';
+  document.querySelectorAll<HTMLElement>('.lcs').forEach((khoi) => {
+    const nut = [...khoi.querySelectorAll<HTMLButtonElement>('[data-che-do]')];
+    const tabs = [...khoi.querySelectorAll<HTMLButtonElement>('[data-du-an]')];
+    const vungs = [...khoi.querySelectorAll<HTMLElement>('[data-du-an-vung]')];
+    let cheDo: 'grid' | 'focus' = 'focus';
+    let duAn = 0;
+    const chonTheoDuAn = vungs.map(() => 0);
+
+    const ve = () => {
+      tabs.forEach((t, idx) => t.setAttribute('aria-selected', String(idx === duAn)));
+      vungs.forEach((v, idx) => { v.hidden = idx !== duAn; });
+      const cs = [...vungs[duAn].querySelectorAll<HTMLButtonElement>('.lcs__cs')];
+      const chon = chonTheoDuAn[duAn];
+      boCuc(cheDo, cs.length, chon).forEach((k, i) => {
+        Object.assign(cs[i].style, { left: `${k.x}%`, top: `${k.y}%`, width: `${k.w}%`, height: `${k.h}%` });
+        cs[i].setAttribute('aria-pressed', String(cheDo === 'focus' && i === chon));
+      });
+      nut.forEach((n) => n.setAttribute('aria-pressed', String(n.dataset.cheDo === cheDo)));
+    };
+
+    nut.forEach((n) => n.addEventListener('click', () => { cheDo = n.dataset.cheDo as 'grid' | 'focus'; ve(); }));
+    tabs.forEach((t, idx) => t.addEventListener('click', () => { duAn = idx; ve(); }));
+    // Như app thật: bấm một ô (kể cả ở Grid) thì sang Focus với ô đó
+    vungs.forEach((v, p) => {
+      v.querySelectorAll<HTMLButtonElement>('.lcs__cs').forEach((c, i) => {
+        c.addEventListener('click', () => { chonTheoDuAn[p] = i; cheDo = 'focus'; ve(); });
+      });
+    });
+  });
+</script>

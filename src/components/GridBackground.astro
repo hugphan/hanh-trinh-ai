@@ -1,0 +1,64 @@
+---
+/** Lưới bản vẽ kỹ thuật: ô nhỏ mờ + ô lớn đậm hơn, có "kính lúp" sáng nhẹ đi theo chuột. */
+---
+<div class="luoi" aria-hidden="true"></div>
+
+<style>
+  .luoi {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      linear-gradient(color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 40%, transparent 100%);
+  }
+  /* Quầng sáng theo chuột */
+  .luoi::before,
+  .luoi::after {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .luoi.dang-soi::before,
+  .luoi.dang-soi::after { opacity: 1; }
+  .luoi::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(180px circle at var(--mx, 70%) var(--my, 30%),
+      rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025) 45%, transparent 100%);
+  }
+  /* Đường lưới dưới chuột sáng lên, như soi kính lúp */
+  .luoi::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.2) 1px, transparent 1px),
+      linear-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.1) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(140px circle at var(--mx, 70%) var(--my, 30%), #000 0%, rgb(0 0 0 / 0.35) 50%, transparent 100%);
+  }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('.luoi').forEach((luoi) => {
+    const vung = luoi.parentElement!;
+    vung.addEventListener('pointermove', (e) => {
+      if (reduce.matches) return;
+      const r = vung.getBoundingClientRect();
+      luoi.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      luoi.style.setProperty('--my', `${e.clientY - r.top}px`);
+      luoi.classList.add('dang-soi');
+    });
+    vung.addEventListener('pointerleave', () => luoi.classList.remove('dang-soi'));
+  });
+</script>

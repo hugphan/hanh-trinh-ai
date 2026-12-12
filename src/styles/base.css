@@ -1,0 +1,95 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img, video, svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--tieu-de-dam, 800);
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-transform: var(--tieu-de-hoa, uppercase);
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+}
+
+.wrap { width: min(100% - 2 * var(--space), var(--wrap)); margin-inline: auto; }
+
+/* Link: gạch chân chạy từ trái sang khi rê chuột hoặc focus bằng bàn phím */
+a { color: inherit; text-decoration: none; }
+.link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+  transition: background-size 0.25s ease;
+  padding-bottom: 1px;
+}
+.link:hover, .link:focus-visible { background-size: 100% 1px; }
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* Nút chính: khối đặc màu nhấn, góc vuông như nhãn dán trên bản vẽ */
+.nut {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  font-family: var(--font-mono); font-weight: 700; font-size: var(--step--1);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 0.9em 1.3em; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink);
+  border-radius: var(--radius); cursor: pointer;
+}
+.nut--vien { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+
+/* Các hành vi do phan-hoi.ts gắn vào */
+[data-nay] { transition: transform 0.35s var(--ease-nay); }
+[data-nay]:active { transform: scale(0.96); }
+[data-nghieng] { transition: transform 0.4s ease; transform-style: preserve-3d; will-change: transform; }
+[data-hien-dan] { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+[data-hien-dan].da-hien { opacity: 1; transform: none; }
+.no-js [data-hien-dan] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-hien-dan] { opacity: 1; transform: none; }
+  [data-nghieng] { transform: none !important; }
+}
+
+/* Món đặc sản có tab: tắt JS thì bỏ thanh tab, xếp mọi panel dọc */
+.no-js [role='tablist'] { display: none; }
+.no-js [role='tabpanel'][hidden] { display: block; margin-top: 1.5rem; }
+
+/* Hộp phóng ảnh (src/scripts/khung-xem.ts) */
+.phong-anh { max-width: min(96vw, 1800px); max-height: 94vh; padding: 0; border: 1px solid var(--line-strong); background: var(--bg-sunk); color: var(--ink); }
+.phong-anh::backdrop { background: rgb(0 0 0 / 0.78); }
+.phong-anh img { display: block; max-width: 100%; max-height: calc(94vh - 2.6rem); width: auto; height: auto; margin-inline: auto; }
+.phong-anh__dong { display: block; margin-left: auto; padding: 0.55rem 0.9rem; font-size: var(--step--1); background: none; border: 0; color: var(--ink); cursor: pointer; }
+.phong-anh__dong:hover, .phong-anh__dong:focus-visible { color: var(--accent); }

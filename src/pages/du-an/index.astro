@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { layDuAn } from '../../lib/lay-du-an';
+import { nhanTrangThai, type ChuDe, type TrangThai } from '../../lib/du-an';
+import { CHU_DE, TRANG_THAI } from '../../lib/schema';
+
+const ds = await layDuAn();
+const NHAN_CHU_DE: Record<ChuDe, string> = {
+  'tu-dong-hoa': 'Tự động hoá',
+  video: 'Video',
+  'ai-tu-host': 'AI chạy tại nhà',
+  'cong-cu-ca-nhan': 'Công cụ cá nhân',
+  'giao-duc': 'Giáo dục',
+};
+// Chỉ hiện nút lọc cho giá trị thật sự có bài
+const coTrangThai = TRANG_THAI.filter((t) => ds.some((d) => d.data.trang_thai === t));
+const coChuDe = CHU_DE.filter((c) => ds.some((d) => d.data.chu_de.includes(c)));
+---
+<Base title="Tất cả dự án" description="Danh sách các sản phẩm AI Hùng đã tự làm, lọc theo trạng thái và chủ đề.">
+  <section class="wrap trang">
+    <header class="trang__dau">
+      <p class="mono trang__nho">{ds.length} dự án</p>
+      <h1>Tất cả dự án</h1>
+    </header>
+
+    <div class="loc" role="group" aria-label="Lọc dự án">
+      <div class="loc__nhom">
+        <span class="mono loc__nhan">Trạng thái</span>
+        <button type="button" class="loc__nut" data-loc="trang-thai" data-gia-tri="" aria-pressed="true" data-nay>Tất cả</button>
+        {coTrangThai.map((t: TrangThai) => (
+          <button type="button" class="loc__nut" data-loc="trang-thai" data-gia-tri={t} aria-pressed="false" data-nay>{nhanTrangThai(t)}</button>
+        ))}
+      </div>
+      <div class="loc__nhom">
+        <span class="mono loc__nhan">Chủ đề</span>
+        <button type="button" class="loc__nut" data-loc="chu-de" data-gia-tri="" aria-pressed="true" data-nay>Tất cả</button>
+        {coChuDe.map((c) => (
+          <button type="button" class="loc__nut" data-loc="chu-de" data-gia-tri={c} aria-pressed="false" data-nay>{NHAN_CHU_DE[c]}</button>
+        ))}
+      </div>
+    </div>
+
+    <ul class="luoi-the" id="luoi">
+      {ds.map((d) => <li><ProjectCard duAn={d} /></li>)}
+    </ul>
+    <p class="trong mono" id="trong" hidden>Không có dự án nào khớp cả hai bộ lọc. Bấm "Tất cả" ở một nhóm để xem thêm.</p>
+  </section>
+</Base>
+
+<style>
+  .trang { padding-top: clamp(3rem, 6vw, 5rem); }
+  .trang__nho { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+  h1 { font-size: var(--step-4); }
+  .loc { display: grid; gap: 0.8rem; margin-block: 2.5rem 2rem; padding-block: 1.2rem; border-block: 1px solid var(--line); }
+  .loc__nhom { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .loc__nhan { color: var(--ink-dim); width: 7.5rem; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+  .loc__nut {
+    font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--ink-dim);
+    background: none; border: 1px solid var(--line-strong); border-radius: var(--radius);
+    padding: 0.35em 0.8em; cursor: pointer;
+  }
+  .loc__nut:hover { color: var(--ink); border-color: var(--ink-dim); }
+  .loc__nut[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .luoi-the { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; }
+  .trong { color: var(--ink-dim); padding-block: 2rem; }
+  @media (max-width: 560px) { .loc__nhan { width: 100%; } }
+</style>
+
+<script>
+  const chon: Record<string, string> = { 'trang-thai': '', 'chu-de': '' };
+  const nut = document.querySelectorAll<HTMLButtonElement>('.loc__nut');
+  const the = document.querySelectorAll<HTMLElement>('#luoi > li');
+  const trong = document.getElementById('trong')!;
+
+  function apDung() {
+    let con = 0;
+    the.forEach((li) => {
+      const a = li.querySelector<HTMLElement>('.the')!;
+      const khop =
+        (!chon['trang-thai'] || a.dataset.trangThai === chon['trang-thai']) &&
+        (!chon['chu-de'] || (a.dataset.chuDe ?? '').split(' ').includes(chon['chu-de']));
+      li.hidden = !khop;
+      if (khop) con++;
+    });
+    trong.hidden = con > 0;
+  }
+
+  nut.forEach((b) =>
+    b.addEventListener('click', () => {
+      const nhom = b.dataset.loc!;
+      chon[nhom] = b.dataset.giaTri ?? '';
+      nut.forEach((x) => {
+        if (x.dataset.loc === nhom) x.setAttribute('aria-pressed', String(x === b));
+      });
+      apDung();
+    }),
+  );
+</script>

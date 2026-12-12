@@ -1,0 +1,127 @@
+---
+/**
+ * Món đặc sản bài bảng điều khiển máy chủ: bảng điều khiển giả. Không JS thì hiện bảng tĩnh, mọi đèn xanh.
+ * Logic chuyển trạng thái ở src/lib/dac-san/may-chu.ts (có test).
+ */
+const DICH_VU = [
+  { ma: 'video', ten: 'Tạo video AI', mo_ta: 'Máy chủ ComfyUI, dùng card đồ hoạ' },
+  { ma: 'nha', ten: 'Nhả bộ nhớ khi rảnh', mo_ta: 'Rảnh 5 phút thì trả RAM, VRAM' },
+  { ma: 'ram', ten: 'Ghi lại khi RAM đầy', mo_ta: 'Ghi tiến trình nào đang giữ bộ nhớ' },
+  { ma: 'sach', ten: 'Web Thư viện sách', mo_ta: '3.114 cuốn, đọc trên điện thoại' },
+  { ma: 'hoso', ten: 'Web Hồ sơ xin việc', mo_ta: 'Trang hồ sơ chạy tại nhà' },
+];
+---
+<div class="bdk">
+  <p class="bdk__nhip mono">Sức khoẻ máy · cập nhật <b>4 giây</b> một lần</p>
+  <div class="bdk__suc mono">
+    <div><span>CPU</span><b>12%</b></div>
+    <div><span>RAM</span><b>41%</b></div>
+    <div><span>Card đồ hoạ</span><b data-gpu>37%</b></div>
+    <div><span>Nhiệt card</span><b data-nhiet>54°C</b></div>
+  </div>
+  <ul class="bdk__ds">
+    {DICH_VU.map((d) => (
+      <li class="bdk__dv" data-dv data-tt="chay">
+        <span class="bdk__den" aria-hidden="true"></span>
+        <div class="bdk__chu">
+          <span class="bdk__ten">{d.ten}</span>
+          <span class="bdk__mt">{d.mo_ta}</span>
+        </div>
+        <span class="bdk__tt mono" aria-live="polite">Đang chạy</span>
+        <div class="bdk__nut">
+          <button type="button" class="mono" data-hd="bat" aria-label={`Bật ${d.ten}`}>Bật</button>
+          <button type="button" class="mono" data-hd="tat" aria-label={`Tắt ${d.ten}`}>Tắt</button>
+          <button type="button" class="mono" data-hd="khoi-dong-lai" aria-label={`Khởi động lại ${d.ten}`}>Khởi động lại</button>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .bdk { container-type: inline-size; }
+  .bdk__suc { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 1rem; }
+  .bdk__suc div { background: var(--bg); padding: 0.55rem 0.7rem; display: flex; flex-direction: column; gap: 0.15rem; }
+  .bdk__suc span { color: var(--ink-dim); font-size: var(--step--1); }
+  .bdk__suc b { font-size: var(--step-1); font-weight: 700; }
+  .bdk__nhip { color: var(--ink-dim); font-size: var(--step--1); margin-bottom: 0.4rem; }
+  .bdk__nhip b { color: var(--accent); font-weight: 400; }
+  .bdk__ds { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .bdk__dv {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 0.3rem 0.8rem; align-items: center;
+    padding: 0.7rem 0.2rem; border-bottom: 1px solid var(--line);
+  }
+  .bdk__den { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; transition: background 0.2s, box-shadow 0.2s; }
+  .bdk__dv[data-tt='dung'] .bdk__den { background: var(--loi); box-shadow: 0 0 10px var(--loi); }
+  .bdk__dv[data-tt^='dang'] .bdk__den { background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: nhay 0.6s steps(2) infinite; }
+  @keyframes nhay { 50% { opacity: 0.35; } }
+  .bdk__chu { display: flex; flex-direction: column; min-width: 0; }
+  .bdk__ten { font-weight: 600; }
+  .bdk__mt { color: var(--ink-dim); font-size: 0.88rem; }
+  .bdk__tt { font-size: var(--step--1); color: var(--ink-dim); text-align: right; }
+  .bdk__nut { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .bdk__nut button {
+    font-size: var(--step--1); color: var(--ink); background: transparent; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.35rem 0.7rem;
+  }
+  .bdk__nut button:hover { border-color: var(--accent); color: var(--accent); }
+  .bdk__nut button:active { transform: translateY(1px); }
+  @container (min-width: 640px) {
+    .bdk__dv { grid-template-columns: auto minmax(0, 1fr) 6.5rem auto; }
+    .bdk__nut { grid-column: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bdk__den { transition: none; animation: none !important; }
+  }
+</style>
+
+<script>
+  import { buoc, gpuTiepTheo, type HanhDong, type TrangThai } from '../../lib/dac-san/may-chu';
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CHO = giam ? 0 : 1200;
+  const CHU: Record<TrangThai, string> = { chay: 'Đang chạy', dung: 'Đã dừng', 'dang-bat': 'Đang bật…', 'dang-tat': 'Đang tắt…' };
+
+  document.querySelectorAll<HTMLElement>('.bdk').forEach((bang) => {
+    bang.querySelectorAll<HTMLElement>('[data-dv]').forEach((hang) => {
+      let tt: TrangThai = 'chay';
+      let luot = 0; // mỗi lần đổi trạng thái tăng lượt, hẹn giờ cũ tự bỏ
+      const ve = () => {
+        hang.dataset.tt = tt;
+        hang.querySelector('.bdk__tt')!.textContent = CHU[tt];
+      };
+      const lam = (h: HanhDong, sauDo?: HanhDong) => {
+        const moi = buoc(tt, h);
+        if (moi === tt) return;
+        tt = moi;
+        const cua = ++luot;
+        ve();
+        if (tt === 'dang-bat' || tt === 'dang-tat') {
+          setTimeout(() => {
+            if (cua !== luot) return;
+            tt = buoc(tt, 'xong');
+            ve();
+            if (sauDo) lam(sauDo);
+          }, CHO);
+        }
+      };
+      hang.querySelectorAll<HTMLButtonElement>('[data-hd]').forEach((nut) => {
+        nut.addEventListener('click', () => {
+          const h = nut.dataset.hd as HanhDong;
+          if (h === 'khoi-dong-lai') lam('khoi-dong-lai', 'bat');
+          else lam(h);
+        });
+      });
+    });
+
+    if (!giam) {
+      const gpu = bang.querySelector<HTMLElement>('[data-gpu]')!;
+      const nhiet = bang.querySelector<HTMLElement>('[data-nhiet]')!;
+      let g = 37;
+      setInterval(() => {
+        g = gpuTiepTheo(g, Math.random);
+        gpu.textContent = `${g}%`;
+        nhiet.textContent = `${Math.round(40 + g * 0.4)}°C`;
+      }, 4000);
+    }
+  });
+</script>

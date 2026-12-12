@@ -1,0 +1,72 @@
+<div class="sua-chu" data-thanh-sua-chu>
+  <p role="status" aria-live="polite" data-trang-thai hidden></p>
+  <div class="sua-chu__nut" data-cau-truc hidden>
+    <button type="button" data-khoi="truoc">Thêm trước</button>
+    <button type="button" data-khoi="sau">Thêm sau</button>
+    <button type="button" data-khoi="xoa">Xóa khối</button>
+  </div>
+  <div class="sua-chu__nut">
+    <button type="button" data-bat-sua>Sửa chữ</button>
+    <button type="button" data-bo-sua hidden>Hủy lượt sửa</button>
+    <button type="button" data-luu-chu hidden>Lưu tất cả</button>
+  </div>
+</div>
+
+<script>
+  import { khoiDongSuaChu } from '../scripts/sua-chu';
+  if (import.meta.env.DEV) khoiDongSuaChu();
+</script>
+
+<style>
+  .sua-chu {
+    position: fixed;
+    z-index: 40;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: grid;
+    gap: 0.6rem;
+    max-width: min(25rem, calc(100vw - 2rem));
+    padding: 0.5rem;
+    color: #f0f6ff;
+    background: #142536;
+    border: 1px solid #6e8ba4;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 18px #0004;
+    font: 500 0.92rem/1.4 system-ui, sans-serif;
+  }
+  .sua-chu__nut { display: flex; justify-content: end; gap: 0.5rem; }
+  .sua-chu__nut[hidden] { display: none; }
+  .sua-chu p { margin: 0; padding: 0.25rem 0.5rem 0; }
+  .sua-chu button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #7992a7;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: inherit;
+    padding: 0.45rem 0.8rem;
+  }
+  .sua-chu button[data-luu-chu], .sua-chu button[data-bat-sua] {
+    background: #d2ecff;
+    color: #142536;
+  }
+  .sua-chu button:disabled { opacity: 0.6; cursor: wait; }
+  :global(html.dang-chon-chu [data-sua-chu]) { cursor: text; outline: 1px dashed currentColor; outline-offset: 0.22rem; }
+  :global(html.dang-chon-chu [data-sua-chu]:hover), :global(html.dang-chon-chu [data-sua-chu]:focus-visible) {
+    outline: 2px solid currentColor;
+  }
+  :global([data-sua-chu].dang-sua-chu) {
+    outline: 2px solid #38a5ef;
+    outline-offset: 0.3rem;
+  }
+  :global(.o-sua-chu) { white-space: pre-wrap; overflow-wrap: anywhere; }
+  :global(.o-sua-chu:focus) { outline: none; background: #38a5ef22; }
+  :global(.o-sua-chu[data-kieu='dam']) { font-weight: 700; }
+  :global(.o-sua-chu[data-kieu='nghieng']) { font-style: italic; }
+  :global(.o-sua-chu[data-kieu='link']) { text-decoration: underline; }
+  :global(.o-sua-chu[data-kieu='gach']) { text-decoration: line-through; }
+  :global(.cho-xoa-khoi) { opacity: 0.55; text-decoration: line-through; }
+  :global(.o-sua-chu:empty::before) { content: attr(data-goi-y); opacity: 0.65; }
+  :global(.khoi-chu-moi) { outline: 2px solid #38a5ef; outline-offset: 0.3rem; }
+  :global(.khoi-chu-moi .o-sua-chu) { display: block; min-height: 1.5em; }
+</style>

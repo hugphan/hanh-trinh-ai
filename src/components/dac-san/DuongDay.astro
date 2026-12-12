@@ -1,0 +1,202 @@
+---
+/**
+ * Món đặc sản bài "Từ slide tới video bài giảng": đường dây 4 chặng.
+ * Chặng 1 dùng slide thật của bài 3 (bản gốc và bản máy đã co). Chặng 2-3 là minh hoạ.
+ * Chặng 4 mô phỏng bố cục và chuyển slide của video bài giảng.
+ * Không JS: 4 chặng xếp dọc, tĩnh.
+ */
+import { Image } from 'astro:assets';
+import VideoMoPhong from './VideoMoPhong.astro';
+import slideGoc from '../../assets/du-an/slide-toi-video/goc-5.webp';
+import slideCo from '../../assets/du-an/slide-toi-video/co-5.webp';
+const Y = [
+  'Mỗi đàn có một ong chúa và hàng chục nghìn ong thợ.',
+  'Ong thợ chia việc theo tuổi, cuối đời mới đi lấy mật.',
+  'Ong trinh sát báo chỗ có hoa bằng điệu nhảy số tám.',
+];
+const LOI = [
+  { cau: 'Các em biết không, mỗi đàn ong chỉ có đúng một ong chúa…', y: 0 },
+  { cau: '…còn ong thợ thì làm đủ việc, đi lấy mật là việc cuối cùng.', y: 1 },
+  { cau: 'À, cho thầy uống ngụm nước đã.', y: -1 },
+  { cau: 'Con nào tìm thấy hoa thì về nhảy một điệu hình số tám.', y: 2 },
+];
+const CHANG = ['Co slide', 'Khớp lời với slide', 'Sang Premiere', 'Video thành phẩm'];
+---
+<div class="dd">
+  <div class="dd__tab" role="tablist" aria-label="Bốn chặng">
+    {CHANG.map((c, i) => (
+      <button type="button" role="tab" id={`dd-t${i}`} aria-controls={`dd-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <span class="mono">{i + 1}</span> {c}
+      </button>
+    ))}
+  </div>
+
+  <!-- Chặng 1: thanh kéo trước/sau -->
+  <section id="dd-p0" role="tabpanel" aria-labelledby="dd-t0" class="dd__p">
+    <p class="dd__mo">Ở bản trước khi co, ba ô trải ngang cả màn hình. Mình đã bỏ logo chìm trong ảnh xem thử. Sau khi co, ba ô nằm trong 55% bên trái và dải đỏ được gỡ để chừa chỗ ghép giảng viên bên phải. Kéo vạch để so.</p>
+    <div class="dd__ss" data-ss>
+      <Image class="dd__anh dd__slide--truoc" src={slideGoc} alt="Slide gốc: ba ô mục con xếp ngang cả màn hình" widths={[640, 1280]} sizes="(max-width: 760px) 100vw, 720px" />
+      <div class="dd__slide--sau dd__lop">
+        <Image class="dd__anh" src={slideCo} alt="" widths={[640, 1280]} sizes="(max-width: 760px) 100vw, 720px" />
+        <div class="dd__gv"><svg viewBox="0 0 60 100" aria-hidden="true"><circle cx="30" cy="22" r="13" /><path d="M8 100 Q8 48 30 44 Q52 48 52 100Z" /></svg><span class="mono">chỗ giảng viên đứng</span></div>
+      </div>
+      <div class="dd__vach" role="slider" tabindex="0" aria-label="Vạch so sánh trước và sau" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% bản sau"><span></span></div>
+      <span class="dd__nhan mono dd__nhan--t">trước</span><span class="dd__nhan mono dd__nhan--s">sau</span>
+    </div>
+  </section>
+
+  <!-- Chặng 2: khớp lời với chữ trên slide -->
+  <section id="dd-p1" role="tabpanel" aria-labelledby="dd-t1" class="dd__p" hidden>
+    <p class="dd__mo">Giảng viên gần như đọc theo slide. Máy nghe lời nói (Whisper), so với chữ trên slide để biết lúc nào chuyển slide. Câu không khớp slide nào thì tô màu riêng để mình xem có cắt không.</p>
+    <div class="dd__khop">
+      <ol class="dd__loi">
+        {LOI.map((l) => <li data-y={l.y} class={l.y < 0 ? 'vap' : ''}><span class="mono">{l.y < 0 ? 'lạc đề' : `ý ${l.y + 1}`}</span>{l.cau}</li>)}
+      </ol>
+      <ul class="dd__y">{Y.map((y, i) => <li data-i={i}>{y}</li>)}</ul>
+    </div>
+    <button type="button" class="dd__chay">▸ Chạy thử</button>
+  </section>
+
+  <!-- Chặng 3: timeline Premiere -->
+  <section id="dd-p2" role="tabpanel" aria-labelledby="dd-t2" class="dd__p" hidden>
+    <p class="dd__mo">Máy xuất một file XML. Mở trong Premiere là thấy đủ các lớp đã đặt sẵn, mình vẫn sửa tay được như tự dựng. Slide nằm trên giảng viên với chế độ hoà trộn "Darker Color": phần trắng của slide để lộ người phía dưới.</p>
+    <svg class="dd__tl" viewBox="0 0 640 200" role="img" aria-label="Sơ đồ timeline: bốn lớp hình, một lớp tiếng, các khối nest theo mục">
+      <g class="mono" font-size="11">
+        <text x="0" y="22">nest</text><text x="0" y="52">V4 Logo</text><text x="0" y="82">V3 Slide</text><text x="0" y="112">V2 Người</text><text x="0" y="142">V1 Nền</text><text x="0" y="172">A1 Tiếng</text>
+      </g>
+      <g class="tl-nest"><rect x="100" y="8" width="150" height="20" /><rect x="254" y="8" width="230" height="20" /><rect x="488" y="8" width="150" height="20" /></g>
+      <g class="mono tl-chu" font-size="11"><text x="108" y="22">Giới thiệu</text><text x="262" y="22">Mục 1</text><text x="496" y="22">Mục 2</text></g>
+      <rect class="tl-logo" x="100" y="40" width="538" height="18" />
+      <g class="tl-slide"><rect x="100" y="70" width="70" height="18" /><rect x="173" y="70" width="77" height="18" /><rect x="254" y="70" width="110" height="18" /><rect x="367" y="70" width="117" height="18" /><rect x="488" y="70" width="150" height="18" /></g>
+      <rect class="tl-gv" x="100" y="100" width="538" height="18" />
+      <rect class="tl-vap" x="300" y="100" width="34" height="18" />
+      <rect class="tl-nen" x="100" y="130" width="538" height="18" />
+      <rect class="tl-tieng" x="100" y="160" width="538" height="18" />
+      <rect class="tl-vap" x="300" y="160" width="34" height="18" />
+      <text class="mono tl-chu" x="300" y="196" font-size="10">đoạn vấp, chờ mình xoá</text>
+    </svg>
+  </section>
+
+  <!-- Chặng 4: thành phẩm -->
+  <section id="dd-p3" role="tabpanel" aria-labelledby="dd-t3" class="dd__p" hidden>
+    <p class="dd__mo">Xem cách slide và giảng viên được ghép trong bản mô phỏng 20 giây. Bấm Phát hoặc chọn một mốc để xem slide tương ứng.</p>
+    <VideoMoPhong />
+  </section>
+</div>
+
+<style is:global>
+  .dd__tab { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .dd__tab button {
+    font: inherit; font-size: 0.9rem; color: var(--ink-dim); background: transparent; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.4rem 0.75rem;
+  }
+  .dd__tab button .mono { color: var(--accent); margin-right: 0.2rem; }
+  .dd__tab button[aria-selected='true'] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .dd__tab button[aria-selected='true'] .mono { color: var(--accent-ink); }
+  .dd__mo { color: var(--ink-dim); max-width: 62ch; margin-bottom: 0.9rem; font-size: 0.95rem; }
+
+  .dd__ss { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line-strong); touch-action: pan-y; user-select: none; }
+  .dd__anh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dd__lop { position: absolute; inset: 0; font-size: 1.9cqi; }
+  .dd__lop .dd__gv { right: 3%; top: 10%; width: 36%; }
+  .dd__slide--sau { clip-path: inset(0 0 0 var(--x, 50%)); }
+  .dd__gv { position: absolute; right: 4%; top: 12%; bottom: 0; width: 34%; border: 2px dashed #b9c6d4; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .dd__gv svg { width: 55%; fill: #c9d4e0; }
+  .dd__gv span { position: absolute; top: 0.5em; font-size: 0.75em; color: #6b7f93; }
+  .dd__vach { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2.6rem; margin-left: -1.3rem; cursor: ew-resize; display: flex; justify-content: center; }
+  .dd__vach span { width: 3px; height: 100%; background: var(--accent); box-shadow: 0 0 0 1px #0006; }
+  .dd__vach:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .dd__nhan { position: absolute; bottom: 0.4rem; font-size: 0.7rem; background: #000a; color: #fff; padding: 0.1rem 0.4rem; }
+  .dd__nhan--t { left: 0.4rem; } .dd__nhan--s { right: 0.4rem; }
+
+  .dd__khop { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @container (min-width: 600px) { .dd__khop { grid-template-columns: 1fr 1fr; } }
+  .dd { container-type: inline-size; }
+  .dd__loi, .dd__y { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .dd__loi li { border-left: 3px solid var(--line-strong); padding: 0.3rem 0.6rem; font-style: italic; transition: border-color 0.2s, background 0.2s; }
+  .dd__loi li span { display: block; font-style: normal; font-size: 0.7rem; color: var(--ink-dim); }
+  .dd__y li { background: #fff; color: #1b2a3a; padding: 0.45rem 0.6rem; transition: box-shadow 0.2s; }
+  .dd__loi li.sang { border-color: var(--accent); background: var(--bg); }
+  .dd__loi li.vap.sang { border-color: #ff9f43; }
+  .dd__y li.sang { box-shadow: inset 4px 0 0 var(--accent), 0 0 0 2px var(--accent); }
+  .dd__chay { margin-top: 0.9rem; font: inherit; font-size: 0.9rem; cursor: pointer; color: var(--ink); background: transparent; border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.4rem 0.9rem; }
+
+  .dd__tl { width: 100%; height: auto; }
+  .dd__tl text { fill: var(--ink-dim); }
+  .dd__tl .tl-chu, .dd__tl .tl-chu text { fill: var(--ink); }
+  .tl-nest rect { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .tl-logo { fill: #6c8fbf; } .tl-slide rect { fill: #ffffff; } .tl-gv { fill: #4f9d8c; } .tl-nen { fill: #2a64bd; stroke: #5d8fda; }
+  .tl-tieng { fill: #3f7f72; } .tl-vap { fill: #ff9f43; }
+
+  @media (prefers-reduced-motion: reduce) { .dd__loi li, .dd__y li { transition: none; } }
+</style>
+
+<script>
+  import { kepPhanTram, buocPhim } from '../../lib/dac-san/so-sanh';
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('.dd').forEach((khoi) => {
+    // Tab
+    const tabs = [...khoi.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const chon = (i: number) => tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+      khoi.querySelector<HTMLElement>('#' + t.getAttribute('aria-controls'))!.hidden = i !== j;
+      if (i === j) t.focus();
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => chon(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') chon((i + 1) % tabs.length);
+        if (e.key === 'ArrowLeft') chon((i + tabs.length - 1) % tabs.length);
+      });
+    });
+
+    // Chặng 1: vạch so sánh
+    const ss = khoi.querySelector<HTMLElement>('[data-ss]')!;
+    const vach = ss.querySelector<HTMLElement>('.dd__vach')!;
+    let x = 50;
+    const dat = (v: number) => {
+      x = v;
+      ss.style.setProperty('--x', `${x}%`);
+      vach.setAttribute('aria-valuenow', String(Math.round(x)));
+      vach.setAttribute('aria-valuetext', `${Math.round(100 - x)}% bản sau`);
+    };
+    const theoChuot = (e: PointerEvent) => {
+      const r = ss.getBoundingClientRect();
+      dat(kepPhanTram(e.clientX - r.left, r.width));
+    };
+    ss.addEventListener('pointerdown', (e) => {
+      ss.setPointerCapture(e.pointerId);
+      theoChuot(e);
+      const di = (ev: PointerEvent) => theoChuot(ev);
+      const tha = () => { ss.removeEventListener('pointermove', di); ss.removeEventListener('pointerup', tha); };
+      ss.addEventListener('pointermove', di);
+      ss.addEventListener('pointerup', tha);
+    });
+    vach.addEventListener('keydown', (e) => {
+      if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+        e.preventDefault();
+        dat(buocPhim(x, e.key as 'ArrowLeft', e.shiftKey));
+      }
+    });
+
+    // Chặng 2: chạy thử khớp lời
+    const loi = [...khoi.querySelectorAll<HTMLLIElement>('.dd__loi li')];
+    const y = [...khoi.querySelectorAll<HTMLLIElement>('.dd__y li')];
+    const nut = khoi.querySelector<HTMLButtonElement>('.dd__chay')!;
+    let hen: number[] = [];
+    const sang = (i: number) => {
+      loi.forEach((l, j) => l.classList.toggle('sang', j === i));
+      const yi = i >= 0 ? Number(loi[i].dataset.y) : -1;
+      y.forEach((li, j) => li.classList.toggle('sang', j === yi));
+    };
+    nut.addEventListener('click', () => {
+      hen.forEach(clearTimeout); hen = [];
+      if (giam) { loi.forEach((l) => l.classList.add('sang')); y.forEach((l) => l.classList.add('sang')); return; }
+      loi.forEach((_, i) => hen.push(window.setTimeout(() => sang(i), i * 1400)));
+      hen.push(window.setTimeout(() => sang(-1), loi.length * 1400));
+    });
+
+  });
+</script>

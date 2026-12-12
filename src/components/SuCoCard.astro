@@ -1,0 +1,33 @@
+---
+import type { SuCo } from '../lib/du-an';
+interface Props { suCo: SuCo; so: number }
+const { suCo, so } = Astro.props;
+const ma = `#${String(so).padStart(2, '0')}`;
+const sua = (field: string) => import.meta.env.DEV ? `su-co-${so}-${field}` : undefined;
+---
+<article class="sc" data-hien-dan>
+  <header class="sc__dau">
+    <span class="mono sc__ma">✕ Sự cố {ma}</span>
+    <h3 data-sua-chu={sua('tieu_de')}>{suCo.tieu_de}</h3>
+  </header>
+  <dl class="sc__ds">
+    <div><dt class="mono">Thấy gì</dt><dd data-sua-chu={sua('hien_tuong')}>{suCo.hien_tuong}</dd></div>
+    <div><dt class="mono">Vì sao</dt><dd data-sua-chu={sua('nguyen_nhan')}>{suCo.nguyen_nhan}</dd></div>
+    <div class="sc__go"><dt class="mono">✓ Gỡ thế nào</dt><dd data-sua-chu={sua('cach_go')}>{suCo.cach_go}</dd></div>
+  </dl>
+</article>
+
+<style>
+  .sc { border: 1px solid var(--line-strong); border-left: 3px solid var(--loi); background: var(--bg-sunk); }
+  .sc__dau { padding: 1rem 1.2rem 0.8rem; border-bottom: 1px dashed var(--line-strong); }
+  .sc__ma { color: var(--loi); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
+  .sc h3 { font-size: var(--step-1); line-height: 1.1; margin-top: 0.35rem; }
+  .sc__ds { margin: 0; }
+  .sc__ds > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.75rem 1.2rem; border-top: 1px solid var(--line); }
+  .sc__ds > div:first-child { border-top: 0; }
+  dt { color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; padding-top: 0.2rem; }
+  dd { margin: 0; font-size: 0.98rem; white-space: pre-line; }
+  .sc__go { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .sc__go dt { color: var(--accent); }
+  @media (max-width: 560px) { .sc__ds > div { grid-template-columns: 1fr; gap: 0.2rem; } }
+</style>

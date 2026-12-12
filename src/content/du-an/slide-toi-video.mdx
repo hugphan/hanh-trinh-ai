@@ -1,0 +1,104 @@
+---
+ten: Từ một file slide tới video bài giảng thành phẩm
+mo_ta: Bộ công cụ co slide chừa chỗ giảng viên, rồi tự đặt slide đúng lúc giảng viên nói, xuất sang Premiere, nest và render.
+trang_thai: xong
+chu_de: [tu-dong-hoa, video, giao-duc]
+bat_dau: 2026-07
+xong: 2026-11
+con_so:
+  - { gia_tri: "234", nhan: "bài kiểm tra của bộ co slide" }
+  - { gia_tri: "25", nhan: "bài giảng bàn giao trong tháng đầu" }
+  - { gia_tri: "30% → 81%", nhan: "slide đặt đúng trong 2 giây, bản đầu và bản tốt nhất" }
+cong_cu: [Python, python-pptx, Whisper, Premiere Pro, LibreOffice, Claude Code, Gemini, Codex]
+su_co:
+  - tieu_de: Số đo đúng mà mắt nhìn vẫn sai
+    hien_tuong: Bảng kiểm tra báo không slide nào tràn chữ, nhưng mở ra thì ảnh đè kín đoạn văn.
+    nguyen_nhan: Công cụ chỉ đo kích thước khung, không nhìn thấy hình thật sau khi hiển thị. Phần mềm vẽ thử còn ngắt dòng khác PowerPoint.
+    cach_go: Xuất từng slide ra ảnh bằng chính PowerPoint và bắt buộc mở xem từng ảnh trước khi giao.
+    noi_bat: true
+  - tieu_de: Cắt mất 57% lời giảng, máy còn bịa ra một câu lặp 105 lần
+    hien_tuong: Một chương dài 26 phút sau khi cắt khoảng lặng chỉ còn 12 phút. Trong đoạn im lặng, công cụ nghe chép lại tự bịa ra một câu lặp đi lặp lại.
+    nguyen_nhan: Buổi quay đó thu âm nhỏ hơn bình thường hơn 11 lần, nên ngưỡng "im lặng" mặc định cao hơn cả giọng giảng viên.
+    cach_go: Cho mỗi bài đặt ngưỡng riêng, và chỉnh to âm lượng về mức chuẩn trước khi đưa cho máy nghe.
+    noi_bat: true
+  - tieu_de: Đưa vào Premiere thì mất sạch tiếng
+    hien_tuong: Mở file của một chương trong Premiere, hình đủ cả mà các lớp tiếng trống trơn.
+    nguyen_nhan: Cấu hình xuất bị đổi sang một lớp tiếng stereo, khác kiểu hai lớp mono mà Premiere vẫn đọc.
+    cach_go: Trả về đúng khuôn của một file mẫu do chính Premiere xuất ra, rồi so từng chỗ với khuôn đó.
+  - tieu_de: Kiểm tra báo 0 lỗi mà slide vẫn nhảy giữa câu
+    hien_tuong: Mốc chuyển slide khớp từng khung hình, công cụ kiểm tra báo sạch, nhưng nghe thì slide đổi ngay giữa lúc giảng viên đang nói dở câu.
+    nguyen_nhan: Mốc đặt theo thời điểm từng chữ mà máy nghe trả về, mà máy hay gộp khoảng lặng đầu câu vào chữ đầu tiên. Công cụ kiểm tra cũ chỉ xem các lớp có liền nhau không.
+    cach_go: Chốt luật mốc slide phải nằm trong khoảng nghỉ giữa hai câu trọn vẹn, và viết thêm một bước kiểm tra lời nói ở hai bên mỗi mốc.
+anh_bia: ../../assets/du-an/slide-toi-video/co-5.webp
+ten_app: "Slide bài 3, sau khi co"
+giao_dien:
+  nen: "#faf8f6"
+  nen_noi: "#ffffff"
+  nen_chim: "#f1ede9"
+  net: "#e4ddd6"
+  net_dam: "#c9bfb5"
+  chu: "#1a1414"
+  chu_phu: "#5b5050"
+  nhan: "#b5121b"
+  chu_tren_nhan: "#ffffff"
+  loi: "#9a3412"
+  font_tieu_de: "'Archivo', Arial, sans-serif"
+  do_dam_tieu_de: "600"
+dac_san:
+  ten: DuongDay
+  huong_dan: "Bấm qua bốn chặng. Chặng 1 kéo vạch để so slide trước và sau. Chặng 2 bấm Chạy thử để xem máy khớp lời với slide."
+  ghi_chu: "Chặng 1 dùng slide thật. Chặng 2 đến 4 dùng nội dung minh họa."
+thu_tu: 2
+nhap: true
+---
+import anhCo7 from '../../assets/du-an/slide-toi-video/co-7.webp';
+
+## Vì sao làm
+
+Mình nhận dựng video bài giảng cho một nền tảng học trực tuyến, làm cho nhiều trường đại học. Giảng viên đứng trước phông xanh và giảng, còn slide thì hiện bên cạnh. Mỗi video khoảng một tiếng. Dựng tay hết hai tới bốn tiếng cho mỗi video, mà phần lớn thời gian đổ vào hai việc lặp đi lặp lại.
+
+Việc thứ nhất là sửa slide. Slide của trường làm để chiếu cả màn hình, nên phải dời hết chữ sang trái, chừa nửa phải cho giảng viên đứng. Một bài có 30 đến 80 slide, sửa tay từng cái.
+
+Việc thứ hai là đặt slide đúng lúc. Phải nghe giảng viên nói tới đâu rồi kéo slide tương ứng vào đúng giây đó, hết slide này tới slide khác.
+
+Cả hai đều là việc máy làm được. Nên mình làm hai bộ công cụ nối tiếp nhau.
+
+## Bài toán
+
+Từ một file slide và một video quay thô, đi tới video thành phẩm, qua bốn chặng:
+
+1. **Co slide**: dời chữ về 55% bên trái. Bảng hay sơ đồ quá lớn thì để nguyên cả màn hình, khỏi co cho vỡ.
+2. **Khớp lời với slide**: nghe giảng viên nói, so với chữ trên slide để biết lúc nào chuyển slide.
+3. **Sang Premiere**: xuất ra một file mà Premiere mở được, mọi thứ đặt sẵn đúng lớp, mình vẫn sửa tay được như tự dựng. Mình không chấp nhận kiểu máy "nướng" sẵn thành video rồi không sửa được gì.
+4. **Nest và render**: chia video theo từng mục của bài, mỗi mục xuất thành một file.
+
+Có một điều làm mọi thứ khả thi: giảng viên gần như đọc theo slide. Lời nói và chữ trên slide giống nhau tới mức có thể so từng chữ.
+
+<HongODau />
+
+## Đã làm thế nào
+
+**Co slide: đo chữ bằng font thật.** Ban đầu công cụ đếm số ký tự để đoán dòng chữ dài bao nhiêu. Sai nhiều, vì chữ "m" rộng gấp mấy lần chữ "i". Sau đổi sang đo bằng chính font của slide. Bộ co slide có ba kiểu cho ba loại mẫu slide khác nhau, dùng chung một bộ máy, có 234 bài kiểm tra tự động. Slide chữ quá dài thì tự tách đôi. Slide có công thức toán dạng ảnh thì bảo vệ để không vỡ.
+
+**Khớp lời: thử đo, không đoán.** Máy cắt khoảng lặng, dùng Whisper nghe chép lời nói kèm thời điểm từng chữ, rồi so chuỗi lời nói với chuỗi chữ trên slide. Bản đầu chỉ đặt đúng khoảng 30% số slide trong vòng 2 giây. Mỗi lần sửa đều đo lại trên cùng một bộ bài mẫu, tới khi một chương đạt 81%. Những slide máy không chắc thì đánh dấu để mình xem.
+
+**Sang Premiere: chép đúng khuôn của Premiere.** Mình xuất một file mẫu từ chính Premiere, rồi cho máy sinh file theo đúng khuôn đó. Đoạn giảng viên nói vấp hay trao đổi với ê-kíp được tô một màu riêng để mình lướt qua xoá. Về sau Claude điều khiển thẳng Premiere qua một cầu nối, đặt được cả những thứ file không chở được.
+
+**Nest và render: máy chia, mình duyệt.** Máy đề xuất chỗ chia mục, kiểm tra chỗ cắt không rơi vào giữa câu, tạo các nest, ghép một timeline tổng để mình xem lại các điểm nối trước khi render.
+
+**Ba AI chia việc.** Claude và Codex viết phần lớn code. Gemini làm các việc khối lượng lớn như nghe chép trọn một môn học. Mình đặt luật, đưa bản dựng tay làm đáp án để máy đo, và duyệt từng chương.
+
+## Kết quả
+
+Tháng đầu tiên dùng bộ công cụ, mình bàn giao xong ba môn, tổng 25 bài. Sau đó thêm một môn thống kê, rồi hai môn của hai trường khác.
+
+Mục tiêu ban đầu là rút thời gian dựng một video một tiếng từ hai tới bốn tiếng xuống khoảng 45 phút. Mình chưa đo lại thật kỹ con số sau, nhưng phần tốn công nhất là tra slide theo lời nói thì giờ máy làm.
+
+<AnhThat src={anhCo7} ten="Slide bài 3, sau khi co" alt="Slide khái niệm trái phiếu sau khi máy co: chữ và ảnh tờ trái phiếu dồn về cột trái, nửa phải để trống" chu_thich="Một slide có ảnh sau khi máy co. Chữ và ảnh dồn về cột trái, nửa phải trống để ghép giảng viên vào." />
+
+## Bài học
+
+- **Mắt người là bước kiểm tra cuối, không bỏ được.** Hai trong bốn lần hỏng ở trên, công cụ kiểm tra đều báo sạch.
+- **Đo trên cùng một bộ bài mẫu sau mỗi lần sửa.** Không có bộ đo thì không biết sửa xong là tốt lên hay tệ đi.
+- **Chép khuôn của phần mềm thật, đừng tự đoán khuôn.** File mẫu do chính Premiere xuất ra là tài liệu chính xác nhất.
+- **Máy làm phần lặp lại, người giữ quyền sửa.** Mọi thứ máy làm đều mở ra sửa tay được, nhờ vậy mình mới dám dùng cho việc thật.

@@ -1,0 +1,75 @@
+{
+  "cap_nhat": "2026-08-02",
+  "chuoi": {
+    "vn-index": {
+      "ten": "Cổ phiếu (VN-Index)",
+      "don_vi": "phan_tram_nam",
+      "mo_ta": "Loi nhuan gia cua chi so VN-Index tung nam. CHUA tinh co tuc (khoang 1,5-2%/nam bi bo sot).",
+      "nguon": "API bieu do VNDirect (2017-2025) + bang loi nhuan nam 1stock1.com (2015-2016), tra 2026-07-29",
+      "gia_tri": {
+        "2015": 6.12, "2016": 14.82, "2017": 48.03, "2018": -9.32,
+        "2019": 7.67, "2020": 14.87, "2021": 35.73, "2022": -32.78,
+        "2023": 12.20, "2024": 12.11, "2025": 40.87
+      }
+    },
+    "vang-sjc": {
+      "ten": "Vàng SJC",
+      "don_vi": "trieu_dong_moi_luong",
+      "loai_gia": "mua_vao_cuoi_nam",
+      "mo_ta": "Gia MUA VAO chot phien giao dich cuoi cung cua nam (trieu dong/luong). Dung gia mua vao vi do la so tien thuc nhan khi ban lai.",
+      "nguon": "Cong ty SJC, tong hop qua Thoi bao Tai chinh VN / VietnamNet / Tuoi Tre / Bao Quan doi nhan dan / giavang.org. Doi chieu doc lap 4 moc 2026-08-01: 2020, 2024, 2025 khop tuyet doi; 2015 lech 0,09%.",
+      "gia_tri": {
+        "2014": 34.90, "2015": 32.35, "2016": 35.10, "2017": 36.37,
+        "2018": 36.33, "2019": 42.25, "2020": 55.55, "2021": 60.95,
+        "2022": 65.90, "2023": 71.00, "2024": 82.20, "2025": 150.80
+      }
+    },
+    "tiet-kiem-12t": {
+      "ten": "Gửi tiết kiệm 12 tháng",
+      "don_vi": "phan_tram_nam",
+      "mo_ta": "Lai suat huy dong ca nhan ky han 12 thang, tra lai cuoi ky, binh quan nam.",
+      "nguon": "Niem yet nhom ngan hang thuong mai nha nuoc (tieu bieu Vietcombank)",
+      "ghi_chu": "SO XAP XI — da lam tron, khong phai binh quan tinh tu du lieu tung thang. 2015-2017 deu dung 6,5 la so lam tron; 2022 o muc 6,2 la binh quan ca nam, che mat viec lai suat vot len khoang 7,4% nhung thang cuoi nam.",
+      "gia_tri": {
+        "2015": 6.5, "2016": 6.5, "2017": 6.5, "2018": 6.6,
+        "2019": 6.8, "2020": 5.8, "2021": 5.5, "2022": 6.2,
+        "2023": 6.1, "2024": 4.7, "2025": 4.8
+      }
+    },
+    "cpi": {
+      "ten": "Lạm phát (CPI)",
+      "don_vi": "phan_tram_nam",
+      "mo_ta": "Chi so gia tieu dung binh quan nam so voi nam truoc.",
+      "nguon": "Cuc Thong ke (Bo Tai chinh), qua baochinhphu.vn / VnEconomy / VOV / SBV. Doi chieu 2026-08-01: 11/11 nam co nguon nha nuoc.",
+      "gia_tri": {
+        "2015": 0.63, "2016": 2.66, "2017": 3.53, "2018": 3.54,
+        "2019": 2.79, "2020": 3.23, "2021": 1.84, "2022": 3.15,
+        "2023": 3.25, "2024": 3.63, "2025": 3.31
+      }
+    },
+    "trai-phieu-vff": {
+      "ten": "Trái phiếu (quỹ VFF)",
+      "don_vi": "dong_moi_ccq",
+      "mo_ta": "NAV cuoi nam cua quy trai phieu VinaCapital VFF (dong/chung chi quy). Lay NAV cua ngay giao dich cuoi cung trong nam.",
+      "nguon": "API cong khai fmarket.vn (POST /res/product/get-nav-history, productId 21), tra 2026-08-02",
+      "ghi_chu": "DAY LA MOT QUY CU THE CUA MOT CONG TY, khong phai chi so toan nganh trai phieu VN. Duong NAV rat muot vi quy dinh gia theo amortized cost — cai muot do KHONG chung minh khong co rui ro tin dung (xem bai hoc muc 4).",
+      "gia_tri": {
+        "2014": 11396, "2015": 12160, "2016": 13251, "2017": 14565,
+        "2018": 15553, "2019": 16783.59, "2020": 17751.77, "2021": 19103.17,
+        "2022": 20638, "2023": 22284.15, "2024": 23835.19, "2025": 25523.61
+      }
+    },
+    "quy-etf-vn30": {
+      "ten": "Quỹ ETF VN30 (E1VFVN30)",
+      "don_vi": "nghin_dong_moi_ccq",
+      "mo_ta": "Gia dong cua phien giao dich cuoi cung cua nam, nghin dong/chung chi quy.",
+      "nguon": "API bieu do cong khai VNDirect (dchart-api.vndirect.com.vn, symbol E1VFVN30), tra 2026-08-02",
+      "ghi_chu": "Day la GIA, CHUA cong cac dot PHAN PHOI cua quy — cung dang hut ma vn-index dang mang (chua tinh co tuc). KHONG XAC DINH DUOC tu API nay la gia da dieu chinh hay chua.",
+      "gia_tri": {
+        "2014": 9.40, "2015": 9.60, "2016": 10.17, "2017": 16.18,
+        "2018": 14.31, "2019": 14.76, "2020": 18.00, "2021": 25.83,
+        "2022": 17.33, "2023": 19.43, "2024": 23.48, "2025": 36.09
+      }
+    }
+  }
+}

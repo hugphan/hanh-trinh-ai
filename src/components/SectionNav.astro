@@ -1,0 +1,45 @@
+---
+/** Menu các mục của bài, bám theo khi cuộn, tô mục đang đọc. */
+interface Props { muc: { slug: string; text: string }[] }
+const { muc } = Astro.props;
+---
+<nav class="snav" aria-label="Các mục trong bài">
+  <p class="mono snav__nhan">Trong bài</p>
+  <ol>
+    {muc.map((m) => (
+      <li><a href={`#${m.slug}`} data-muc={m.slug}>{m.text}</a></li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .snav { position: sticky; top: 5.5rem; align-self: start; }
+  .snav__nhan { color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; margin-bottom: 0.8rem; }
+  ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--line-strong); }
+  a { display: block; padding: 0.35rem 0 0.35rem 1rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-dim); font-size: 0.92rem; transition: color 0.2s, border-color 0.2s; }
+  a:hover { color: var(--ink); }
+  a.dang-doc { color: var(--accent); border-left-color: var(--accent); }
+  @media (max-width: 980px) {
+    .snav { position: static; border-block: 1px solid var(--line); padding-block: 1rem; margin-bottom: 2rem; }
+  }
+</style>
+
+<script>
+  // Mục đang đọc = tiêu đề cuối cùng đã đi qua mốc 30% chiều cao màn hình
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.snav a')];
+  const muc = links.map((a) => document.getElementById(a.dataset.muc!));
+  let cho = false;
+  function capNhat() {
+    cho = false;
+    const moc = innerHeight * 0.3;
+    let dang = -1;
+    muc.forEach((m, i) => {
+      if (m && m.getBoundingClientRect().top <= moc) dang = i;
+    });
+    links.forEach((a, i) => a.classList.toggle('dang-doc', i === dang));
+  }
+  addEventListener('scroll', () => {
+    if (!cho) { cho = true; requestAnimationFrame(capNhat); }
+  }, { passive: true });
+  capNhat();
+</script>

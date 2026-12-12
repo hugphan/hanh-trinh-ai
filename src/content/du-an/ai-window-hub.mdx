@@ -1,0 +1,92 @@
+---
+ten: Một bàn điều khiển cho tất cả cửa sổ AI
+so_hieu: "06"
+mo_ta: App trên Mac gom cửa sổ Claude, Codex, Gemini về một chỗ, chuyển qua lại như chuyển tab.
+trang_thai: dang-dung
+chu_de: [cong-cu-ca-nhan]
+bat_dau: 2026-11
+con_so:
+  - { gia_tri: "v0.4.1", nhan: "bản đang dùng" }
+  - { gia_tri: "119", nhan: "bài kiểm tra" }
+  - { gia_tri: "4", nhan: "app AI tự nhận" }
+cong_cu: [Swift, macOS Accessibility, Claude Code, Codex]
+su_co:
+  - tieu_de: Quyền đã bật mà app vẫn báo chưa có
+    hien_tuong: Trong Cài đặt đã bật quyền ghi màn hình, nhưng app vẫn nói chưa được cấp.
+    nguyen_nhan: Mỗi lần build lại, macOS coi đó là một app mới nên quyền cũ không còn tác dụng.
+    cach_go: Gỡ và thêm lại đúng app trong Cài đặt, rồi giữ chữ ký ổn định giữa các bản build.
+    noi_bat: true
+  - tieu_de: Bấm nút phóng to là nhảy sang màn hình khác
+    hien_tuong: Bấm nút xanh trên góc cửa sổ, app bay sang một không gian làm việc mới, bỏ lại các cửa sổ AI ở chỗ cũ.
+    nguyen_nhan: Nút xanh của macOS mặc định là chế độ toàn màn hình, mà toàn màn hình thì luôn tạo một không gian riêng.
+    cach_go: Tắt chế độ toàn màn hình của app, cho nút xanh chỉ dãn app ra vừa vùng làm việc của màn hình đang đứng.
+  - tieu_de: Mở app lên là cửa sổ Claude rơi vào mục "Chưa rõ"
+    hien_tuong: App gom cửa sổ theo dự án, riêng Claude lúc nào cũng nằm ở "Chưa rõ" cho tới khi mình bấm vào nó một lần.
+    nguyen_nhan: Claude chỉ dựng phần thông tin để app đọc tên phiên khi cửa sổ của nó được đưa lên trước.
+    cach_go: Ghi rõ đây là giới hạn, sửa để lần đầu Claude được đưa lên thì app đọc lại ngay, không phải mở lại app.
+anh_bia: ../../assets/du-an/ai-window-hub/mockup-tap-trung.webp
+ten_app: "AI Window Hub"
+giao_dien:
+  nen: "#0a0f1c"
+  nen_noi: "#111827"
+  nen_chim: "#070b14"
+  net: "#1f2a3d"
+  net_dam: "#33415c"
+  chu: "#e6edf7"
+  chu_phu: "#9fb0c8"
+  nhan: "#22d3ee"
+  chu_tren_nhan: "#04141a"
+  loi: "#fb7185"
+  font_tieu_de: "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+  font_mono: "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+  do_dam_tieu_de: "700"
+  kieu_tieu_de: "none"
+nhan_anh_bia: "mockup vẽ lại theo app, nội dung cửa sổ là khối giả"
+dac_san:
+  ten: LuoiCuaSo
+  huong_dan: "Chọn tab dự án để đổi nhóm cửa sổ. Bấm Grid hoặc Focus để đổi cách xếp, bấm vào một cửa sổ để đưa ra chỗ chính."
+  ghi_chu: "Mô phỏng trên trình duyệt bằng cửa sổ giả, không có nội dung chat thật."
+thu_tu: 3
+nhap: true
+---
+import anhLuong from '../../assets/du-an/ai-window-hub/luong-thiet-ke.webp';
+
+## Vì sao làm
+
+Một ngày làm việc của mình có ba bốn cửa sổ AI mở cùng lúc: Claude ở dự án này, Codex ở dự án kia, Gemini làm việc lặt vặt. Mỗi cái một cửa sổ, mỗi cửa sổ một kích thước. Chuyển qua lại bằng phím tắt thì lạc, kéo thả bằng chuột thì mất thời gian. Có lúc một AI đang chờ mình duyệt mà mình không biết, vì cửa sổ của nó bị che.
+
+Mình muốn một bàn điều khiển: nhìn một chỗ là thấy hết các AI đang làm gì, bấm một cái là cửa sổ cần dùng hiện ra đúng chỗ.
+
+## Bài toán
+
+1. **Tự nhận cửa sổ AI**: mở Claude, Codex, Antigravity (app AI của Google, chạy Gemini) là app tự biết, không phải thêm tay.
+2. **Hai chế độ nhìn**: Grid để thấy tất cả cùng lúc như bức tường màn hình, Focus để làm việc với một cửa sổ, các cửa sổ khác thu nhỏ thành hình xem trước ở cột bên.
+3. **Dùng cửa sổ thật**, không phải ảnh chụp: gõ được, cuộn được như bình thường.
+4. **Tắt app thì mọi cửa sổ về chỗ cũ**, kể cả khi app bị tắt ngang.
+5. **Không đọc nội dung chat.** App chỉ được biết tên phiên và thư mục của phiên để nhóm theo dự án, giữ trong bộ nhớ, không ghi ra file.
+
+<HongODau />
+
+## Đã làm thế nào
+
+**Thử trước khi làm thật.** Codex viết một app thử nhỏ để trả lời câu hỏi đầu tiên: macOS có cho một app đọc hình và di chuyển cửa sổ của app khác không. Có, nếu được cấp hai quyền là ghi màn hình và trợ năng. Bản thử nhận được khoảng 26 khung hình trong 5 giây từ cửa sổ Claude, đủ để làm hình xem trước.
+
+**Codex viết phần lớn code, Claude lo nền móng và thiết kế.** Codex dựng bản 0.1, 0.2 rồi các bản sửa 0.3.x, gỡ hàng loạt lỗi về focus, phóng to, chuyển màn hình. Claude chia việc thành các bước nhỏ, giao cho các trợ lý phụ viết phần đọc tên phiên và nhóm theo dự án, rồi đọc lại từng dòng trước khi ghép vào. Mình đóng vai người đặt hàng và người thử: nói muốn gì, dùng thật, báo chỗ nào khó chịu.
+
+**Viết đặc tả và ca thử trước khi sửa.** Tới bản 0.4.1, trước khi sửa tính năng "đi cùng cửa sổ AI", Codex viết một bản đặc tả hành vi và 12 ca thử tay. Bài kiểm tra tự động đã qua, nhưng 12 ca thử tay trên máy thật thì vẫn chưa thử hết, nên mình chưa coi tính năng này là xong.
+
+**Mỗi bản đều giữ bản cũ để quay lại.** Cài bản mới vào thư mục Ứng dụng nhưng luôn giữ một bản sao bản trước, phòng khi bản mới hỏng.
+
+## Kết quả
+
+Bản đang dùng là 0.4.1, có 119 bài kiểm tra tự động. Cửa sổ được chia tab theo dự án, mỗi ô là một hình xem trước sống, bấm vào là cửa sổ thật hiện ra bên phải. App tự nhận bốn loại cửa sổ: Claude, Codex, Antigravity và Antigravity IDE. Tắt ngang app bằng lệnh mạnh nhất, các cửa sổ vẫn về đúng chỗ cũ.
+
+Vẫn còn việc: vài ca chưa thử hết (hai cửa sổ cùng tên, màn hình xoay dọc), và bảy tính năng đề xuất đang chờ mình chọn.
+
+<AnhThat src={anhLuong} ten="AI Window Hub" nhan="bản thiết kế luồng" alt="Sơ đồ luồng dùng app: mở Hub, chọn cửa sổ, xem tổng quan, chọn để làm việc, và nhánh xử lý yêu cầu cần duyệt" chu_thich="Bản vẽ luồng từ lúc thiết kế. Hàng trên đã làm xong. Hàng giữa (gom yêu cầu cần duyệt về một chỗ) vẫn chưa làm." />
+
+## Bài học
+
+- **Thử cái khó nhất trước.** Câu hỏi "macOS có cho làm không" phải trả lời trước khi vẽ giao diện đẹp.
+- **Quyền của hệ điều hành là một phần sản phẩm.** Nửa số lần hỏng không nằm ở code mà ở chuyện macOS nhận ra app hay không.
+- **Không cần tự viết hết mới là làm sản phẩm.** Phần lớn code do AI viết. Việc của mình là quyết định nó làm gì, dùng thử nó và nói khi nào là đạt.

@@ -1,0 +1,31 @@
+---
+interface Props { muc: string[] }
+const { muc } = Astro.props;
+---
+<div class="ticker" aria-label={`Đã học: ${muc.join(', ')}`}>
+  <div class="ticker__bang" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul>
+        {muc.map((m) => <li>{m}</li>)}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ticker { border-block: 1px solid var(--line); overflow: hidden; background: var(--bg-sunk); }
+  .ticker__bang { display: flex; width: max-content; animation: chay 48s linear infinite; }
+  .ticker:hover .ticker__bang { animation-play-state: paused; }
+  ul { display: flex; list-style: none; padding: 0; margin: 0; }
+  li {
+    font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; text-transform: uppercase;
+    padding: 0.7rem 1.4rem; white-space: nowrap; color: var(--ink-dim);
+  }
+  li::after { content: '/'; margin-left: 2.8rem; color: var(--accent); }
+  @keyframes chay { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__bang { animation: none; flex-wrap: wrap; width: auto; }
+    .ticker__bang ul + ul { display: none; }
+    ul { flex-wrap: wrap; }
+  }
+</style>

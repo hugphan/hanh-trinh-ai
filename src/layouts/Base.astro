@@ -1,0 +1,76 @@
+---
+// Font: mỗi file gồm mọi bộ ký tự (có tiếng Việt), trình duyệt chỉ tải phần cần nhờ unicode-range
+import '@fontsource/big-shoulders-display/600';
+import '@fontsource/big-shoulders-display/800';
+import '@fontsource/archivo/400';
+import '@fontsource/archivo/400-italic';
+import '@fontsource/archivo/600';
+import '@fontsource/jetbrains-mono/400';
+import '@fontsource/jetbrains-mono/700';
+// Font riêng của từng dự án: chỉ khai báo, trình duyệt chỉ tải khi trang nào dùng tới
+import '@fontsource/playfair-display/700';
+import '@fontsource/be-vietnam-pro/400';
+import '@fontsource/be-vietnam-pro/600';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SuaChu from '../components/SuaChu.astro';
+import { bienCss, cssHaiCheDo, type GiaoDien } from '../lib/giao-dien';
+
+interface Props {
+  title: string;
+  description: string;
+  suaChu?: boolean;
+  /** 'rong' = trang rộng; 'doc' = khung đọc bài hẹp, nền sáng hơn một bậc */
+  layout?: 'rong' | 'doc';
+  /** màu riêng của dự án, ghi đè token của site trên trang này */
+  giao_dien?: GiaoDien;
+  /** bảng màu tối thay thế; có thì trang đổi được sáng/tối, nhớ lựa chọn trong localStorage */
+  giao_dien_toi?: GiaoDien;
+}
+const { title, description, suaChu, layout = 'rong', giao_dien, giao_dien_toi } = Astro.props;
+const haiCheDo = giao_dien && giao_dien_toi ? cssHaiCheDo(giao_dien, giao_dien_toi) : '';
+const bien = haiCheDo ? '' : bienCss(giao_dien);
+const tieuDe = title === 'Hành trình AI' ? title : `${title} · Hành trình AI`;
+---
+<!doctype html>
+<html lang="vi" class="no-js" style={bien || undefined} data-giao-dien={giao_dien ? 'du-an' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tieuDe}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={tieuDe} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {giao_dien && <meta name="theme-color" content={giao_dien.nen} />}
+    {haiCheDo && <style is:inline set:html={haiCheDo} />}
+    {haiCheDo && (
+      <script is:inline>
+        try { if (localStorage.getItem('hta-che-do') === 'toi') document.documentElement.dataset.cheDo = 'toi'; } catch (e) {}
+      </script>
+    )}
+    <slot name="head" />
+  </head>
+  <body class={`kieu-${layout}`}>
+    <a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung</a>
+    <Header />
+    <main id="noi-dung">
+      <slot />
+    </main>
+    <Footer />
+    {import.meta.env.DEV && suaChu && ['localhost', '127.0.0.1', '[::1]'].includes(Astro.url.hostname) && <SuaChu />}
+    <script>
+      import { khoiDongPhanHoi } from '../scripts/phan-hoi';
+      import { khoiDongKhungXem } from '../scripts/khung-xem';
+      khoiDongPhanHoi();
+      khoiDongKhungXem();
+    </script>
+  </body>
+</html>
+
+<style>
+  .bo-qua { position: absolute; left: -999px; top: 0; z-index: 50; background: var(--accent); color: var(--accent-ink); padding: 0.6rem 1rem; }
+  .bo-qua:focus { left: 1rem; }
+</style>

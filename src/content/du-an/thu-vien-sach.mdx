@@ -1,0 +1,94 @@
+---
+ten: Thư viện 3.114 cuốn sách biết tự tóm tắt
+so_hieu: "07"
+mo_ta: Biến ổ cứng ebook lộn xộn thành thư viện riêng, tìm và đọc ngay trên điện thoại, có tóm tắt bằng AI chạy tại nhà.
+trang_thai: dang-dung
+chu_de: [ai-tu-host, cong-cu-ca-nhan]
+bat_dau: 2026-11
+con_so:
+  - { gia_tri: "3.114", nhan: "đầu sách" }
+  - { gia_tri: "2.538", nhan: "cuốn có tóm tắt AI" }
+  - { gia_tri: "3 ngày", nhan: "từ ổ rối tới web chạy" }
+cong_cu: [Python, Qwen chạy tại nhà, Gemini, Codex, Claude Code, Tailscale, PyMuPDF, epub.js]
+su_co:
+  - tieu_de: Xoá rồi mà file vẫn còn đó
+    hien_tuong: Lệnh xoá chạy xong không báo lỗi gì, nhưng đếm lại thì mấy nghìn file rác vẫn nằm nguyên.
+    nguyen_nhan: Ổ cứng định dạng exFAT trả tên file có dấu theo một kiểu mã hoá, còn lệnh xoá lại chỉ nhận kiểu kia. Lệnh xoá gặp lỗi "không tìm thấy" thì lặng lẽ bỏ qua.
+    cach_go: Chuẩn hoá tên file về cùng một kiểu trước khi xoá, và lần nào cũng đếm lại sau khi xoá chứ không tin vào việc lệnh không báo lỗi.
+    noi_bat: true
+  - tieu_de: AI phân loại nói "chắc chắn" với mọi cuốn
+    hien_tuong: Mình nhờ Gemini phân loại sách và tự chấm độ chắc. Gần như dòng nào cũng tự chấm "cao".
+    nguyen_nhan: Khi kiểm thử 50 cuốn, chỉ 40 trên 97 đường link nó đưa ra là đúng sách. Nó không thật sự tra cứu như mình tưởng.
+    cach_go: Bỏ hẳn cột "độ chắc". Claude soát lại hơn 2.000 cuốn văn học theo tên và tác giả, phần còn lại cho script rà theo luật.
+  - tieu_de: Một trang PDF lỗi làm hỏng cả cuốn
+    hien_tuong: Quét thử 50 cuốn thì 4 cuốn PDF không lấy được chữ nào.
+    nguyen_nhan: Thư viện đọc PDF ban đầu gặp một trang hỏng là bỏ cả cuốn.
+    cach_go: Đổi sang PyMuPDF đọc từng trang, trang nào lỗi thì bỏ qua trang đó. Thư viện cũ giữ lại làm dự phòng.
+    noi_bat: true
+anh_bia: ../../assets/du-an/thu-vien-sach/trang-chu.webp
+ten_app: "Tủ Sách Hùng"
+giao_dien:
+  nen: "#1f222c"
+  nen_noi: "#2a2d39"
+  nen_chim: "#191b23"
+  net: "#3e4250"
+  net_dam: "#5a5f70"
+  chu: "#f4f1ea"
+  chu_phu: "#d9d6ce"
+  nhan: "#e8a34a"
+  chu_tren_nhan: "#1d1b17"
+  loi: "#ff9b8a"
+  font_tieu_de: "'Playfair Display', Georgia, serif"
+  font_than: "'Be Vietnam Pro', system-ui, sans-serif"
+  kieu_tieu_de: "none"
+  do_dam_tieu_de: "700"
+dac_san:
+  ten: TimSach
+  huong_dan: "Gõ tên sách hoặc tác giả, có dấu hay không dấu đều được. Bấm vào một cuốn để đọc tóm tắt."
+  ghi_chu: "200 cuốn mẫu trong kho 3.114 cuốn. Tóm tắt do AI chạy trên máy ở nhà viết, đã cắt ngắn."
+thu_tu: 5
+nhap: true
+---
+import anhTim from '../../assets/du-an/thu-vien-sach/tim-kiem.webp';
+
+## Vì sao làm
+
+Mình có một ổ cứng chứa sách điện tử gom góp nhiều năm. Hơn bốn nghìn file, đủ loại EPUB, PDF, AZW3, truyện tranh. Tên file mỗi nơi một kiểu, cùng một cuốn có khi nằm ở ba chỗ. Muốn tìm một cuốn là phải nhớ nó nằm ở thư mục nào.
+
+Mình muốn một thứ đơn giản thôi: mở điện thoại, gõ tên, đọc luôn. Và nếu được, mỗi cuốn có vài dòng tóm tắt để biết nó nói về cái gì trước khi đọc.
+
+## Bài toán
+
+Nghe thì đơn giản, nhưng thật ra có bốn việc khác nhau:
+
+1. **Dọn kho**: bỏ file rác, gộp bản trùng, đặt lại tên theo một quy tắc chung.
+2. **Phân loại**: hơn ba nghìn cuốn, chia vào 12 nhóm sao cho đúng với cách mình hay tìm sách.
+3. **Làm web**: chạy trên máy ở nhà, xem được từ điện thoại nhưng không lộ ra internet.
+4. **Tóm tắt**: dùng AI chạy ngay trên máy ở nhà, không gửi sách đi đâu cả.
+
+<HongODau />
+
+## Đã làm thế nào
+
+**Dọn kho trước, làm web sau.** Mình chép toàn bộ kho sang chiếc máy cấu hình cao mình dùng làm máy chủ, rồi đối chiếu từng file bằng mã băm. Kết quả: khớp 4.315 trên 4.315 file, không thiếu, không sai. Tới bước này mình mới dám đụng vào bản sao.
+
+**Chia việc cho nhiều AI.** Việc đơn giản mà nhiều thì giao Gemini, việc code phức tạp giao Codex, còn Claude đứng ra chia việc, kiểm tra kết quả và sửa chỗ sai. Lần đầu làm kiểu này mình thấy nó giống điều phối một nhóm nhỏ hơn là ngồi viết code.
+
+**Thử công cụ có sẵn rồi mới tự viết.** Ban đầu mình cài Calibre-Web, một phần mềm thư viện sách có sẵn. Nó chạy được, nhưng nặng và không giống thứ mình hình dung. Thế là mình quyết định tự viết một bản nhẹ, chỉ đủ cho một người dùng.
+
+**Tóm tắt bằng Qwen chạy tại nhà.** Qwen là một mô hình AI mở, chạy thẳng trên card đồ hoạ của máy chủ đó. Nó đọc phần đầu mỗi cuốn rồi viết vài câu tóm tắt. Claude soát ngẫu nhiên 40 bản tóm tắt, sai 1.
+
+## Kết quả
+
+Giờ mình mở điện thoại ở bất cứ đâu, vào thư viện qua mạng riêng, tìm sách theo tên, tác giả, nhóm hoặc quốc gia. EPUB đọc ngay trên trình duyệt, đọc dở thì lần sau mở lại đúng trang. Có cả nút gửi sang Kindle.
+
+2.538 cuốn đã có tóm tắt, 1.748 tác giả được gắn quốc gia. Từ lúc bắt đầu dọn ổ tới lúc web chạy ổn mất khoảng ba ngày.
+
+<AnhThat src={anhTim} ten="Tủ Sách Hùng" alt="Trang tìm kiếm của thư viện: gõ de men không dấu, ra cuốn Dế Mèn phiêu lưu ký của Tô Hoài" chu_thich="Trang tìm kiếm thật. Gõ “de men” không dấu vẫn ra Dế Mèn. Hàng nút phía trên đếm sách theo nhóm, chân trang đếm cả kho." />
+
+## Bài học
+
+- **Đếm lại sau mỗi lần xoá hay chép.** Lệnh chạy không báo lỗi không có nghĩa là nó đã làm đúng.
+- **Đừng tin AI tự chấm điểm mình.** Muốn biết nó đúng bao nhiêu thì phải lấy mẫu ra kiểm.
+- **Thử thứ có sẵn trước.** Calibre-Web không hợp, nhưng nhờ dùng thử mà mình biết chính xác mình cần gì.
+- **Chia việc cho nhiều AI thì phải có người kiểm.** Lần Gemini làm xong giao diện, kiểm lại vẫn ra 4 lỗi.

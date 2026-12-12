@@ -1,0 +1,279 @@
+---
+/**
+ * Món đặc sản bài Bộ não thứ 2: graph view kiểu Obsidian. Dữ liệu là MINH HỌA (Hùng chốt 2026-12-08): các khái niệm
+ * marketing phổ biến viết tay ở src/data/dac-san/do-thi-nao.json, không lấy từ vault thật, không nối với vault.
+ * Vị trí dựng sẵn bằng moPhong() nên tắt JS vẫn thấy đồ thị. JS thêm lực, rê sáng, kéo thả, chọn.
+ */
+import duLieu from '../../data/dac-san/do-thi-nao.json';
+import { moPhong, bacNut, banKinh } from '../../lib/dac-san/do-thi';
+
+const R = 1000, C = 500;
+const ids = duLieu.nut.map((n) => n.id);
+const vt = moPhong(ids, duLieu.canh, R, C);
+const bac = bacNut(ids, duLieu.canh);
+const p = Object.fromEntries(vt.map((v) => [v.id, v]));
+const soChuDe = duLieu.nut.filter((n) => n.nhom === 'chu-de').length;
+const f1 = (x: number) => x.toFixed(1);
+---
+<div class="dtn" data-dtn>
+  <div class="dtn__khung">
+    <svg viewBox={`0 0 ${R} ${C}`} role="group" aria-label={`Đồ thị minh họa ${ids.length} khái niệm marketing và ${duLieu.canh.length} liên kết`}>
+      <g class="dtn__canh" aria-hidden="true">
+        {duLieu.canh.map((c) => (
+          <line data-a={c.a} data-b={c.b} x1={f1(p[c.a].x)} y1={f1(p[c.a].y)} x2={f1(p[c.b].x)} y2={f1(p[c.b].y)}
+            style={`--day:${Math.min(2.2, 0.6 + c.n * 0.18)}`} />
+        ))}
+      </g>
+      <g class="dtn__cac-nut">
+        {duLieu.nut.map((n) => {
+          const r = banKinh(bac.get(n.id) ?? 0);
+          return (
+            <g class={`dtn__nut dtn__nut--${n.nhom}`} data-id={n.id} data-r={f1(r)} tabindex="0" role="button"
+              aria-label={`${n.nhan}, nối với ${bac.get(n.id)} khái niệm`}
+              transform={`translate(${f1(p[n.id].x)} ${f1(p[n.id].y)})`}>
+              <circle class="dtn__vang" r={f1(r + 9)} />
+              <circle class="dtn__cham" r={f1(r)} />
+              <text y={f1(r + 15)} class={(bac.get(n.id) ?? 0) >= 5 ? 'dtn__to' : ''}>{n.nhan}</text>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+
+  <aside class="dtn__ben" aria-live="polite">
+    <div data-mac-dinh>
+      <p class="dtn__so"><b>{ids.length}</b> khái niệm</p>
+      <p class="dtn__so"><b>{duLieu.canh.length}</b> liên kết</p>
+      <ul class="dtn__chu-giai mono">
+        <li><i class="dtn__i dtn__i--chu-de"></i>{soChuDe} chủ đề lớn</li>
+        <li><i class="dtn__i dtn__i--khai-niem"></i>{ids.length - soChuDe} khái niệm</li>
+      </ul>
+      <p class="dtn__goi">Chấm càng to, khái niệm càng nối với nhiều thứ khác. Rê chuột hoặc chạm vào một chấm để xem nó nối với đâu.</p>
+    </div>
+    <div data-chi-tiet hidden>
+      <p class="dtn__loai mono" data-loai></p>
+      <h3 class="dtn__ten" data-ten></h3>
+      <p class="dtn__phu" data-phu></p>
+      <ul class="dtn-ds" data-ds></ul>
+    </div>
+  </aside>
+</div>
+
+<script is:inline type="application/json" data-dtn-du-lieu set:html={JSON.stringify({ nut: duLieu.nut, canh: duLieu.canh })} />
+
+<style>
+  .dtn { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; border: 1px solid var(--line-strong); background: var(--bg-sunk); }
+  @media (max-width: 860px) { .dtn { grid-template-columns: 1fr; } }
+  .dtn__khung { position: relative; overflow: hidden; min-width: 0;
+    background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 62%); }
+  svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; transition: opacity 0.6s ease; }
+  :global(html:not(.no-js)) .dtn:not(.dtn--san) svg { opacity: 0; }
+
+  line { stroke: var(--line-strong); stroke-width: var(--day); opacity: 0.55; transition: opacity 0.25s, stroke 0.25s; }
+  .dtn__nut { cursor: grab; outline: none; touch-action: none; transition: opacity 0.25s; }
+  .dtn__nut:active { cursor: grabbing; }
+  .dtn__cham { fill: var(--ink-dim); transition: fill 0.25s, r 0.25s var(--ease-nay); }
+  .dtn__nut--chu-de .dtn__cham { fill: var(--accent); }
+  .dtn__vang { fill: var(--accent); opacity: 0; transition: opacity 0.3s; }
+  text { font-family: var(--font-body); font-size: 12px; fill: var(--ink-dim); text-anchor: middle; opacity: 0.55; pointer-events: none; transition: opacity 0.25s, font-size 0.25s; paint-order: stroke; stroke: var(--bg-sunk); stroke-width: 4px; }
+  text.dtn__to { opacity: 0.9; }
+
+  /* Đang soi một nút: nút và hàng xóm sáng, phần còn lại lùi vào bóng tối */
+  .dtn--soi .dtn__nut { opacity: 0.16; }
+  .dtn--soi line { opacity: 0.06; }
+  .dtn--soi .dtn__nut.sang { opacity: 1; }
+  .dtn--soi .dtn__nut.sang text { opacity: 1; fill: var(--ink); }
+  .dtn--soi .dtn__nut.tam .dtn__cham { fill: var(--accent); }
+  .dtn--soi .dtn__nut.tam .dtn__vang { opacity: 0.22; }
+  .dtn--soi .dtn__nut.tam text { font-size: 15px; font-weight: 600; }
+  .dtn--soi line.sang { opacity: 0.95; stroke: var(--accent); stroke-dasharray: 3 7; animation: dtn-chay 0.9s linear infinite; }
+  @keyframes dtn-chay { to { stroke-dashoffset: -10; } }
+  .dtn__nut:focus-visible .dtn__cham { stroke: var(--ink); stroke-width: 2px; }
+
+  .dtn__ben { border-left: 1px solid var(--line); padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; min-height: 14rem; }
+  @media (max-width: 860px) { .dtn__ben { border-left: 0; border-top: 1px solid var(--line); min-height: 0; } }
+  .dtn__ben [hidden] { display: none; }
+  .dtn__so { font-size: var(--step-0); color: var(--ink-dim); }
+  .dtn__so b { font-family: var(--font-display); font-size: var(--step-3); color: var(--ink); font-weight: 700; display: inline-block; margin-right: 0.15em; }
+  .dtn__so + .dtn__so { margin-top: -0.4rem; }
+  .dtn__chu-giai { list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: 0.4rem; font-size: var(--step--1); color: var(--ink-dim); }
+  .dtn__i { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.6em; vertical-align: -0.05em; }
+  .dtn__i--chu-de { background: var(--accent); }
+  .dtn__i--khai-niem { background: var(--ink-dim); }
+  .dtn__goi { margin-top: 1rem; font-size: 0.92rem; line-height: 1.55; color: var(--ink-dim); }
+  .dtn__loai { color: var(--accent); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; }
+  .dtn__ten { font-size: var(--step-2); line-height: 1.15; margin-top: 0.3rem; }
+  .dtn__phu { color: var(--ink-dim); font-size: 0.92rem; margin-top: 0.5rem; }
+
+  @media (max-width: 640px) {
+    text { opacity: 0; font-size: 22px; }
+    text.dtn__to { opacity: 0.75; }
+    .dtn--soi .dtn__nut.tam text { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg, line, .dtn__nut, .dtn__cham, .dtn__vang, text { transition: none; }
+    .dtn--soi line.sang { animation: none; stroke-dasharray: none; }
+  }
+</style>
+
+<style is:global>
+  .dtn-ds { list-style: none; padding: 0; margin: 0.4rem 0 0; display: grid; gap: 2px; max-height: 15rem; overflow: auto; }
+  .dtn-ds button {
+    width: 100%; display: flex; justify-content: space-between; gap: 0.6rem; text-align: left; cursor: pointer;
+    font: inherit; font-size: 0.9rem; color: var(--ink); background: none; border: 0; border-left: 2px solid var(--line-strong);
+    padding: 0.3rem 0.6rem;
+  }
+  .dtn-ds button:hover, .dtn-ds button:focus-visible { border-left-color: var(--accent); background: var(--bg-raised); outline: none; }
+</style>
+
+<script>
+  import { buoc, hangXom, khoiTao, type Canh, type ViTri } from '../../lib/dac-san/do-thi';
+
+  interface Nut { id: string; nhan: string; nhom: string }
+
+  document.querySelectorAll<HTMLElement>('[data-dtn]').forEach((khoi) => {
+    const nguon = khoi.nextElementSibling as HTMLScriptElement | null;
+    if (!nguon?.matches('[data-dtn-du-lieu]')) return;
+    const { nut, canh } = JSON.parse(nguon.textContent || '{}') as { nut: Nut[]; canh: Canh[] };
+    const svg = khoi.querySelector('svg')!;
+    const R = 1000, C = 500;
+    const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const theNut = new Map([...khoi.querySelectorAll<SVGGElement>('.dtn__nut')].map((g) => [g.dataset.id!, g]));
+    const theCanh = [...khoi.querySelectorAll<SVGLineElement>('line')];
+    const thongTin = new Map(nut.map((n) => [n.id, n]));
+
+    // Vị trí hiện tại đọc lại từ HTML dựng sẵn
+    const vt: ViTri[] = nut.map((n) => {
+      const m = theNut.get(n.id)!.getAttribute('transform')!.match(/translate\(([\d.]+) ([\d.]+)\)/)!;
+      return { id: n.id, x: +m[1], y: +m[2], vx: 0, vy: 0 };
+    });
+    const theoId = new Map(vt.map((v) => [v.id, v]));
+
+    const ve = () => {
+      for (const v of vt) theNut.get(v.id)!.setAttribute('transform', `translate(${v.x.toFixed(1)} ${v.y.toFixed(1)})`);
+      for (const l of theCanh) {
+        const a = theoId.get(l.dataset.a!)!, b = theoId.get(l.dataset.b!)!;
+        l.setAttribute('x1', a.x.toFixed(1)); l.setAttribute('y1', a.y.toFixed(1));
+        l.setAttribute('x2', b.x.toFixed(1)); l.setAttribute('y2', b.y.toFixed(1));
+      }
+    };
+
+    // ---- Chạy mô phỏng: nở ra từ tâm lúc đầu, sau đó trôi nhẹ như đang thở ----
+    let alpha = 0, chay = false, nhin = true, t = 0;
+    const lap = () => {
+      t++;
+      if (alpha < 0.03 && !giam) {
+        // trôi nhẹ: mỗi nút một nhịp riêng
+        vt.forEach((v, i) => { if (!v.co_dinh) { v.vx += Math.sin(t / 90 + i * 1.7) * 0.012; v.vy += Math.cos(t / 110 + i * 2.3) * 0.012; } });
+      }
+      buoc(vt, canh, { rong: R, cao: C, alpha: Math.max(alpha, 0.02) });
+      alpha *= 0.985;
+      ve();
+      if (nhin && !giam) requestAnimationFrame(lap); else chay = false;
+    };
+    const khoiDong = (a: number) => {
+      alpha = Math.max(alpha, a);
+      if (giam) { // giảm chuyển động: tính một mạch rồi vẽ, không hoạt hoạ
+        for (let k = 0; k < 120; k++) buoc(vt, canh, { rong: R, cao: C, alpha: 0.3 });
+        ve(); return;
+      }
+      if (!chay && nhin) { chay = true; requestAnimationFrame(lap); }
+    };
+
+    if (!giam) {
+      khoiTao(nut.map((n) => n.id), R, C, 3, 0.15).forEach((v, i) => { vt[i].x = v.x; vt[i].y = v.y; });
+      ve();
+    }
+    khoi.classList.add('dtn--san');
+    new IntersectionObserver(([e]) => { nhin = e.isIntersecting; if (nhin) khoiDong(0); }).observe(svg);
+    khoiDong(1);
+
+    // ---- Soi sáng ----
+    const macDinh = khoi.querySelector<HTMLElement>('[data-mac-dinh]')!;
+    const chiTiet = khoi.querySelector<HTMLElement>('[data-chi-tiet]')!;
+    const ds = khoi.querySelector<HTMLUListElement>('[data-ds]')!;
+    let chon: string | null = null;
+
+    const soi = (id: string | null) => {
+      khoi.classList.toggle('dtn--soi', !!id);
+      theNut.forEach((g) => g.classList.remove('sang', 'tam'));
+      theCanh.forEach((l) => l.classList.remove('sang'));
+      macDinh.hidden = !!id; chiTiet.hidden = !id;
+      if (!id) return;
+      const xom = hangXom(id, canh);
+      theNut.get(id)!.classList.add('sang', 'tam');
+      xom.forEach((x) => theNut.get(x)?.classList.add('sang'));
+      theCanh.forEach((l) => { if (l.dataset.a === id || l.dataset.b === id) l.classList.add('sang'); });
+
+      const n = thongTin.get(id)!;
+      khoi.querySelector('[data-loai]')!.textContent = n.nhom === 'chu-de' ? 'Chủ đề lớn' : 'Khái niệm';
+      khoi.querySelector('[data-ten]')!.textContent = n.nhan;
+      khoi.querySelector('[data-phu]')!.textContent = `Nối với ${xom.size} khái niệm khác`;
+      const lienKet = canh.filter((c) => c.a === id || c.b === id)
+        .map((c) => ({ khac: c.a === id ? c.b : c.a, n: c.n }))
+        .sort((a, b) => b.n - a.n);
+      ds.replaceChildren(...lienKet.map(({ khac }) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.append(thongTin.get(khac)!.nhan);
+        b.addEventListener('click', () => { chon = khac; soi(khac); theNut.get(khac)?.focus({ preventScroll: true }); });
+        b.addEventListener('mouseenter', () => soi(khac));
+        b.addEventListener('mouseleave', () => soi(chon ?? id));
+        li.append(b); return li;
+      }));
+    };
+
+    // ---- Chuột, chạm, bàn phím ----
+    const toaDo = (e: PointerEvent) => {
+      const m = svg.getScreenCTM()!.inverse();
+      const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
+      return { x: pt.x, y: pt.y };
+    };
+    let keo: { id: string; dx: number; dy: number; x0: number; y0: number; da: boolean } | null = null;
+
+    theNut.forEach((g, id) => {
+      g.addEventListener('pointerenter', () => { if (!keo) soi(id); });
+      g.addEventListener('pointerleave', () => { if (!keo) soi(chon); });
+      g.addEventListener('focus', () => soi(id));
+      g.addEventListener('blur', () => soi(chon));
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chon = chon === id ? null : id; soi(chon ?? id); }
+        if (e.key === 'Escape') { chon = null; g.blur(); soi(null); }
+      });
+      g.addEventListener('pointerdown', (e) => {
+        const p = toaDo(e), v = theoId.get(id)!;
+        keo = { id, dx: v.x - p.x, dy: v.y - p.y, x0: e.clientX, y0: e.clientY, da: false };
+        g.setPointerCapture(e.pointerId);
+        soi(id);
+        e.preventDefault();
+      });
+      g.addEventListener('pointermove', (e) => {
+        if (!keo || keo.id !== id) return;
+        if (!keo.da && Math.hypot(e.clientX - keo.x0, e.clientY - keo.y0) < 4) return;
+        keo.da = true;
+        const p = toaDo(e), v = theoId.get(id)!;
+        v.co_dinh = true;
+        v.x = Math.min(R - 20, Math.max(20, p.x + keo.dx));
+        v.y = Math.min(C - 36, Math.max(20, p.y + keo.dy));
+        if (giam) ve(); else khoiDong(0.35);
+      });
+      const tha = () => {
+        if (!keo || keo.id !== id) return;
+        const v = theoId.get(id)!;
+        if (!keo.da) { chon = chon === id ? null : id; soi(chon ?? id); }
+        v.co_dinh = false;
+        if (keo.da && giam) khoiDong(0);
+        keo = null;
+      };
+      g.addEventListener('pointerup', tha);
+      g.addEventListener('pointercancel', tha);
+    });
+    svg.addEventListener('click', (e) => {
+      if (!(e.target as Element).closest('.dtn__nut')) { chon = null; soi(null); }
+    });
+    svg.addEventListener('pointerleave', () => { if (!keo) soi(chon); });
+  });
+</script>
+

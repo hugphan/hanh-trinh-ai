@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import GridBackground from '../components/GridBackground.astro';
+import NhatKyTrucTiep from '../components/NhatKyTrucTiep.astro';
+import Ticker from '../components/Ticker.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ThatBaiDangNho from '../components/ThatBaiDangNho.astro';
+import StatTriple from '../components/StatTriple.astro';
+import { layDuAn } from '../lib/lay-du-an';
+import { demSuCo, soThangHoc, suCoNoiBat } from '../lib/du-an';
+import { DA_HOC } from '../data/nhat-ky';
+const sua = (id: string) => import.meta.env.DEV ? id : undefined;
+
+const ds = await layDuAn();
+const noiBat = ds.find((d) => d.data.noi_bat_trang_chu) ?? ds[0];
+const conLai = ds.filter((d) => d !== noiBat);
+const tong = [
+  { gia_tri: String(ds.length), nhan: 'dự án đã kể' },
+  { gia_tri: String(soThangHoc(ds, new Date())), nhan: 'tháng tự học' },
+  { gia_tri: String(demSuCo(ds)), nhan: 'lần hỏng rồi gỡ' },
+];
+---
+<Base suaChu title="Hành trình AI" description="Hùng tự học làm sản phẩm AI và ghi lại từng dự án: vì sao làm, hỏng ở đâu, gỡ thế nào.">
+  <section class="mo-dau">
+    <GridBackground />
+    <div class="wrap mo-dau__trong">
+      <div class="mo-dau__chu">
+        <p class="mono mo-dau__nho" data-sua-chu={sua('so-lam-viec')}>Sổ làm việc · Hà Nội · từ 2026</p>
+        <h1 data-sua-chu={sua('tieu-de')}>
+          Tự học làm<br />sản phẩm AI.<br /><span>Ghi cả những lần hỏng.</span>
+        </h1>
+        <p class="mo-dau__phu" data-sua-chu={sua('mo-dau')}>
+          Mình là Hùng. Mỗi dự án dưới đây là một câu chuyện thật: vì sao mình làm nó, kẹt ở đâu, gỡ ra sao, và cuối cùng
+          nó chạy được tới đâu.
+        </p>
+        <div class="mo-dau__nut">
+          <a class="nut" href="#du-an" data-nay data-sua-chu={sua('nut-du-an')}>Xem các dự án ↓</a>
+          <a class="nut nut--vien" href="/ve-hung/" data-nay data-sua-chu={sua('nut-ve-hung')}>Mình là ai</a>
+        </div>
+      </div>
+      <NhatKyTrucTiep />
+    </div>
+  </section>
+
+  <Ticker muc={DA_HOC} />
+
+  <section id="du-an" class="wrap khoi" aria-labelledby="da-tieu-de">
+    <header class="khoi__dau">
+      <h2 id="da-tieu-de" data-sua-chu={sua('cac-du-an')}>Các dự án</h2>
+      <a class="link mono" href="/du-an/" data-nay data-sua-chu={sua('nut-tat-ca')}>Xem tất cả, lọc theo chủ đề →</a>
+    </header>
+    {noiBat && <div class="noi-bat" data-hien-dan><ProjectCard duAn={noiBat} lon /></div>}
+    <ul class="luoi-the">
+      {conLai.map((d) => <li data-hien-dan><ProjectCard duAn={d} /></li>)}
+    </ul>
+  </section>
+
+  <ThatBaiDangNho muc={suCoNoiBat(ds)} />
+
+  <section class="wrap khoi" aria-label="Tóm lại bằng số">
+    <StatTriple muc={tong} />
+  </section>
+</Base>
+
+<style>
+  .mo-dau { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .mo-dau__trong {
+    position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 4vw, 4rem);
+    align-items: center; padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+  .mo-dau__nho { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+  h1 { font-size: var(--step-4); }
+  h1 span { color: var(--accent); }
+  .mo-dau__phu { color: var(--ink-dim); max-width: 46ch; margin-top: 1.5rem; font-size: var(--step-1); line-height: 1.5; }
+  .mo-dau__nut { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  @media (max-width: 900px) { .mo-dau__trong { grid-template-columns: 1fr; } }
+
+  .khoi { padding-top: 5rem; }
+  .khoi__dau { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .khoi__dau h2 { font-size: var(--step-3); }
+  .khoi__dau .mono { color: var(--ink-dim); }
+  .noi-bat { margin-bottom: 1.5rem; }
+  .luoi-the { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; }
+</style>

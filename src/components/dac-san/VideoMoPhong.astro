@@ -1,0 +1,159 @@
+---
+const canh = [
+  { giay: 0, ten: 'Mở bài', tieuDe: 'Định giá trái phiếu', dong: ['Trái phiếu mang lại những khoản tiền nào?'] },
+  { giay: 5, ten: 'Khái niệm', tieuDe: 'Trái phiếu là gì?', dong: ['Người mua cho tổ chức phát hành vay tiền.', 'Đến hạn, tổ chức phát hành hoàn trả tiền gốc.'] },
+  { giay: 10, ten: 'Dòng tiền', tieuDe: 'Hai khoản cần tính', dong: ['Tiền lãi nhận theo kỳ', 'Tiền gốc nhận khi đáo hạn'] },
+  { giay: 15, ten: 'Định giá', tieuDe: 'Giá hôm nay', dong: ['Quy từng khoản tiền về giá trị hiện tại.', 'Cộng các giá trị đó để ra giá trái phiếu.'] },
+];
+const thoiLuong = 20;
+---
+
+<video-mo-phong class="vmp">
+  <div class="vmp__man">
+    <div class="vmp__nhan mono">Bài giảng mô phỏng</div>
+    {canh.map((c, i) => (
+      <div class="vmp__slide" data-giay={c.giay} data-ten={c.ten} hidden={i !== 0}>
+        <span class="vmp__muc mono">{c.ten}</span>
+        <p class="vmp__tieu-de">{c.tieuDe}</p>
+        <ul>{c.dong.map((dong) => <li>{dong}</li>)}</ul>
+      </div>
+    ))}
+    <div class="vmp__giang-vien" aria-hidden="true">
+      <div class="vmp__buc"></div>
+      <div class="vmp__nguoi">
+        <div class="vmp__dau"></div>
+        <div class="vmp__co"></div>
+        <div class="vmp__ao"></div>
+      </div>
+    </div>
+  </div>
+  <div class="vmp__dieu-khien">
+    <button type="button" data-phat aria-label="Phát mô phỏng">▸ Phát</button>
+    <input type="range" min="0" max={thoiLuong} step="0.1" value="0" aria-label="Tua mô phỏng" aria-valuetext="0 giây, Mở bài" />
+    <span class="mono"><span data-thoi-gian>0:00</span> / 0:{thoiLuong}</span>
+  </div>
+  <div class="vmp__moc" role="group" aria-label="Mốc chuyển slide">
+    {canh.map((c, i) => (
+      <button type="button" data-moc={c.giay} aria-current={i === 0 ? 'true' : undefined}>
+        <span class="mono">0:{String(c.giay).padStart(2, '0')}</span>{c.ten}
+      </button>
+    ))}
+  </div>
+</video-mo-phong>
+
+<style>
+  .vmp { display: block; }
+  .vmp__man {
+    container-type: inline-size; display: grid; grid-template-columns: 55fr 45fr;
+    position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9;
+    background: #fff; color: #1a1414; border: 1px solid var(--line-strong);
+    border-bottom: clamp(4px, 0.7vw, 8px) solid var(--accent);
+  }
+  .vmp__nhan { position: absolute; z-index: 1; top: 7%; left: 5%; color: #a7121b; font-size: 2.6cqi; }
+  .vmp__slide { align-self: center; padding: 10% 5% 4% 9%; }
+  .vmp__muc { display: block; font-size: 2.5cqi; color: #5b5050; margin-bottom: 0.55em; }
+  .vmp__tieu-de { font: 700 5.4cqi/1.04 'Archivo', Arial, sans-serif; margin: 0; text-wrap: balance; }
+  .vmp__slide ul { list-style: none; margin: 1em 0 0; padding: 0; font-size: 2.85cqi; line-height: 1.35; }
+  .vmp__slide li { border-left: 2px solid #b5121b; padding-left: 0.65em; margin-top: 0.5em; }
+  .vmp__giang-vien { grid-column: 2; position: relative; overflow: hidden; background: #f4ebe7; }
+  .vmp__buc { position: absolute; width: 74%; height: 79%; left: 13%; bottom: 0; border: 1px solid #d8c1b8; border-bottom: 0; border-radius: 50% 50% 0 0 / 33% 33% 0 0; background: #edddd7; }
+  .vmp__nguoi { position: absolute; width: 70%; height: 64%; bottom: 0; left: 15%; }
+  .vmp__dau { position: absolute; z-index: 1; width: 37%; height: 43%; left: 31.5%; top: 0; background: #d39e81; border-radius: 46% 46% 46% 46%; border-top: 3cqi solid #2a2224; }
+  .vmp__dau::before { content: ''; position: absolute; width: 7%; aspect-ratio: 1; top: 31%; left: 30%; border-radius: 50%; background: #42302c; box-shadow: 2.8cqi 0 #42302c; }
+  .vmp__dau::after { content: ''; position: absolute; width: 20%; height: 6%; bottom: 24%; left: 42%; border-bottom: 1px solid #764935; border-radius: 50%; }
+  .vmp__co { position: absolute; width: 16%; height: 23%; left: 42%; top: 28%; background: #bd8468; }
+  .vmp__ao { position: absolute; width: 86%; height: 59%; bottom: 0; left: 7%; background: #433439; border-radius: 42% 42% 0 0 / 45% 45% 0 0; }
+  .vmp__ao::before { content: ''; position: absolute; inset: 0 36% 0; background: #faf5f0; clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%); }
+  .vmp__dieu-khien { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem; border: 1px solid var(--line-strong); border-top: 0; }
+  .vmp__dieu-khien input { flex: 1; min-width: 0; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .vmp__dieu-khien > span { font-size: 0.72rem; white-space: nowrap; color: var(--ink-dim); }
+  .vmp button { font: inherit; font-size: 0.83rem; text-align: left; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); padding: 0.35rem 0.5rem; cursor: pointer; }
+  .vmp button:focus-visible, .vmp input:focus-visible { outline: 2px solid var(--accent); }
+  .vmp button[data-phat] { min-width: 5.1rem; text-align: center; }
+  .vmp__moc { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 4px; margin-top: 0.45rem; }
+  .vmp__moc button[aria-current='true'] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+  .vmp__moc span { display: block; color: var(--ink-dim); font-size: 0.7rem; }
+  @container (max-width: 480px) { .vmp__moc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  :global(.no-js) .vmp__dieu-khien, :global(.no-js) .vmp__moc { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vmp__dau { animation: vmp-gat-dau 4s ease-in-out infinite paused; }
+    .vmp[data-dang-phat] .vmp__dau { animation-play-state: running; }
+    @keyframes vmp-gat-dau {
+      40% { transform: translateY(3%) rotate(-3deg); }
+      65% { transform: rotate(2deg); }
+    }
+  }
+</style>
+
+<script>
+  import { slideTaiGiay } from '../../lib/dac-san/so-sanh';
+
+  class VideoMoPhong extends HTMLElement {
+    connectedCallback() {
+      const phat = this.querySelector<HTMLButtonElement>('[data-phat]')!;
+      const thanhTua = this.querySelector<HTMLInputElement>('input')!;
+      const dongHo = this.querySelector<HTMLElement>('[data-thoi-gian]')!;
+      const canh = [...this.querySelectorAll<HTMLElement>('[data-giay]')];
+      const nutMoc = [...this.querySelectorAll<HTMLButtonElement>('[data-moc]')];
+      const moc = canh.map((c, slide) => ({ giay: Number(c.dataset.giay), slide }));
+      const thoiLuong = Number(thanhTua.max);
+      let giay = 0;
+      let batDau = 0;
+      let khung: number | undefined;
+      let slideHienTai = 0;
+
+      const hien = (t: number) => {
+        giay = Math.min(t, thoiLuong);
+        thanhTua.value = String(giay);
+        const giayTron = Math.floor(giay);
+        dongHo.textContent = `0:${String(giayTron).padStart(2, '0')}`;
+        const i = slideTaiGiay(moc, giay);
+        thanhTua.setAttribute('aria-valuetext', `${giayTron} giây, ${canh[i].dataset.ten}`);
+        if (i === slideHienTai) return;
+        canh[slideHienTai].hidden = true;
+        nutMoc[slideHienTai].removeAttribute('aria-current');
+        canh[i].hidden = false;
+        nutMoc[i].setAttribute('aria-current', 'true');
+        slideHienTai = i;
+      };
+
+      const datNutPhat = (nhan: string, vanBan: string) => {
+        phat.textContent = vanBan;
+        phat.setAttribute('aria-label', nhan);
+      };
+      const dung = () => {
+        if (khung !== undefined) cancelAnimationFrame(khung);
+        khung = undefined;
+        this.removeAttribute('data-dang-phat');
+        if (giay === thoiLuong) datNutPhat('Phát lại mô phỏng', '↻ Phát lại');
+        else datNutPhat('Phát mô phỏng', '▸ Phát');
+      };
+      const chay = (luc: number) => {
+        hien((luc - batDau) / 1000);
+        if (giay >= thoiLuong) dung();
+        else khung = requestAnimationFrame(chay);
+      };
+      const tua = (t: number) => {
+        hien(t);
+        batDau = performance.now() - giay * 1000;
+        if (giay === thoiLuong) dung();
+        else if (khung === undefined) datNutPhat('Phát mô phỏng', '▸ Phát');
+      };
+
+      phat.addEventListener('click', () => {
+        if (khung !== undefined) { dung(); return; }
+        tua(giay === thoiLuong ? 0 : giay);
+        datNutPhat('Tạm dừng mô phỏng', 'Ⅱ Dừng');
+        this.setAttribute('data-dang-phat', '');
+        khung = requestAnimationFrame(chay);
+      });
+      thanhTua.addEventListener('input', () => tua(thanhTua.valueAsNumber));
+      nutMoc.forEach((nut) => nut.addEventListener('click', () => tua(Number(nut.dataset.moc))));
+
+      const chang = this.closest<HTMLElement>('[role=tabpanel]')!;
+      new MutationObserver(() => { if (chang.hidden) dung(); }).observe(chang, { attributeFilter: ['hidden'] });
+    }
+  }
+
+  if (!customElements.get('video-mo-phong')) customElements.define('video-mo-phong', VideoMoPhong);
+</script>

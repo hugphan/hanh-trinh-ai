@@ -1,0 +1,125 @@
+---
+ten: Money Lab, vừa học code vừa học về tiền
+mo_ta: Web app tự viết để học tài chính cá nhân bằng cách làm. Mỗi bài có công cụ tính thật, chạy trên số liệu Việt Nam.
+noi_bat_trang_chu: true
+trang_thai: dang-lam
+chu_de: [cong-cu-ca-nhan, giao-duc]
+bat_dau: 2026-07
+con_so:
+  - { gia_tri: "10/13", nhan: "bài trong lộ trình đã xong" }
+  - { gia_tri: "8", nhan: "bài thêm về chứng khoán" }
+  - { gia_tri: "1.258", nhan: "bài kiểm tra tự động" }
+cong_cu: [Python, FastAPI, JavaScript, Chart.js, Postgres, Render, Claude Code]
+su_co:
+  - tieu_de: Một lỗi đăng nhập hoá ra là ba lỗi
+    hien_tuong: Lên bản thật thì đăng nhập Google báo thất bại, trong khi trên máy mình mọi thứ chạy êm.
+    nguyen_nhan: Trên máy mình dùng một loại cơ sở dữ liệu dễ tính, bản thật dùng loại nghiêm hơn. Ba chỗ code chỉ đúng với loại dễ tính, và lỗi bị một đoạn "bắt lỗi rồi im lặng" nuốt mất nên báo nhầm thành lỗi Google.
+    cach_go: Sửa cả ba, bỏ thói quen nuốt lỗi im lặng, bắt buộc ghi nguyên văn lỗi ra nhật ký. Từ đó viết code dữ liệu là tự hỏi "bản thật có hiểu câu này không".
+    noi_bat: true
+  - tieu_de: Lịch sử tài sản lặng lẽ biến mất
+    hien_tuong: Trang chủ không còn so sánh được với tháng trước, dù dữ liệu cũ vẫn nằm đó.
+    nguyen_nhan: Thêm một cột ngày cho bảng ghi tài sản nhưng quên điền ngày cho các dòng cũ. Không có lỗi nào hiện ra, chỉ là các dòng cũ không bao giờ khớp điều kiện tìm.
+    cach_go: Viết bước điền ngày cho dữ liệu cũ, thêm một bài kiểm tra để lần sau thêm cột mà quên điền là báo đỏ ngay.
+  - tieu_de: 648 bài kiểm tra xanh mà mở trang vẫn sai
+    hien_tuong: Ba lần liền mở trang thật là thấy lỗi, trong khi bộ kiểm tra báo mọi thứ đều đạt.
+    nguyen_nhan: Lỗi không nằm ở phép tính mà ở chỗ màn hình không nói ra điều cần nói, ví dụ cột giá không có tiêu đề, đơn vị thiếu chữ.
+    cach_go: Mở trang thật ngay trong lúc làm chứ không đợi tới cuối, mỗi lần mắt người bắt được lỗi thì thêm một phép kiểm cho lỗi đó.
+anh_bia: ../../assets/du-an/money-lab/lab-lai-kep.webp
+ten_app: "MONEY_LAB · Lab"
+giao_dien:
+  nen: "#ECEFDF"
+  nen_noi: "#F5F6E9"
+  nen_chim: "#E3E7D2"
+  net: "#CBD3BA"
+  net_dam: "#9FAA90"
+  chu: "#131A15"
+  chu_phu: "#4F5B51"
+  nhan: "#166534"
+  chu_tren_nhan: "#FFFFFF"
+  loi: "#B91C1C"
+  font_tieu_de: "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+  font_than: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+  font_mono: "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+  do_dam_tieu_de: "700"
+  kieu_tieu_de: "none"
+nhung:
+  url: "https://money-lab.onrender.com/lab.html"
+  nhan: "Bản thật"
+  ghi_chu: "Trang Lab thật của Money Lab nhúng thẳng vào đây. Máy chủ miễn phí nên lần đầu mở phải chờ khoảng nửa phút. Để học, không phải lời khuyên đầu tư."
+giao_dien_toi:
+  nen: "#171b17"
+  nen_noi: "#1e241f"
+  nen_chim: "#121512"
+  net: "#363f37"
+  net_dam: "#4e5a50"
+  chu: "#e8f0e4"
+  chu_phu: "#a3ada4"
+  nhan: "#4ade80"
+  chu_tren_nhan: "#0b0f0c"
+  loi: "#f87171"
+  font_tieu_de: "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+  font_than: "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+  font_mono: "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+  do_dam_tieu_de: "700"
+  kieu_tieu_de: "none"
+lien_ket: { url: "https://money-lab.onrender.com/lab.html", nhan: "Mở Money Lab bản thật" }
+dac_san:
+  ten: CongCuTien
+  huong_dan: "Đổi số trong ô rồi xem kết quả đổi theo. Gõ kiểu 10tr, 2,5 tỷ hay 10.000.000 đều được."
+  ghi_chu: "Số liệu 2015-2025 tổng hợp từ VNDirect, SJC, nhóm ngân hàng thương mại nhà nước, Cục Thống kê và fmarket. VN-Index chưa tính cổ tức. Để học, không phải lời khuyên đầu tư."
+thu_tu: 1
+nhap: true
+---
+import anhLoTrinh from '../../assets/du-an/money-lab/lo-trinh.webp';
+
+## Vì sao làm
+
+Mình muốn học hai thứ cùng lúc: viết code và hiểu về tiền. Đọc sách tài chính thì hiểu, nhưng gập sách lại là quên. Học code bằng bài tập mẫu thì chán, vì chẳng dùng vào việc gì.
+
+Nên mình gộp hai thứ lại. Tự làm một web app để học tài chính, mỗi bài có một công cụ tính bằng số liệu thật. Học tới đâu viết code tới đó, và cái mình viết ra mình dùng luôn.
+
+## Bài toán
+
+Mình đặt ra một khuôn chung cho mọi bài học, sáu phần:
+
+1. **Lý thuyết ngắn**, đủ để hiểu khái niệm.
+2. **Ví dụ có thật**, ưu tiên chuyện ở Việt Nam.
+3. **Ghi chú của mình**, viết bằng lời của mình.
+4. **Công cụ thực hành**: tự nhập số, xem kết quả. Phép tính nằm ở phía máy chủ và có bài kiểm tra.
+5. **Câu hỏi ôn tập.**
+6. **Tiến độ**, biết mình đang ở đâu trên lộ trình.
+
+Lộ trình có 13 bài: từ lãi kép, lạm phát, tài sản ròng, tới rủi ro, phân bổ tài sản, chi phí đầu tư, ngân sách, quỹ dự phòng, bảo hiểm, thuế và đích cuối là tự do tài chính. Giữa chừng mình chen thêm một giai đoạn 8 bài về chứng khoán.
+
+Mình cũng muốn ghi lại tài sản thật của mình trong đó, nên phải có đăng nhập và cơ sở dữ liệu trên mạng, mỗi người một vùng riêng.
+
+<HongODau />
+
+## Đã làm thế nào
+
+**Chọn cách đơn giản nhất mình theo được.** Phía máy chủ là Python với FastAPI. Giao diện là HTML, CSS, JavaScript thuần, không dùng bộ khung phức tạp nào, để mình đọc hiểu được từng dòng. Biểu đồ dùng Chart.js.
+
+**Làm bài đầu tiên thật kỹ để thành khuôn.** Bài lãi kép là bài thử. Làm xong nó mới biết khuôn sáu phần có chạy được không, rồi các bài sau chép theo.
+
+**Số liệu thật, ghi rõ nguồn.** VN-Index, vàng SJC, lãi tiết kiệm 12 tháng, lạm phát, quỹ trái phiếu, quỹ ETF từ 2015 tới 2025. Mỗi chuỗi có ghi lấy từ đâu, thiếu gì (ví dụ VN-Index chưa tính cổ tức).
+
+**Đưa lên mạng, có đăng nhập.** Đăng nhập bằng tài khoản Google, dữ liệu mỗi người tách riêng. Giữa chừng mình chuyển nơi lưu cơ sở dữ liệu sang chỗ khác, có viết công cụ chép và đối chiếu để không mất dòng nào.
+
+**Claude vừa làm vừa dạy.** Mình nhờ Claude giải thích từng khái niệm mới ngay khi gặp, kèm ví dụ. Mục tiêu là học, không chỉ là có sản phẩm.
+
+## Kết quả
+
+Money Lab đang chạy trên mạng, mình dùng nó để theo dõi tài sản của mình: giá vàng, giá chứng chỉ quỹ tự cập nhật, lãi lỗ tự tính. 10 trong 13 bài của lộ trình và cả 8 bài chứng khoán đã có nội dung và công cụ. Còn bảo hiểm, thuế và tự do tài chính.
+
+Có một quy tắc mình thích nhất: không lấy được giá thì màn hình nói thật là không lấy được, chứ không bịa ra một con số dự phòng cho đẹp.
+
+Phần đầu trang là chính Money Lab nhúng vào, đổi số là tính lại ngay như bản thật.
+
+<AnhThat src={anhLoTrinh} ten="MONEY_LAB · Lộ trình" alt="Trang lộ trình học của Money Lab: các module chia theo giai đoạn nền tảng và đầu tư" chu_thich="Trang lộ trình trên bản thật. Mỗi ô là một bài, bài nào cũng có công cụ tính đi kèm. Bản thật mở ở money-lab.onrender.com, máy chủ miễn phí nên lần đầu vào phải chờ khoảng nửa phút." />
+
+## Bài học
+
+- **Đúng trên máy mình chưa phải là đúng.** Bản thật luôn khắt khe hơn. Thử trên môi trường giống bản thật càng sớm càng tốt.
+- **Đừng nuốt lỗi im lặng.** Một lỗi bị giấu sẽ hiện ra ở chỗ khác, với cái tên khác, và tốn gấp mấy lần thời gian để tìm.
+- **Bài kiểm tra không thay được mắt người.** Máy kiểm được phép tính, không kiểm được chuyện màn hình có dễ hiểu không.
+- **Chạy thử trước khi dạy.** Có lần mình định viết một bài học quanh một kết luận, chạy mô phỏng 20 dòng mới thấy kết luận đó sai.

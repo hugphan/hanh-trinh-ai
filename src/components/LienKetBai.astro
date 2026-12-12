@@ -1,0 +1,9 @@
+---
+// Link sang bài dự án nếu bài đang hiện; bài nháp bị ẩn thì chỉ hiện chữ thường.
+import { layDuAn } from '../lib/lay-du-an';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const coBai = (await layDuAn()).some((d) => d.id === slug);
+---
+{coBai ? <a class="link nhan" href={`/du-an/${slug}/`}><slot /></a> : <slot />}
+<style>.nhan { color: var(--accent); }</style>

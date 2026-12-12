@@ -1,0 +1,51 @@
+---
+/**
+ * Phần xem ở đầu bài, trải ngang hết khổ trang, không khung cửa sổ, không tab.
+ * Có `nhung` (app công khai): nhúng thẳng bản thật, khổ ngang để app hiện bản máy tính.
+ * Không có: đặt món tương tác của bài (slot mặc định), kèm một dòng hướng dẫn ngắn.
+ * Hành vi (tải iframe, đổi sáng/tối) ở src/scripts/khung-xem.ts.
+ */
+interface Props {
+  ten_app: string;
+  nhung?: { url: string };
+  huong_dan?: string;
+}
+const { ten_app, nhung, huong_dan } = Astro.props;
+---
+{nhung ? (
+  <div class="kx kx--nhung">
+    <div class="kx__cho mono" data-cho>
+      <span class="kx__vach" aria-hidden="true"></span>
+      <span>Đang mở {ten_app}…</span>
+      <span class="kx__lau">Máy chủ miễn phí đang thức dậy, chờ thêm chút hoặc <a href={nhung.url} target="_blank" rel="noopener">mở ở tab mới ↗</a></span>
+    </div>
+    <iframe data-src={nhung.url} title={`${ten_app}, bản thật`} referrerpolicy="no-referrer"></iframe>
+    <noscript><p class="kx__noscript"><a href={nhung.url} target="_blank" rel="noopener">Mở {ten_app} bản thật ↗</a></p></noscript>
+  </div>
+) : (
+  <div class="kx kx--thu">
+    {huong_dan && <p class="kx__hd mono">▸ {huong_dan}</p>}
+    <slot />
+  </div>
+)}
+
+<style>
+  .kx--nhung { position: relative; border: 1px solid var(--line-strong); background: var(--bg); }
+  iframe { display: block; width: 100%; height: clamp(560px, 80vh, 920px); border: 0; background: var(--bg); }
+  .kx__cho { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 2rem; text-align: center; color: var(--ink-dim); background: var(--bg); font-size: var(--step--1); }
+  .kx__cho[hidden] { display: none; }
+  .kx__vach { width: 8rem; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: kx-chay 1.2s linear infinite; }
+  @keyframes kx-chay { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+  .kx__lau { display: none; max-width: 34ch; line-height: 1.6; }
+  .kx__cho--lau .kx__lau { display: block; }
+  .kx__lau a, .kx__noscript a { color: var(--accent); }
+  .kx__noscript { padding: 2rem; }
+  @media (prefers-reduced-motion: reduce) { .kx__vach { animation: none; background: var(--accent); } }
+
+  /* slide 16:9 trải hết khổ thì cao quá màn hình: giữ vừa một màn */
+  .kx--thu:has(:global(.dd)) { max-width: 1000px; }
+  .kx__hd { color: var(--ink-dim); font-size: var(--step--1); margin-bottom: 0.8rem; }
+  .kx__hd::first-letter { color: var(--accent); }
+
+  :global(.no-js) .kx iframe, :global(.no-js) .kx__cho { display: none; }
+</style>

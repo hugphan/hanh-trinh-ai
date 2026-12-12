@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Mockup AI Window Hub v0.4.1 (chế độ Tập trung, macOS tối). Vẽ lại theo README và mã nguồn app;
+     nội dung cửa sổ là khối giả, không có chat thật. Chụp: node scripts/chup-man-hinh.mjs file://.../ai-window-hub.html out.png 1440 900 -->
+<html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#5b6b86;font:13px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;color:#e6e6e6;height:900px;padding:22px 26px}
+.win{height:100%;background:#1e1e1e;border-radius:11px;border:1px solid #4a4a4a;box-shadow:0 22px 60px #0008;display:flex;flex-direction:column;overflow:hidden}
+.title{height:40px;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #333;background:#2a2a2a;gap:18px}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.title b{font-weight:600;font-size:13px;color:#d0d0d0;flex:1;text-align:center;margin-right:200px}
+.seg{display:flex;background:#3a3a3a;border-radius:6px;padding:2px}.seg span{padding:3px 12px;border-radius:5px;font-size:12px;color:#cfcfcf}
+.seg .on{background:#636363;color:#fff}
+.tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #333;background:#242424}
+.tab{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;color:#bdbdbd;border:1px solid #3a3a3a;display:flex;gap:6px;align-items:center}
+.tab em{font-style:normal;color:#8a8a8a}.tab.on{background:#0a84ff;border-color:#0a84ff;color:#fff}.tab.on em{color:#d6e8ff}
+.tab .g{width:7px;height:7px;border-radius:50%;background:#30d158}
+.body{flex:1;display:flex;min-height:0}
+.col{width:300px;padding:12px;display:flex;flex-direction:column;gap:10px;background:#232323;border-right:1px solid #333;overflow:hidden}
+.tile{border:1px solid #3a3a3a;border-radius:10px;background:#2b2b2b;padding:8px;position:relative}
+.tile.on{border:2px solid #0a84ff;padding:7px}
+.thumb{height:118px;border-radius:6px;background:#161616;padding:10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.thumb i{display:block;height:6px;border-radius:3px;background:#3c3c3c}
+.thumb i.s{width:55%}.thumb i.m{width:80%}.thumb i.a{background:#6b4f3a;width:40%}.thumb i.c{background:#2f5d8a;width:62%}.thumb i.v{background:#3a5e45;width:48%}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:12px}
+.meta b{font-weight:500;color:#e6e6e6}.meta span{color:#8f8f8f;font-size:11px}
+.x{position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:50%;background:#444;color:#bbb;font-size:10px;display:grid;place-items:center}
+.gd{position:absolute;top:13px;left:13px;width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 0 2px #161616}
+.add{border:1px dashed #4a4a4a;border-radius:10px;padding:12px;text-align:center;color:#9a9a9a;font-size:12px}
+.split{width:6px;background:#1e1e1e;border-right:1px solid #333;display:grid;place-items:center}.split::after{content:"";width:2px;height:28px;border-radius:1px;background:#555}
+.chat{flex:1;padding:14px;display:flex;flex-direction:column;min-width:0}
+.cw{flex:1;border-radius:10px;border:1px solid #3a3a3a;background:#262624;display:flex;flex-direction:column;overflow:hidden}
+.cw .bar{height:34px;border-bottom:1px solid #3a3a3a;display:flex;align-items:center;padding:0 12px;gap:8px;color:#a8a8a8;font-size:12px}
+.cw .bar .dots i{width:10px;height:10px}
+.side{display:flex;flex:1;min-height:0}
+.sb{width:210px;border-right:1px solid #383836;padding:14px;display:flex;flex-direction:column;gap:10px}
+.sb i{display:block;height:8px;border-radius:4px;background:#3a3a38}.sb i.on{background:#55524c}
+.main{flex:1;padding:26px 40px;display:flex;flex-direction:column;gap:12px}
+.main i{display:block;height:9px;border-radius:5px;background:#3d3d3a}
+.bub{align-self:flex-end;width:46%;background:#3a3936;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bub i{background:#5a5853}
+.tool{border:1px solid #3d3d3a;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;width:70%}
+.tool i{background:#33463a}
+.inp{margin-top:auto;height:54px;border:1px solid #4a4a46;border-radius:12px;background:#2e2e2b}
+.foot{height:34px;border-top:1px solid #333;background:#242424;display:flex;align-items:center;padding:0 14px;gap:16px;font-size:12px;color:#a0a0a0}
+.cb{display:flex;align-items:center;gap:6px;color:#d0d0d0}.cb i{width:14px;height:14px;border-radius:4px;background:#0a84ff;display:grid;place-items:center;color:#fff;font-size:10px;font-style:normal}
+.foot .r{margin-left:auto}
+</style></head><body>
+<div class="win">
+  <div class="title"><div class="dots"><i></i><i></i><i></i></div><b>AI Window Hub</b><div class="seg"><span class="on">Tập trung</span><span>Grid</span></div></div>
+  <div class="tabs">
+    <div class="tab on"><span class="g"></span>11.Hanh-Trinh-AI <em>3</em></div>
+    <div class="tab">07.Thu-Vien-Sach <em>1</em></div>
+    <div class="tab">08.May-Chu-AI <em>2</em></div>
+    <div class="tab">Claude Project <em>2</em></div>
+    <div class="tab">Chưa rõ <em>1</em></div>
+  </div>
+  <div class="body">
+    <div class="col">
+      <div class="tile on"><div class="thumb"><i class="a"></i><i class="m"></i><i></i><i class="s"></i><i class="m"></i><i class="s"></i></div><div class="x">×</div>
+        <div class="meta"><b>Claude</b><span>hoạt động 1 phút trước</span></div></div>
+      <div class="tile"><div class="thumb"><i class="c"></i><i class="m"></i><i class="s"></i><i class="m"></i><i></i></div><div class="x">×</div>
+        <div class="meta"><b>Codex</b><span>hoạt động 12 phút trước</span></div></div>
+      <div class="tile"><div class="gd"></div><div class="thumb"><i class="v"></i><i class="s"></i><i class="m"></i><i></i><i class="s"></i></div><div class="x">×</div>
+        <div class="meta"><b>Antigravity</b><span>đang chạy</span></div></div>
+      <div class="add">+ Thêm</div>
+    </div>
+    <div class="split"></div>
+    <div class="chat">
+      <div class="cw">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div>Claude</div>
+        <div class="side">
+          <div class="sb"><i class="on"></i><i></i><i style="width:70%"></i><i></i><i style="width:60%"></i><i></i></div>
+          <div class="main">
+            <div class="bub"><i></i><i style="width:70%"></i></div>
+            <i style="width:88%"></i><i style="width:76%"></i><i style="width:82%"></i>
+            <div class="tool"><i style="width:40%"></i><i style="width:85%"></i><i style="width:60%"></i></div>
+            <i style="width:70%"></i><i style="width:52%"></i>
+            <div class="inp"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="cb"><i>✓</i>Giữ kích thước khi chuyển</span><span>Cửa sổ thật đang ở vùng chat</span><span class="r">9 cửa sổ · 5 project</span></div>
+</div>
+</body></html>

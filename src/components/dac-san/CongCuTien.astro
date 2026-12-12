@@ -1,0 +1,188 @@
+---
+/**
+ * Món đặc sản bài Money Lab: 3 công cụ (lãi kép, lạm phát, so sánh lớp tài sản).
+ * Kết quả ban đầu tính sẵn lúc build bằng chính các hàm trong src/lib/dac-san/tien.ts,
+ * nên không JS vẫn thấy một bộ số mẫu. JS chỉ tính lại khi đổi ô.
+ */
+import duLieu from '../../data/dac-san/thi-truong-vn.json';
+import { laiKep, sucMua, soSanhLop, khoangNam } from '../../lib/dac-san/tien';
+const LOP = ['vn-index', 'quy-etf-vn30', 'vang-sjc', 'trai-phieu-vff', 'tiet-kiem-12t'];
+const [namDau, namCuoi] = khoangNam(duLieu);
+const vnd = (n: number) => n.toLocaleString('vi-VN') + ' đ';
+const lk = laiKep(10_000_000, 12_000_000, 8, 10);
+const sm = sucMua(100_000_000, 4, 10);
+const ss = soSanhLop(duLieu, 100_000_000, namDau, namCuoi, LOP).sort((a, b) => b.cuoi - a.cuoi);
+const maxSS = Math.max(...ss.map((l) => l.cuoi));
+---
+<div class="cct" data-nam-dau={namDau} data-nam-cuoi={namCuoi}>
+  <div class="cct__tab" role="tablist" aria-label="Chọn công cụ">
+    <button type="button" role="tab" id="cct-t1" aria-controls="cct-p1" aria-selected="true">Lãi kép</button>
+    <button type="button" role="tab" id="cct-t2" aria-controls="cct-p2" aria-selected="false" tabindex="-1">Lạm phát ăn mòn</button>
+    <button type="button" role="tab" id="cct-t3" aria-controls="cct-p3" aria-selected="false" tabindex="-1">Nếu bỏ tiền từ năm…</button>
+  </div>
+
+  <section id="cct-p1" role="tabpanel" aria-labelledby="cct-t1" data-cc="lai-kep">
+    <div class="cct__o">
+      <label>Tiền ban đầu<input name="goc" inputmode="text" value="10tr" /></label>
+      <label>Góp thêm cuối mỗi năm<input name="gop" inputmode="text" value="12tr" /></label>
+      <label>Lãi mỗi năm (%)<input name="lai" inputmode="decimal" value="8" /></label>
+      <label>Số năm<input name="nam" inputmode="numeric" value="10" /></label>
+    </div>
+    <p class="cct__loi" role="alert"></p>
+    <p class="cct__kq">Sau <b data-k="nam">10</b> năm có <b class="cct__so" data-k="cuoi">{vnd(lk.cuoi)}</b>. Tự góp <b data-k="gop">{vnd(lk.daGop)}</b>, tiền lãi đẻ ra <b data-k="lai">{vnd(lk.tienLai)}</b>.</p>
+    <div class="cct__cot" aria-hidden="true" data-k="cot">
+      {lk.soDu.map((v, n) => {
+        const gopDen = 10_000_000 + 12_000_000 * n;
+        return <span style={`--h:${(v / lk.cuoi) * 100}%;--g:${(gopDen / v) * 100}%`}></span>;
+      })}
+    </div>
+    <p class="cct__chu mono"><i class="cct__m cct__m--gop"></i>tiền tự góp <i class="cct__m cct__m--lai"></i>tiền lãi · mỗi cột một năm</p>
+  </section>
+
+  <section id="cct-p2" role="tabpanel" aria-labelledby="cct-t2" data-cc="lam-phat" hidden>
+    <div class="cct__o">
+      <label>Số tiền hôm nay<input name="tien" inputmode="text" value="100tr" /></label>
+      <label>Lạm phát mỗi năm (%)<input name="lp" inputmode="decimal" value="4" /></label>
+      <label>Số năm<input name="nam" inputmode="numeric" value="10" /></label>
+    </div>
+    <p class="cct__loi" role="alert"></p>
+    <p class="cct__kq">Để nguyên trong két <b data-k="nam">10</b> năm, số tiền đó chỉ còn mua được lượng hàng bằng <b class="cct__so" data-k="cuoi">{vnd(sm.cuoi)}</b> hôm nay. Mất <b data-k="mat">{sm.matPhanTram.toLocaleString('vi-VN')}%</b> sức mua.</p>
+  </section>
+
+  <section id="cct-p3" role="tabpanel" aria-labelledby="cct-t3" data-cc="lop" hidden>
+    <div class="cct__o">
+      <label>Số tiền bỏ vào<input name="tien" inputmode="text" value="100tr" /></label>
+      <label>Từ đầu năm
+        <select name="tu">
+          {Array.from({ length: namCuoi - namDau }, (_, i) => namDau + i).map((n) => <option selected={n === namDau}>{n}</option>)}
+        </select>
+      </label>
+    </div>
+    <p class="cct__loi" role="alert"></p>
+    <p class="cct__kq">Tới cuối năm {namCuoi}, mỗi lớp tài sản thành bao nhiêu (số trong ngoặc là theo sức mua của năm bỏ tiền):</p>
+    <ol class="cct__lop" data-k="lop">
+      {ss.map((l) => (
+        <li style={`--w:${(l.cuoi / maxSS) * 100}%`}>
+          <span class="cct__ten">{l.ten}</span>
+          <span class="cct__thanh"></span>
+          <span class="mono">{vnd(l.cuoi)} <small>({vnd(l.cuoiSucMua)})</small></span>
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<style is:global>
+  .cct__tab { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+  .cct__tab button {
+    font: inherit; font-size: 0.92rem; color: var(--ink-dim); background: transparent; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.4rem 0.8rem;
+  }
+  .cct__tab button[aria-selected='true'] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .cct__o { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.7rem; }
+  .cct__o label { display: flex; flex-direction: column; gap: 0.3rem; font-size: var(--step--1); color: var(--ink-dim); }
+  .cct__o input, .cct__o select {
+    font: inherit; font-size: var(--step-0); color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 0.45rem 0.6rem; min-width: 0;
+  }
+  .cct__o input[aria-invalid='true'] { border-color: var(--loi); }
+  .cct__loi { color: var(--loi); min-height: 1.4em; font-size: 0.9rem; margin: 0.4rem 0; }
+  .cct__kq { max-width: 60ch; }
+  .cct__so { color: var(--accent); font-size: 1.15em; }
+  .cct__cot { display: flex; align-items: flex-end; gap: 3px; height: 9rem; margin-top: 1rem; border-bottom: 1px solid var(--line-strong); }
+  .cct__cot span {
+    flex: 1; height: var(--h); min-height: 2px;
+    background: linear-gradient(to top, var(--ink-dim) var(--g), var(--accent) var(--g));
+  }
+  .cct__chu { font-size: var(--step--1); color: var(--ink-dim); margin-top: 0.4rem; }
+  .cct__m { display: inline-block; width: 0.7em; height: 0.7em; margin: 0 0.3em 0 0.6em; vertical-align: -0.05em; }
+  .cct__m--gop { background: var(--ink-dim); margin-left: 0; }
+  .cct__m--lai { background: var(--accent); }
+  .cct__lop { list-style: none; padding: 0; margin: 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.7rem; }
+  .cct__lop li { display: grid; grid-template-columns: 1fr; gap: 0.2rem; }
+  .cct__thanh { height: 0.6rem; width: var(--w); background: var(--accent); }
+  .cct__lop small { color: var(--ink-dim); }
+</style>
+
+<script>
+  import duLieu from '../../data/dac-san/thi-truong-vn.json';
+  import { laiKep, sucMua, soSanhLop, docSo } from '../../lib/dac-san/tien';
+  const vnd = (n: number) => n.toLocaleString('vi-VN') + ' đ';
+  /** Ô tiền làm tròn về đồng; ô phần trăm giữ số lẻ. */
+  const tron = (v: number | null) => (v === null ? null : Math.round(v));
+  const LOP = ['vn-index', 'quy-etf-vn30', 'vang-sjc', 'trai-phieu-vff', 'tiet-kiem-12t'];
+
+  document.querySelectorAll<HTMLElement>('.cct').forEach((khoi) => {
+    // Tab: bấm hoặc mũi tên trái/phải
+    const tabs = [...khoi.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const chon = (i: number) => tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+      khoi.querySelector<HTMLElement>('#' + t.getAttribute('aria-controls'))!.hidden = i !== j;
+      if (i === j) t.focus();
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => chon(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') chon((i + 1) % tabs.length);
+        if (e.key === 'ArrowLeft') chon((i + tabs.length - 1) % tabs.length);
+      });
+    });
+
+    const namCuoi = Number(khoi.dataset.namCuoi);
+
+    khoi.querySelectorAll<HTMLElement>('[role=tabpanel]').forEach((p) => {
+      const o = (ten: string) => p.querySelector<HTMLInputElement>(`[name=${ten}]`)!;
+      const k = (ten: string) => p.querySelector<HTMLElement>(`[data-k=${ten}]`)!;
+      const loi = p.querySelector<HTMLElement>('.cct__loi')!;
+      /** Đọc một ô: sai thì đánh dấu và trả null. */
+      const doc = (ten: string, min: number, max: number, nhan: string): number | null => {
+        const v = docSo(o(ten).value);
+        const ok = v !== null && v >= min && v <= max;
+        o(ten).setAttribute('aria-invalid', String(!ok));
+        if (!ok) loi.textContent = `${nhan}: nhập số từ ${min.toLocaleString('vi-VN')} tới ${max.toLocaleString('vi-VN')}.`;
+        return ok ? v : null;
+      };
+      const tinh = () => {
+        loi.textContent = '';
+        const cc = p.dataset.cc;
+        if (cc === 'lai-kep') {
+          const goc = tron(doc('goc', 0, 1e12, 'Tiền ban đầu'));
+          const gop = tron(doc('gop', 0, 1e11, 'Góp mỗi năm'));
+          const lai = doc('lai', 0, 50, 'Lãi mỗi năm');
+          const nam = doc('nam', 1, 50, 'Số năm');
+          if (goc === null || gop === null || lai === null || nam === null) return;
+          const r = laiKep(goc, gop, lai, Math.round(nam));
+          k('nam').textContent = String(Math.round(nam));
+          k('cuoi').textContent = vnd(r.cuoi);
+          k('gop').textContent = vnd(r.daGop);
+          k('lai').textContent = vnd(r.tienLai);
+          const max = r.cuoi || 1;
+          k('cot').innerHTML = r.soDu.map((v, n) => {
+            const g = goc + gop * n;
+            return `<span style="--h:${(v / max) * 100}%;--g:${v ? (g / v) * 100 : 100}%"></span>`;
+          }).join('');
+        } else if (cc === 'lam-phat') {
+          const tien = tron(doc('tien', 1, 1e12, 'Số tiền'));
+          const lp = doc('lp', 0, 50, 'Lạm phát');
+          const nam = doc('nam', 1, 50, 'Số năm');
+          if (tien === null || lp === null || nam === null) return;
+          const r = sucMua(tien, lp, Math.round(nam));
+          k('nam').textContent = String(Math.round(nam));
+          k('cuoi').textContent = vnd(r.cuoi);
+          k('mat').textContent = r.matPhanTram.toLocaleString('vi-VN') + '%';
+        } else {
+          const tien = tron(doc('tien', 1, 1e12, 'Số tiền'));
+          if (tien === null) return;
+          const tu = Number(p.querySelector<HTMLSelectElement>('[name=tu]')!.value);
+          const r = soSanhLop(duLieu, tien, tu, namCuoi, LOP).sort((a, b) => b.cuoi - a.cuoi);
+          const max = Math.max(...r.map((l) => l.cuoi));
+          k('lop').innerHTML = r.map((l) =>
+            `<li style="--w:${(l.cuoi / max) * 100}%"><span class="cct__ten">${l.ten}</span><span class="cct__thanh"></span>` +
+            `<span class="mono">${vnd(l.cuoi)} <small>(${vnd(l.cuoiSucMua)})</small></span></li>`).join('');
+        }
+      };
+      p.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', tinh));
+    });
+  });
+</script>

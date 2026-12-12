@@ -1,0 +1,33 @@
+/*
+  Hệ màu "cyanotype": nền xanh cobalt như bản vẽ kỹ thuật in ánh sáng, chữ trắng,
+  một màu nhấn duy nhất là vàng tín hiệu. Hùng chọn 2026-12-08 vì cần tương phản mạnh.
+*/
+:root {
+  --bg: #0b3d91;          /* xanh cobalt bản vẽ */
+  --bg-raised: #0e4aa8;   /* khung đọc bài, thẻ */
+  --bg-sunk: #082f70;
+  --line: #2a64bd;        /* lưới bản vẽ, đường kẻ */
+  --line-strong: #5d8fda;
+  --ink: #ffffff;         /* chữ chính */
+  --ink-dim: #d4e2f7;     /* chữ phụ */
+  --accent: #ffd60a;      /* vàng tín hiệu */
+  --accent-ink: #1a1500;  /* chữ đặt trên nền màu nhấn */
+  --loi: #ffa89e;         /* chỉ dùng cho dấu "hỏng" trong nhật ký */
+
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.85rem);
+  --step-3: clamp(1.8rem, 1.5rem + 1.3vw, 2.6rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3.2vw, 4.4rem);
+
+  --space: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  --wrap: 1440px;
+  --read: 68ch;
+  --radius: 2px;
+  --ease-nay: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

@@ -1,0 +1,487 @@
+{
+ "nguon": "Minh họa: các khái niệm marketing phổ biến, không phải dữ liệu thật trong vault",
+ "nut": [
+  {
+   "id": "khach-hang-muc-tieu",
+   "nhan": "Khách hàng mục tiêu",
+   "nhom": "chu-de"
+  },
+  {
+   "id": "pheu-ban-hang",
+   "nhan": "Phễu bán hàng",
+   "nhom": "chu-de"
+  },
+  {
+   "id": "thuong-hieu",
+   "nhan": "Thương hiệu",
+   "nhom": "chu-de"
+  },
+  {
+   "id": "content-marketing",
+   "nhan": "Content marketing",
+   "nhom": "chu-de"
+  },
+  {
+   "id": "dinh-vi",
+   "nhan": "Định vị",
+   "nhom": "chu-de"
+  },
+  {
+   "id": "chi-so-do-luong",
+   "nhan": "Chỉ số đo lường",
+   "nhom": "chu-de"
+  },
+  {
+   "id": "chan-dung-khach-hang",
+   "nhan": "Chân dung khách hàng",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "noi-dau-khach-hang",
+   "nhan": "Nỗi đau khách hàng",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "hanh-trinh-khach-hang",
+   "nhan": "Hành trình khách hàng",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "phan-khuc-thi-truong",
+   "nhan": "Phân khúc thị trường",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "stp",
+   "nhan": "STP",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "4p",
+   "nhan": "4P",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "usp",
+   "nhan": "USP",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "doi-thu-canh-tranh",
+   "nhan": "Đối thủ cạnh tranh",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "aida",
+   "nhan": "AIDA",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "lead",
+   "nhan": "Lead",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "ty-le-chuyen-doi",
+   "nhan": "Tỷ lệ chuyển đổi",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "landing-page",
+   "nhan": "Landing page",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "cta",
+   "nhan": "CTA",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "upsell",
+   "nhan": "Upsell",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "cross-sell",
+   "nhan": "Cross-sell",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "remarketing",
+   "nhan": "Remarketing",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "email-marketing",
+   "nhan": "Email marketing",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "seo",
+   "nhan": "SEO",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "storytelling",
+   "nhan": "Storytelling",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "social-proof",
+   "nhan": "Social proof",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "testimonial",
+   "nhan": "Testimonial",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "diem-cham",
+   "nhan": "Điểm chạm",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "khach-hang-trung-thanh",
+   "nhan": "Khách hàng trung thành",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "nps",
+   "nhan": "NPS",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "ltv",
+   "nhan": "LTV",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "cac",
+   "nhan": "CAC",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "roi",
+   "nhan": "ROI",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "kpi",
+   "nhan": "KPI",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "a-b-testing",
+   "nhan": "A/B testing",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "gia-tri-cot-loi",
+   "nhan": "Giá trị cốt lõi",
+   "nhom": "khai-niem"
+  },
+  {
+   "id": "viral",
+   "nhan": "Viral",
+   "nhom": "khai-niem"
+  }
+ ],
+ "canh": [
+  {
+   "a": "khach-hang-muc-tieu",
+   "b": "chan-dung-khach-hang",
+   "n": 5
+  },
+  {
+   "a": "khach-hang-muc-tieu",
+   "b": "noi-dau-khach-hang",
+   "n": 4
+  },
+  {
+   "a": "khach-hang-muc-tieu",
+   "b": "hanh-trinh-khach-hang",
+   "n": 4
+  },
+  {
+   "a": "khach-hang-muc-tieu",
+   "b": "phan-khuc-thi-truong",
+   "n": 4
+  },
+  {
+   "a": "khach-hang-muc-tieu",
+   "b": "stp",
+   "n": 3
+  },
+  {
+   "a": "khach-hang-muc-tieu",
+   "b": "dinh-vi",
+   "n": 3
+  },
+  {
+   "a": "khach-hang-muc-tieu",
+   "b": "pheu-ban-hang",
+   "n": 3
+  },
+  {
+   "a": "dinh-vi",
+   "b": "stp",
+   "n": 4
+  },
+  {
+   "a": "dinh-vi",
+   "b": "usp",
+   "n": 5
+  },
+  {
+   "a": "dinh-vi",
+   "b": "doi-thu-canh-tranh",
+   "n": 4
+  },
+  {
+   "a": "dinh-vi",
+   "b": "4p",
+   "n": 3
+  },
+  {
+   "a": "dinh-vi",
+   "b": "thuong-hieu",
+   "n": 4
+  },
+  {
+   "a": "dinh-vi",
+   "b": "gia-tri-cot-loi",
+   "n": 2
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "aida",
+   "n": 5
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "lead",
+   "n": 4
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "ty-le-chuyen-doi",
+   "n": 5
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "landing-page",
+   "n": 3
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "upsell",
+   "n": 3
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "cross-sell",
+   "n": 2
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "remarketing",
+   "n": 3
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "email-marketing",
+   "n": 3
+  },
+  {
+   "a": "pheu-ban-hang",
+   "b": "diem-cham",
+   "n": 2
+  },
+  {
+   "a": "thuong-hieu",
+   "b": "storytelling",
+   "n": 4
+  },
+  {
+   "a": "thuong-hieu",
+   "b": "gia-tri-cot-loi",
+   "n": 4
+  },
+  {
+   "a": "thuong-hieu",
+   "b": "khach-hang-trung-thanh",
+   "n": 3
+  },
+  {
+   "a": "thuong-hieu",
+   "b": "nps",
+   "n": 2
+  },
+  {
+   "a": "thuong-hieu",
+   "b": "social-proof",
+   "n": 2
+  },
+  {
+   "a": "content-marketing",
+   "b": "seo",
+   "n": 4
+  },
+  {
+   "a": "content-marketing",
+   "b": "storytelling",
+   "n": 4
+  },
+  {
+   "a": "content-marketing",
+   "b": "email-marketing",
+   "n": 3
+  },
+  {
+   "a": "content-marketing",
+   "b": "viral",
+   "n": 3
+  },
+  {
+   "a": "content-marketing",
+   "b": "social-proof",
+   "n": 2
+  },
+  {
+   "a": "content-marketing",
+   "b": "noi-dau-khach-hang",
+   "n": 3
+  },
+  {
+   "a": "content-marketing",
+   "b": "hanh-trinh-khach-hang",
+   "n": 2
+  },
+  {
+   "a": "chi-so-do-luong",
+   "b": "kpi",
+   "n": 5
+  },
+  {
+   "a": "chi-so-do-luong",
+   "b": "roi",
+   "n": 4
+  },
+  {
+   "a": "chi-so-do-luong",
+   "b": "cac",
+   "n": 4
+  },
+  {
+   "a": "chi-so-do-luong",
+   "b": "ltv",
+   "n": 4
+  },
+  {
+   "a": "chi-so-do-luong",
+   "b": "nps",
+   "n": 3
+  },
+  {
+   "a": "chi-so-do-luong",
+   "b": "ty-le-chuyen-doi",
+   "n": 4
+  },
+  {
+   "a": "chi-so-do-luong",
+   "b": "a-b-testing",
+   "n": 3
+  },
+  {
+   "a": "landing-page",
+   "b": "cta",
+   "n": 4
+  },
+  {
+   "a": "landing-page",
+   "b": "a-b-testing",
+   "n": 3
+  },
+  {
+   "a": "cta",
+   "b": "aida",
+   "n": 2
+  },
+  {
+   "a": "testimonial",
+   "b": "social-proof",
+   "n": 4
+  },
+  {
+   "a": "testimonial",
+   "b": "landing-page",
+   "n": 2
+  },
+  {
+   "a": "ltv",
+   "b": "cac",
+   "n": 4
+  },
+  {
+   "a": "ltv",
+   "b": "upsell",
+   "n": 3
+  },
+  {
+   "a": "ltv",
+   "b": "khach-hang-trung-thanh",
+   "n": 3
+  },
+  {
+   "a": "nps",
+   "b": "khach-hang-trung-thanh",
+   "n": 3
+  },
+  {
+   "a": "remarketing",
+   "b": "diem-cham",
+   "n": 2
+  },
+  {
+   "a": "hanh-trinh-khach-hang",
+   "b": "diem-cham",
+   "n": 4
+  },
+  {
+   "a": "phan-khuc-thi-truong",
+   "b": "stp",
+   "n": 4
+  },
+  {
+   "a": "4p",
+   "b": "usp",
+   "n": 2
+  },
+  {
+   "a": "viral",
+   "b": "social-proof",
+   "n": 2
+  },
+  {
+   "a": "seo",
+   "b": "landing-page",
+   "n": 2
+  },
+  {
+   "a": "email-marketing",
+   "b": "lead",
+   "n": 3
+  },
+  {
+   "a": "roi",
+   "b": "kpi",
+   "n": 3
+  },
+  {
+   "a": "doi-thu-canh-tranh",
+   "b": "usp",
+   "n": 3
+  }
+ ]
+}

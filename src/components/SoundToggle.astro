@@ -1,0 +1,36 @@
+---
+/** Nút bật/tắt tiếng "tách" khi bấm. Mặc định bật (Hùng chốt 2026-12-08), nhớ lựa chọn. */
+---
+<button class="am mono" type="button" aria-label="Âm thanh" aria-pressed="true" data-nay>
+  <span class="am__den" aria-hidden="true"></span>
+  <span class="am__chu">Âm thanh: bật</span>
+</button>
+
+<style>
+  .am {
+    display: inline-flex; align-items: center; gap: 0.5em;
+    background: none; border: 1px solid var(--line-strong); color: var(--ink-dim);
+    padding: 0.45em 0.8em; border-radius: var(--radius); cursor: pointer;
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .am:hover { color: var(--ink); border-color: var(--ink-dim); }
+  .am__den { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+  .am[aria-pressed='true'] .am__den { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+</style>
+
+<script>
+  import { amThanhDangBat, datAmThanh, tach } from '../scripts/phan-hoi';
+  document.querySelectorAll<HTMLButtonElement>('.am').forEach((nut) => {
+    const ve = () => {
+      const bat = amThanhDangBat();
+      nut.setAttribute('aria-pressed', String(bat));
+      nut.querySelector('.am__chu')!.textContent = `Âm thanh: ${bat ? 'bật' : 'tắt'}`;
+    };
+    ve();
+    nut.addEventListener('click', () => {
+      datAmThanh(!amThanhDangBat());
+      ve();
+      tach(1.3);
+    });
+  });
+</script>

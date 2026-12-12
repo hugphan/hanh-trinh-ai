@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import LienKetBai from '../components/LienKetBai.astro';
+import { DONG_THOI_GIAN } from '../data/dong-thoi-gian';
+import { layDuAn } from '../lib/lay-du-an';
+import { thangVN } from '../lib/du-an';
+
+// Chỉ link sang bài đang thật sự hiện (bài nháp bị ẩn khi build thì không link)
+const coBai = new Set((await layDuAn()).map((d) => d.id));
+const sua = (id: string) => import.meta.env.DEV ? id : undefined;
+---
+<Base suaChu title="Về Hùng" description="Hùng là ai, vì sao lại tự học làm sản phẩm AI, và hành trình tới giờ.">
+  <section class="wrap ve">
+    <div class="ve__chu">
+      <p class="mono ve__nho" data-sua-chu={sua('nhan')}>Về Hùng</p>
+      <h1 data-sua-chu={sua('tieu-de')}>Mình học bằng cách làm.</h1>
+      <div class="ve__than">
+        <p data-sua-chu={sua('ky-thuat')}>
+          Mình là Hùng. Mình xuất thân là dân kỹ thuật: hồi đi học mày mò các dự án IoT, rồi thực tập về bảo mật
+          tại VNPT, sau đó làm vận hành hệ thống.
+        </p>
+        <p data-sua-chu={sua('quay-phim')}>
+          Nhưng mình vốn thích tự do, thích đi khám phá và ghi lại những hình ảnh đẹp của cuộc sống. Thế là mình
+          học thêm quay, chụp, rồi dựng video, và đó là việc mình làm nhiều nhất bây giờ.
+        </p>
+        <p data-sua-chu={sua('tu-dong-hoa')}>
+          Làm video cũng có nhiều việc lặp đi lặp lại như căn chỉnh, cắt source, hay cắt ghép cùng một kiểu cho
+          từng clip. Lúc đó suy nghĩ của dân kỹ thuật lại quay về: có cách nào để máy làm thay không? Mình nhờ AI
+          viết code cùng, rồi gói mỗi việc lặp lại thành một thứ dùng được lâu dài: khi là một app nhỏ, khi là một
+          bộ hướng dẫn để AI tự làm đúng cách mình muốn. Từ đó có{' '}
+          <LienKetBai slug="slide-toi-video">quy trình dựng video bài giảng từ slide tới thành phẩm</LienKetBai>,
+          rồi <LienKetBai slug="ai-window-hub">một app gom các cửa sổ AI về một chỗ</LienKetBai> cho đỡ
+          phải chuyển qua lại.
+        </p>
+        <p data-sua-chu={sua('hoc')}>
+          Có khi là chuyện học. Mình hay học những khóa dài, học xong một thời gian là quên. Nên mình làm một{' '}
+          <LienKetBai slug="bo-nao-thu-hai">"bộ não thứ hai"</LienKetBai> để lưu trữ và tra cứu, khi nào
+          quên chỉ cần mở ra lướt là thấy thứ mình cần. Sách cũng vậy: hơn ba nghìn cuốn giờ nằm trong{' '}
+          <LienKetBai slug="thu-vien-sach">một thư viện có tóm tắt</LienKetBai>, tìm là ra.
+        </p>
+        <p data-sua-chu={sua('tai-chinh')}>
+          Rồi cũng tới lúc mình muốn hiểu thêm về tài chính, nhưng không biết bắt đầu từ đâu, cần học thế nào.
+          Thế là mình dựng luôn cho mình một lộ trình học tài chính, kèm các công cụ minh họa trực quan cho dễ hiểu.
+          Đó là <LienKetBai slug="money-lab">Money Lab</LienKetBai>.
+        </p>
+        <p data-sua-chu={sua('ghi-lai')}>
+          Việc nào mình cũng ghi lại, kể cả những lúc làm hỏng, làm sai hay gặp một khó khăn nào đó. Mình làm trang
+          web này để kể lại những câu chuyện đó. Mỗi bài là chuyện thật: mình đã thử gì, vấp ở đâu, gỡ ra sao, và
+          giờ công cụ đó còn dùng hằng ngày hay đã cất đi. Nếu bạn cũng đang loay hoay với một việc lặp đi lặp lại
+          nào đó, mong là bạn sẽ tìm được chút gì đó từ trang web này.
+        </p>
+        <p data-sua-chu={sua('lien-he')}>
+          Có câu hỏi về dự án nào, hay đang học cùng đường, cứ viết cho mình qua{' '}
+          <a class="link nhan" href="mailto:hungphan2804@gmail.com">hungphan2804@gmail.com</a>.
+        </p>
+      </div>
+    </div>
+
+    <aside class="dtg" aria-labelledby="dtg-tieu-de">
+      <h2 id="dtg-tieu-de" data-sua-chu={sua('duong-di')}>Đường đi tới giờ</h2>
+      <ol>
+        {DONG_THOI_GIAN.map((m) => (
+          <li data-hien-dan>
+            <time class="mono" datetime={m.thang}>{thangVN(m.thang)}</time>
+            {m.slug && coBai.has(m.slug) ? (
+              <a class="link" href={`/du-an/${m.slug}/`} data-nay>{m.ten} →</a>
+            ) : (
+              <span>{m.ten}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .ve { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 6rem); padding-top: clamp(3rem, 6vw, 5rem); }
+  @media (max-width: 900px) { .ve { grid-template-columns: 1fr; } }
+  .ve__nho { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  h1 { font-size: var(--step-4); }
+  .ve__than { margin-top: 2rem; display: grid; gap: 1.1rem; font-size: var(--step-1); line-height: 1.55; color: var(--ink-dim); max-width: 52ch; }
+  .nhan { color: var(--accent); }
+  .dtg { border-left: 1px solid var(--line-strong); padding-left: 1.6rem; align-self: start; }
+  .dtg h2 { font-size: var(--step-2); margin-bottom: 1.4rem; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  li { position: relative; display: grid; gap: 0.15rem; }
+  li::before { content: ''; position: absolute; left: calc(-1.6rem - 4px); top: 0.45rem; width: 7px; height: 7px; background: var(--bg); border: 1px solid var(--accent); }
+  time { color: var(--ink-dim); font-size: 0.75rem; letter-spacing: 0.06em; }
+</style>
