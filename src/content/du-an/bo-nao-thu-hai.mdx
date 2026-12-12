@@ -11,28 +11,20 @@ con_so:
   - { gia_tri: "0 đồng", nhan: "cho phần nghe và cắt ảnh" }
 cong_cu: [Obsidian, Whisper large-v3, PhoWhisper, FFmpeg, OpenCV, Ollama, Claude Code, Python]
 su_co:
-  - tieu_de: Máy nghe chép "subscribe" suốt gần hai tiếng
-    hien_tuong: Với một video dài, bản chép lời của Whisper lặp đi lặp lại chữ "subscribe" suốt gần hai tiếng đầu. Nội dung bài học mất trắng.
+  - tieu_de: "AI bị \"ảo giác\" suốt cả vài tiếng"
+    hien_tuong: "Với một video dài, bản chép lời của Whisper lặp đi lặp lại chữ \"subscribe\" suốt mấy tiếng liền. Nội dung bài học mất trắng."
     nguyen_nhan: Đoạn đầu có nhạc và tiếng ồn. Whisper không nghe ra lời thì tự bịa ra một câu quen thuộc rồi lặp mãi.
-    cach_go: Cho ba bản nghe khác nhau chạy song song. Chỉ có PhoWhisper (bản luyện riêng cho tiếng Việt) giữ được lời thật, nên nó thành "trọng tài" để đối chiếu.
+    cach_go: "Cho ba bộ nghe khác nhau chạy song song. Chỉ PhoWhisper (bản luyện riêng cho tiếng Việt) giữ được lời thật, nên nó làm \"trọng tài\" để đối chiếu. Whisper large-v3 nghe ra nhiều chữ nhất nên làm bản chính."
     noi_bat: true
   - tieu_de: Bản chép lời bị cụt mà không báo lỗi
     hien_tuong: Video dài hai tiếng nhưng bản chép lời dừng giữa chừng, công cụ vẫn báo chạy xong.
     nguyen_nhan: Phần âm thanh trong file video có vài khung bị hỏng. Công cụ nghe gặp chỗ hỏng thì lặng lẽ dừng.
-    cach_go: Luôn tách âm thanh ra một file sạch bằng FFmpeg trước khi cho máy nghe, và cảnh báo nếu độ dài lệch quá 10% so với video.
+    cach_go: Luôn tách âm thanh ra một file sạch bằng FFmpeg trước khi cho máy nghe, và báo động nếu bản chép lời ngắn hơn video quá 10%.
     noi_bat: true
   - tieu_de: Ghi chép bị sót nhiều chi tiết
     hien_tuong: Mình đọc lại một trang ghi chép và thấy thiếu cả chục ví dụ, con số mà mình nhớ là có trong bài.
-    nguyen_nhan: Trang đó được ghi sau khi AI đã đọc liền một mạch rất nhiều video. Đọc một lượt dài như vậy, AI rớt khoảng một phần ba chi tiết.
-    cach_go: Cho AI đọc lại toàn bộ bản chép lời để lấp chỗ thiếu, và chốt luật mới là học tới đâu ghi tới đó, ghi ngay sau từng video.
-  - tieu_de: Ảnh chụp bảng toàn thấy tay người giảng
-    hien_tuong: Công cụ cắt ảnh từ video để lấy hình tấm bảng, nhưng nhiều tấm bị người giảng đứng che mất chữ.
-    nguyen_nhan: Công cụ lấy ngay khung hình đầu tiên khi bảng thay đổi, mà lúc đó người giảng thường còn đang viết.
-    cach_go: Gom các khung hình giống nhau thành cụm rồi chọn tấm lộ bảng nhiều nhất. Phép thử còn cho thấy chụp dày hơn (5 giây một lần thay vì 10) mới là thứ tăng số ảnh bảng dùng được, thêm 56%.
-  - tieu_de: Bấm mục lục trong Obsidian không nhảy đi đâu
-    hien_tuong: Bảng mục lục đầu mỗi ghi chép nhìn đúng, nhưng bấm vào thì đứng yên.
-    nguyen_nhan: AI viết link theo kiểu GitHub, mà Obsidian không hiểu kiểu link đó.
-    cach_go: Đổi toàn bộ sang kiểu link riêng của Obsidian, và viết một bước kiểm tra tự động xem mọi link có trỏ đúng mục không.
+    nguyen_nhan: "Trang đó được ghi sau khi AI đã đọc liền một mạch rất nhiều video. Đọc một lượt dài như vậy, AI rớt mất 90% nội dung."
+    cach_go: "Cho AI đọc từng phần nhỏ, ghi chép xong phần đó rồi mới đọc tiếp, cứ thế tới hết file. Sau đó soát lại ít nhất 3 vòng, rồi mình tự đọc xem nội dung đã đủ chưa."
 anh_bia: ../../assets/du-an/bo-nao-thu-hai/do-thi.webp
 nhan_anh_bia: "đồ thị minh họa theo kiểu Obsidian"
 ten_app: "Obsidian"
@@ -56,7 +48,7 @@ dac_san:
   huong_dan: "Rê chuột vào một chấm để xem nó nối với đâu. Kéo chấm đi thử, bấm để giữ sáng. Đây là hình minh họa."
   ghi_chu: "Hình minh họa bằng các khái niệm marketing phổ biến, không phải nội dung thật trong vault."
 thu_tu: 2.5
-nhap: true
+nhap: false
 ---
 
 ## Vì sao làm
@@ -79,15 +71,15 @@ Mình thử qua vài phần mềm ghi chú và chọn Obsidian. Lý do đơn gi�
 
 ## Đã làm thế nào
 
-**Chia nhỏ và thử ít trước.** Mình không chạy cả loạt ngay. Lần đầu chỉ chạy hai video để xem quy trình có chạy không. Khi muốn đổi cách nghe, mình chọn một video ngắn nhất, chạy năm cấu hình khác nhau trên đúng video đó rồi so từng đoạn. Chỉ khi cách mới thắng rõ ràng mới áp cho tất cả.
+**Chia nhỏ và thử ít trước.** Mình không chạy cả loạt ngay. Lần đầu chỉ chạy hai video để xem quy trình có trơn tru không. Khi muốn đổi cách nghe, mình chọn một video ngắn nhất, chạy năm cấu hình khác nhau trên đúng video đó rồi so từng đoạn. Chỉ khi cách mới thắng rõ ràng mới áp cho tất cả.
 
 **Tách tai và mắt.** FFmpeg tách video thành hai đường riêng: một file âm thanh sạch để máy nghe chép lời, và một loạt ảnh cắt ra mỗi vài giây để lấy hình tấm bảng, slide. Cả hai đều mang mốc thời gian, nên khi ghi chép, AI biết đoạn lời nào đi cùng tấm ảnh nào.
 
-**Nghe ba lần bằng ba "đôi tai" khác nhau.** Chạy lại cùng một bản Whisper thì ra kết quả gần như y hệt, nên nghe lại vô ích. Thay vào đó mỗi video được nghe ba lượt: Whisper bản lớn làm bản chính vì viết hoa, chấm câu, thuật ngữ tốt nhất; Whisper với cài đặt khác để vá chỗ bản chính bị lặp; và PhoWhisper, bản luyện riêng cho tiếng Việt, làm trọng tài vì nó nghe được cả chỗ ồn. Máy tự đặt ba bản cạnh nhau ở những đoạn nghi có vấn đề, rồi AI đọc và hợp nhất lại.
+**Nghe ba lần bằng ba "đôi tai" khác nhau.** Chạy lại cùng một bản Whisper thì ra kết quả gần như y hệt, nên nghe lại vô ích. Thay vào đó mỗi video được nghe ba lượt. Lượt đầu dùng Whisper bản lớn làm bản chính, vì nó viết hoa, chấm câu và giữ thuật ngữ tốt nhất. Lượt hai vẫn là Whisper nhưng với cài đặt khác, để vá những chỗ bản chính bị lặp. Lượt ba là PhoWhisper, bản luyện riêng cho tiếng Việt, làm trọng tài vì nó nghe được cả chỗ ồn. Máy tự đặt ba bản cạnh nhau ở những đoạn nghi có vấn đề, rồi AI đọc và hợp nhất lại.
 
 **Chạy nhiều vòng, rẻ trước đắt sau.** Phần nghe và cắt ảnh chạy hoàn toàn trên máy có card đồ họa, không tốn đồng nào, khoảng 17 phút máy cho mỗi giờ video. Phần đọc hiểu đi theo tầng: AI chạy trên máy lo bản nháp, AI trên mạng giá rẻ lo phần nhiều chữ, và chỉ vòng soát cuối mới dùng AI đắt nhất.
 
-**Ghi chép có luật.** Mỗi video là một trang theo cùng một khung: tóm tắt đầu trang, mục lục bấm được, thân bài chia theo nội dung, cuối trang là bảng tra ngược về video và mốc thời gian. Khái niệm nào xuất hiện ở từ hai nguồn trở lên thì được một trang riêng, chỉ chưng cất ý chính và link về những bài đã nhắc tới nó. Đồ thị ở đầu bài minh họa cho kiểu mạng mà các link đó tạo ra.
+**Ghi chép có luật.** Mỗi video là một trang theo cùng một khung: tóm tắt đầu trang, mục lục bấm được, thân bài chia theo nội dung, cuối trang là bảng tra ngược về video và mốc thời gian. Khái niệm nào xuất hiện ở từ hai nguồn trở lên thì được một trang riêng, chỉ chưng cất ý chính và link về những bài đã nhắc tới nó.
 
 **Không tin ghi chép hơn bản gốc.** Thứ tự tin cậy là video gốc, rồi bản chép lời (không bao giờ sửa), rồi ghi chép của AI, rồi trang khái niệm. Gặp con số hay câu trích quan trọng thì quay về bản chép lời kiểm tra trước khi tin.
 
@@ -100,6 +92,6 @@ Toàn bộ quy trình giờ đóng gói thành một kỹ năng cho AI. Có lo�
 ## Bài học
 
 - **Đừng tin một nguồn máy.** Một bản nghe sai trông vẫn rất tự tin. Hai ba nguồn khác nhau đặt cạnh nhau mới lộ chỗ sai.
-- **Thử nhỏ trước khi chạy lớn.** Một video ngắn đủ để biết cách nào tốt hơn, chạy cả loạt rồi mới biết sai thì mất cả ngày máy.
+- **Thử nhỏ trước khi chạy lớn.** Một video ngắn đủ để biết cách nào tốt hơn, còn chạy cả loạt rồi mới phát hiện sai thì mất toi cả ngày máy.
 - **AI đọc dài cũng quên.** Ghi ngay sau từng clip tốt hơn đọc hết rồi mới viết.
 - **Liên kết mới là giá trị.** Một trăm trang ghi chép rời chỉ là một cái kho. Nối chúng lại mới thành thứ mình tra cứu và học lại được.
