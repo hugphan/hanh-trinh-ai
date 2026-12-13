@@ -6,7 +6,6 @@ const suCo = Astro.locals.suCo ?? [];
 {suCo.length > 0 && (
   <section class="hong" aria-labelledby="hong-o-dau">
     <h2 id="hong-o-dau">Hỏng ở đâu</h2>
-    <p class="hong__phu">{suCo.length} lần vấp trên đường làm, ghi lại đúng như lúc gặp.</p>
     <div class="hong__ds">
       {suCo.map((s, i) => <SuCoCard suCo={s} so={i + 1} />)}
     </div>
@@ -14,6 +13,5 @@ const suCo = Astro.locals.suCo ?? [];
 )}
 
 <style>
-  .hong__phu { color: var(--ink-dim); margin-block: 0.6rem 1.4rem; }
   .hong__ds { display: grid; gap: 1.2rem; }
 </style>

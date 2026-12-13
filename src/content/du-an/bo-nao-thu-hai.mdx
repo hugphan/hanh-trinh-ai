@@ -1,6 +1,6 @@
 ---
-ten: Bộ não thứ hai từ một núi video bài học
-mo_ta: Cho AI nghe và nhìn video bài học, ghi chép lại vào Obsidian, rồi tự nối các khái niệm giữa các bài với nhau.
+ten: Bộ não thứ 2
+mo_ta: Mình dùng AI và Obsidian để liên kết những kiến thức đã học, từ một ý trong bài viết đến một ví dụ trong video.
 trang_thai: xong
 chu_de: [tu-dong-hoa, giao-duc, ai-tu-host]
 bat_dau: 2026-07
@@ -11,20 +11,20 @@ con_so:
   - { gia_tri: "0 đồng", nhan: "cho phần nghe và cắt ảnh" }
 cong_cu: [Obsidian, Whisper large-v3, PhoWhisper, FFmpeg, OpenCV, Ollama, Claude Code, Python]
 su_co:
-  - tieu_de: "AI bị \"ảo giác\" suốt cả vài tiếng"
-    hien_tuong: "Với một video dài, bản chép lời của Whisper lặp đi lặp lại chữ \"subscribe\" suốt mấy tiếng liền. Nội dung bài học mất trắng."
-    nguyen_nhan: Đoạn đầu có nhạc và tiếng ồn. Whisper không nghe ra lời thì tự bịa ra một câu quen thuộc rồi lặp mãi.
-    cach_go: "Cho ba bộ nghe khác nhau chạy song song. Chỉ PhoWhisper (bản luyện riêng cho tiếng Việt) giữ được lời thật, nên nó làm \"trọng tài\" để đối chiếu. Whisper large-v3 nghe ra nhiều chữ nhất nên làm bản chính."
+  - tieu_de: 'AI cũng bị "ảo giác"'
+    hien_tuong: Mở bản chép lời ra, mình thấy chữ “subscribe” lặp đi lặp lại suốt mấy tiếng. Còn lời giảng thì chẳng thấy đâu.
+    nguyen_nhan: Đầu video có nhạc và tiếng ồn. Whisper nghe không rõ nên tự điền một từ quen thuộc rồi cứ thế lặp lại.
+    cach_go: Mình thử cho máy chép lời theo ba cách. Lần ấy chỉ có PhoWhisper, công cụ chuyên nghe tiếng Việt, chép đúng lời giảng. Từ đó mình dùng bản này để đối chiếu mỗi khi Whisper lặp từ.
     noi_bat: true
-  - tieu_de: Bản chép lời bị cụt mà không báo lỗi
-    hien_tuong: Video dài hai tiếng nhưng bản chép lời dừng giữa chừng, công cụ vẫn báo chạy xong.
-    nguyen_nhan: Phần âm thanh trong file video có vài khung bị hỏng. Công cụ nghe gặp chỗ hỏng thì lặng lẽ dừng.
-    cach_go: Luôn tách âm thanh ra một file sạch bằng FFmpeg trước khi cho máy nghe, và báo động nếu bản chép lời ngắn hơn video quá 10%.
+  - tieu_de: Chưa chép hết bài, máy đã báo xong
+    hien_tuong: Bản chép lời dừng giữa chừng dù video vẫn còn cả một đoạn dài.
+    nguyen_nhan: Một đoạn âm thanh trong video bị hỏng. Đến chỗ đó, máy ngừng chép mà không báo lỗi.
+    cach_go: Mình dùng FFmpeg tách âm thanh ra thành một file riêng trước khi cho máy nghe. Nếu bản chép lời ngắn hơn thời lượng video quá 10%, máy sẽ báo để mình kiểm tra.
     noi_bat: true
-  - tieu_de: Ghi chép bị sót nhiều chi tiết
-    hien_tuong: Mình đọc lại một trang ghi chép và thấy thiếu cả chục ví dụ, con số mà mình nhớ là có trong bài.
-    nguyen_nhan: "Trang đó được ghi sau khi AI đã đọc liền một mạch rất nhiều video. Đọc một lượt dài như vậy, AI rớt mất 90% nội dung."
-    cach_go: "Cho AI đọc từng phần nhỏ, ghi chép xong phần đó rồi mới đọc tiếp, cứ thế tới hết file. Sau đó soát lại ít nhất 3 vòng, rồi mình tự đọc xem nội dung đã đủ chưa."
+  - tieu_de: AI bỏ sót tới 90% nội dung bài học
+    hien_tuong: Mình cho AI xem tới vài giờ video, nhưng nó chỉ ghi lại được khoảng một trang A4.
+    nguyen_nhan: "AI đọc liền một mạch bản chép lời của nhiều video rồi mới ghi chú. Đến lúc viết, AI đã quên phần lớn những gì vừa đọc."
+    cach_go: Mình chia bản chép lời thành từng phần nhỏ. AI đọc xong phần nào thì ghi lại ngay phần ấy, sau đó soát lại toàn bài ít nhất ba lượt. Cuối cùng mình tự đọc thêm một lần.
 anh_bia: ../../assets/du-an/bo-nao-thu-hai/do-thi.webp
 nhan_anh_bia: "đồ thị minh họa theo kiểu Obsidian"
 ten_app: "Obsidian"
@@ -46,52 +46,69 @@ giao_dien:
 dac_san:
   ten: DoThiNao
   huong_dan: "Rê chuột vào một chấm để xem nó nối với đâu. Kéo chấm đi thử, bấm để giữ sáng. Đây là hình minh họa."
-  ghi_chu: "Hình minh họa bằng các khái niệm marketing phổ biến, không phải nội dung thật trong vault."
+  ghi_chu: "Mình dùng các khái niệm marketing phổ biến để minh họa cách các ghi chép liên kết với nhau."
 thu_tu: 2.5
 nhap: false
 ---
 
 ## Vì sao làm
 
-Mình có rất nhiều video để học: khóa học, video trên YouTube, tài liệu đào tạo ở chỗ làm. Xem xong thì nhớ được vài ý, vài tuần sau quên gần hết. Muốn tìm lại một ví dụ từng nghe thì phải tua lại cả video.
+Mỗi ngày có quá nhiều thứ mình muốn nhớ. Khi thì một khái niệm mới học được, khi thì một ý hay trong bài viết, có khi chỉ là một đường link mình muốn để dành đọc sau.
 
-Mình muốn có một "bộ não thứ hai": mỗi video thành một trang ghi chép đọc được, tìm được, và quan trọng nhất là các khái niệm tự nối với nhau. Một ý xuất hiện ở video này, rồi lại được nhắc ở video kia, thì phải thấy ngay hai chỗ đó liên quan.
+Mình muốn có một chỗ để ghi lại tất cả. Nhưng nếu cứ đọc bài nào ghi lại bài đấy, xem video nào ghi lại video đấy, thì cuối cùng mình vẫn có một đống **ghi chú rời rạc**.
 
-Mình thử qua vài phần mềm ghi chú và chọn Obsidian. Lý do đơn giản: mỗi ghi chép chỉ là một file chữ trên máy, AI đọc và viết vào được. Nó có sẵn kiểu link giữa các trang và một màn hình đồ thị cho thấy trang nào nối với trang nào, đúng thứ mình cần.
+Mỗi lần học một điều mới, mình thường liên tưởng đến những gì đã biết. Có khi một ví dụ trong video mình xem hôm nay lại giúp mình hiểu ra một ý trong bài viết đã đọc từ mấy tháng trước.
+
+Mình muốn nhìn thấy **những mối liên hệ ấy** ngay trong ghi chép của mình. Mở lại bài viết cũ, mình muốn thấy luôn đường dẫn đến đoạn video đã giúp mình hiểu ra vấn đề.
+
+Thử vài ứng dụng ghi chú, mình chọn **Obsidian**. Mình có thể nối các trang ghi chú với nhau rồi xem trên đồ thị trang nào liên quan đến trang nào.
+
+Mỗi trang là một file văn bản lưu trên máy nên AI cũng đọc và viết được. Mình bắt đầu bằng việc nhờ AI ghi chép các video từ YouTube, các khóa học và những buổi đào tạo ở công ty.
 
 ## Bài toán
 
-1. **Số lượng quá lớn.** Video nhiều tới mức không thể ngồi ghi tay.
-2. **AI không xem được video.** Nó chỉ đọc được chữ và nhìn được ảnh, nên phải biến video thành hai thứ đó trước.
-3. **Máy nghe tiếng Việt chưa đáng tin.** Whisper nghe sai thuật ngữ, có đoạn còn tự bịa lời.
-4. **Ghi chép phải nối được với nhau**, chứ không phải một đống file rời.
-5. **Chi phí phải chịu được.** Cho AI mạnh nhất đọc hết hàng chục giờ chữ thì tốn kém.
+Video nhiều quá, mình ghi tay không xuể. Nhưng nếu chỉ nhờ AI chép lời thì gặp những câu như “các bạn nhìn vào đây” là chịu. “Đây” là ở đâu?
+
+Mình cần ghép **lời giảng với hình ảnh** trên màn hình lúc ấy. Mà ngay cả phần lời cũng khó. Khi nghe tiếng Việt, máy hay nhầm thuật ngữ, có lúc còn chép ra cả những câu chẳng ai nói.
+
+Rồi đến chuyện **chi phí**. Video nào mình cũng muốn giữ lại những ý quan trọng nhất. Để chọn được những ý ấy, mình muốn nhờ AI thông minh nhất đọc kỹ từng bài.
+
+Nhưng nếu để AI đó đọc toàn bộ lời giảng của từng video thì chi phí sẽ rất lớn. Mình phải tính xem khâu nào thật sự cần đến nó.
 
 <HongODau />
 
 ## Đã làm thế nào
 
-**Chia nhỏ và thử ít trước.** Mình không chạy cả loạt ngay. Lần đầu chỉ chạy hai video để xem quy trình có trơn tru không. Khi muốn đổi cách nghe, mình chọn một video ngắn nhất, chạy năm cấu hình khác nhau trên đúng video đó rồi so từng đoạn. Chỉ khi cách mới thắng rõ ràng mới áp cho tất cả.
+Mình thử với hai video trước. Riêng để chọn cách chép lời, mình lấy video ngắn nhất, chạy thử năm kiểu cài đặt rồi so từng đoạn xem máy nghe đúng đến đâu.
 
-**Tách tai và mắt.** FFmpeg tách video thành hai đường riêng: một file âm thanh sạch để máy nghe chép lời, và một loạt ảnh cắt ra mỗi vài giây để lấy hình tấm bảng, slide. Cả hai đều mang mốc thời gian, nên khi ghi chép, AI biết đoạn lời nào đi cùng tấm ảnh nào.
+**Ghép lời với hình.** Mình dùng FFmpeg để tách âm thanh và cứ vài giây lại lấy một ảnh từ video. Cả lời lẫn ảnh đều có mốc thời gian nên AI biết lúc người dạy nói “các bạn nhìn vào đây” thì trên bảng có gì.
 
-**Nghe ba lần bằng ba "đôi tai" khác nhau.** Chạy lại cùng một bản Whisper thì ra kết quả gần như y hệt, nên nghe lại vô ích. Thay vào đó mỗi video được nghe ba lượt. Lượt đầu dùng Whisper bản lớn làm bản chính, vì nó viết hoa, chấm câu và giữ thuật ngữ tốt nhất. Lượt hai vẫn là Whisper nhưng với cài đặt khác, để vá những chỗ bản chính bị lặp. Lượt ba là PhoWhisper, bản luyện riêng cho tiếng Việt, làm trọng tài vì nó nghe được cả chỗ ồn. Máy tự đặt ba bản cạnh nhau ở những đoạn nghi có vấn đề, rồi AI đọc và hợp nhất lại.
+**Cho máy nghe ba lượt.** Chạy lại Whisper với cùng cài đặt thì lần sau gần như chép y hệt lần trước, kể cả những chỗ sai. Mình thử ba cách khác nhau để có thể đối chiếu.
 
-**Chạy nhiều vòng, rẻ trước đắt sau.** Phần nghe và cắt ảnh chạy hoàn toàn trên máy có card đồ họa, không tốn đồng nào, khoảng 17 phút máy cho mỗi giờ video. Phần đọc hiểu đi theo tầng: AI chạy trên máy lo bản nháp, AI trên mạng giá rẻ lo phần nhiều chữ, và chỉ vòng soát cuối mới dùng AI đắt nhất.
+1. Mình dùng Whisper large-v3 làm bản chính vì nó chép đúng nhiều thuật ngữ, viết hoa và chấm câu cũng tốt.
+2. Lượt hai vẫn dùng Whisper nhưng đổi cài đặt để chép lại những chỗ bị lặp.
+3. Lượt cuối dùng PhoWhisper. Có những đoạn lẫn tiếng ồn, chỉ bản này nghe ra lời giảng.
 
-**Ghi chép có luật.** Mỗi video là một trang theo cùng một khung: tóm tắt đầu trang, mục lục bấm được, thân bài chia theo nội dung, cuối trang là bảng tra ngược về video và mốc thời gian. Khái niệm nào xuất hiện ở từ hai nguồn trở lên thì được một trang riêng, chỉ chưng cất ý chính và link về những bài đã nhắc tới nó.
+Ở những chỗ nghi có lỗi, máy đặt ba bản cạnh nhau để AI so sánh và chọn cách chép phù hợp.
 
-**Không tin ghi chép hơn bản gốc.** Thứ tự tin cậy là video gốc, rồi bản chép lời (không bao giờ sửa), rồi ghi chép của AI, rồi trang khái niệm. Gặp con số hay câu trích quan trọng thì quay về bản chép lời kiểm tra trước khi tin.
+Mình để dành AI thông minh nhất cho **lượt soát cuối**. Máy tính của mình tự chép lời và cắt ảnh. Mỗi giờ video mất khoảng 17 phút xử lý, không tốn phí dịch vụ.
+
+AI trên máy viết nháp. Những phần nhiều chữ, mình nhờ một AI có chi phí thấp hơn xử lý. Đến lượt cuối, mình mới nhờ AI thông minh nhất đọc lại xem có ý quan trọng nào bị bỏ sót không.
 
 ## Kết quả
 
-Vault giờ là một mạng ghi chép: mỗi video một trang, các trang khái niệm đứng giữa nối chúng lại. Mở một khái niệm là thấy nó được nhắc ở những bài nào, mỗi bài nói khác nhau ra sao. Đồ thị ở đầu bài là hình minh họa cho mạng đó, dùng các khái niệm marketing phổ biến thay cho nội dung thật.
+Giờ mỗi video có một trang trong Obsidian. Đầu trang có tóm tắt và mục lục. Cuối trang có bảng ghi rõ từng phần nằm ở phút nào trong video gốc.
 
-Toàn bộ quy trình giờ đóng gói thành một kỹ năng cho AI. Có loạt video mới, mình chỉ cần nói "nạp cái này", AI tự chạy phần nghe, cắt ảnh, rồi ghi chép theo đúng khung.
+Khi một khái niệm xuất hiện ở ít nhất hai nguồn, AI tạo **một trang riêng cho khái niệm đó**. Trên trang này có phần giải thích ngắn gọn và đường dẫn về từng bài.
+
+Chẳng hạn, một bài giải thích khái niệm, bài khác kể chuyện áp dụng nó vào công việc. Mở trang khái niệm ra, mình thấy cả hai bài và có thể đọc lại chúng cùng nhau.
+
+Mình đã gói các bước trên thành một kỹ năng cho AI. Giờ có thêm video, mình chỉ cần bảo “nạp cái này” là AI tự chép lời, cắt ảnh, ghi chú và nối với các bài cũ.
 
 ## Bài học
 
-- **Đừng tin một nguồn máy.** Một bản nghe sai trông vẫn rất tự tin. Hai ba nguồn khác nhau đặt cạnh nhau mới lộ chỗ sai.
-- **Thử nhỏ trước khi chạy lớn.** Một video ngắn đủ để biết cách nào tốt hơn, còn chạy cả loạt rồi mới phát hiện sai thì mất toi cả ngày máy.
-- **AI đọc dài cũng quên.** Ghi ngay sau từng clip tốt hơn đọc hết rồi mới viết.
-- **Liên kết mới là giá trị.** Một trăm trang ghi chép rời chỉ là một cái kho. Nối chúng lại mới thành thứ mình tra cứu và học lại được.
+Sau lần AI bỏ sót 90% nội dung, mình có thói quen đối chiếu ghi chú với bản chép lời và video gốc. Một con số sai còn dễ nhận ra. Cả một ví dụ bị bỏ đi thì đọc từ đầu đến cuối vẫn thấy xuôi.
+
+Mình thích nhất là lúc mở lại một ghi chú cũ mà thấy có thêm một cách giải thích mới. Mấy tháng trước, đọc bài viết ấy mình chỉ hiểu lơ mơ. Giờ xem thêm ví dụ trong video được nối với bài, mình mới hiểu vì sao tác giả lại nói như vậy.
+
+Với mình, điều đáng giá nhất của bộ não thứ 2 là **liên kết những kiến thức mình đã học với nhau**. Có khi nhờ học thêm một điều mới mà mình hiểu hơn một điều cũ.
