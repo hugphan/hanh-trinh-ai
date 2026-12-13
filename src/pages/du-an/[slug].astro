@@ -6,6 +6,7 @@ import StatTriple from '../../components/StatTriple.astro';
 import SectionNav from '../../components/SectionNav.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import HongODau from '../../components/HongODau.astro';
+import MinhHoa from '../../components/MinhHoaMoneyLab.astro';
 import MonDacSan from '../../components/MonDacSan.astro';
 import AnhThat from '../../components/AnhThat.astro';
 import KhungXem from '../../components/KhungXem.astro';
@@ -31,11 +32,13 @@ const d = duAn.data;
 Astro.locals.suCo = d.su_co;
 const { Content, headings } = await render(duAn);
 
-// Mục lục: các ## trong bài, chèn "Hỏng ở đâu" sau "Bài toán" nếu có sự cố
+// Mục lục theo thứ tự các tiêu đề và khối sự cố trong bài.
 const muc = headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text }));
 if (d.su_co.length > 0) {
   const viTri = muc.findIndex((m) => m.text === 'Bài toán');
-  muc.splice(viTri >= 0 ? viTri + 1 : muc.length, 0, { slug: 'hong-o-dau', text: 'Hỏng ở đâu' });
+  const truocSuCo = duAn.id === 'money-lab' && duAn.body?.split('<HongODau')[0];
+  const index = truocSuCo ? (truocSuCo.match(/^## /gm) ?? []).length : (viTri >= 0 ? viTri + 1 : muc.length);
+  muc.splice(index, 0, { slug: 'hong-o-dau', text: 'Hỏng ở đâu' });
 }
 
 // v2: bài nào có layout riêng ở src/layouts/du-an/<slug>.astro thì dùng layout đó
@@ -62,6 +65,7 @@ const thoiGian = d.xong ? `${thangVN(d.bat_dau)} → ${thangVN(d.xong)}` : `Từ
               <span>{thoiGian}</span>
             </p>
             <h1 data-sua-chu={import.meta.env.DEV ? 'ten' : undefined}>{d.ten}</h1>
+            {d.tagline && <p class="bia__tagline" data-sua-chu={import.meta.env.DEV ? 'tagline' : undefined}>{d.tagline}</p>}
           </div>
           <div class="bia__phai">
             <p class="bia__mo-ta" data-sua-chu={import.meta.env.DEV ? 'mo-ta' : undefined}>{d.mo_ta}</p>
@@ -89,10 +93,10 @@ const thoiGian = d.xong ? `${thangVN(d.bat_dau)} → ${thangVN(d.xong)}` : `Từ
         )}
       </header>
 
-      <div class="wrap than">
+      <div class:list={['wrap', 'than', { 'money': duAn.id === 'money-lab' }]}>
         <SectionNav muc={muc} />
         <div class="prose">
-          <Content components={{ HongODau, MonDacSan, AnhThat }} />
+          <Content components={{ HongODau, MonDacSan, AnhThat, MinhHoa }} />
 
           {d.cong_cu.length > 0 && (
             <section class="cong-cu" aria-labelledby="cong-cu">
@@ -128,6 +132,8 @@ const thoiGian = d.xong ? `${thangVN(d.bat_dau)} → ${thangVN(d.xong)}` : `Từ
   .bia__tt { color: var(--ink); }
   .bia__tt--dang-lam::before, .bia__tt--dang-dung::before { content: '● '; color: var(--accent); }
   h1 { font-size: clamp(2rem, 1.4rem + 1.8vw, 3.2rem); line-height: 1.08; max-width: 20ch; }
+  .bia__dau:has(.bia__tagline) { align-items: center; }
+  .bia__tagline { margin: 0.55rem 0 0; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem); line-height: 1.4; color: var(--ink-dim); white-space: pre-line; }
   .bia__mo-ta { font-size: var(--step-0); color: var(--ink-dim); max-width: 46ch; margin-block: 0 1rem; line-height: 1.55; white-space: pre-line; }
   .bia__nut { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
   .bia__lk, .bia__che-do { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.9rem; font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
@@ -152,6 +158,26 @@ const thoiGian = d.xong ? `${thangVN(d.bat_dau)} → ${thangVN(d.xong)}` : `Từ
   .prose :global(li::marker) { color: var(--accent); }
   .prose :global(strong) { color: var(--ink); font-weight: 600; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 22%, transparent) 62%); }
   .prose :global(.hong) { margin-top: 2.6rem; }
+  .money .prose { min-width:0; margin-inline:auto; }
+  .money .prose > :global(p strong) { color: var(--accent); background: none; }
+  @media (min-width: 1140px) {
+    .than.money { grid-template-columns: 13rem minmax(0,1fr); gap:clamp(2rem,3vw,3.5rem); max-width: 84rem; }
+    .money .prose {
+      --rail: clamp(15rem,19vw,19rem);
+      --extra: calc(var(--rail) + 2.5rem);
+      max-width:none; width:100%; padding:2rem calc(2rem + var(--extra)) 2rem 2rem;
+    }
+    .money .prose :global(.minh-hoa) { float:right; clear:right; width:var(--rail); margin:1.1rem calc(-1 * var(--extra)) 1rem 0; }
+    .money .prose > :global(h2) { clear:both; }
+    .money .prose :global(.hong), .money .prose :global(.at), .money .cong-cu { clear:both; width:calc(100% + var(--extra)); }
+    :global(html:not(.dang-chon-chu)) .money :global(.hong__ds) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .money :global(.sc__ds > div) { grid-template-columns:1fr; gap:.2rem; }
+    @supports (grid-template-rows: subgrid) {
+      :global(html:not(.dang-chon-chu)) .money :global(.sc) { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
+      :global(html:not(.dang-chon-chu)) .money :global(.sc__ds) { display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:0; }
+      .money :global(.sc__ds > div) { align-content:start; }
+    }
+  }
 
   .cong-cu ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .cong-cu li { margin: 0; border: 1px solid var(--line-strong); padding: 0.25em 0.7em; color: var(--ink-dim); }

@@ -1,0 +1,90 @@
+---
+interface Props { loai: 'lo-trinh' | 'lai' | 'gia' | 'on' | 'thu' }
+const { loai } = Astro.props;
+const tong = (nam: number) => (1.06 ** nam - 1) / (1.06 ** (1/12) - 1);
+const som = tong(20);
+const muon = tong(15);
+---
+<aside class="minh-hoa" aria-label="Ví dụ minh họa">
+  {loai === 'lo-trinh' && (
+    <div>
+      <small>Lộ trình ban đầu</small>
+      <b>10 bài đã làm · 3 bài còn lại</b>
+      <div class="tien-do" aria-hidden="true">
+        {Array.from({length:13}, (_,i) => <span class:list={{xong:i<10}}></span>)}
+      </div>
+      <div class="dong">Bài 01 <b>Lãi kép</b></div>
+      <div class="dong">Bài 10 <b>Quỹ dự phòng</b></div>
+      <div class="dong">Bài 13 <b>Tự do tài chính</b></div>
+    </div>
+  )}
+  {loai === 'lai' && (
+    <div data-lai data-som={som} data-muon={muon}>
+      <small>Thử tính lãi kép</small>
+      <label>Mỗi tháng góp <b data-gop>1</b> triệu
+        <input type="range" min="1" max="10" value="1" aria-label="Số triệu đồng góp mỗi tháng" />
+      </label>
+      <div class="dong">Từ bây giờ <b data-tong>{Math.round(som)} tr</b></div>
+      <div class="cot"></div>
+      <div class="dong">Sau 5 năm <b data-tong>{Math.round(muon)} tr</b></div>
+      <div class="cot tre" style={`width:${muon/som*100}%`}></div>
+      <output aria-live="polite">Góp sớm hơn 60 triệu tiền gốc.</output>
+      <footer>Cùng tính đến hết năm thứ 20. Giả sử góp cuối tháng, lãi 6%/năm, làm tròn đến triệu đồng.</footer>
+    </div>
+  )}
+  {loai === 'gia' && (
+    <div>
+      <small>Ví dụ · 100 chứng chỉ quỹ</small>
+      <div class="dong">Hôm qua <b>20.000 đ/CCQ</b></div>
+      <div class="dong">Hôm nay <b>20.500 đ/CCQ</b></div>
+      <div class="ket">+50.000 đ</div>
+      <footer>Mình vẫn giữ nguyên 100 chứng chỉ. Chỉ có giá thay đổi.</footer>
+    </div>
+  )}
+  {loai === 'on' && (
+    <div>
+      <small>Thử ôn một câu</small>
+      <b>Gửi 10 triệu, lãi 10% mỗi năm. Nếu để nguyên cả gốc lẫn lãi thì năm thứ hai được thêm bao nhiêu tiền lãi?</b>
+      <details><summary>Xem đáp án</summary>Năm đầu mình có thêm 1 triệu. Năm sau tính lãi trên 11 triệu nên được thêm <b>1,1 triệu đồng</b>.</details>
+    </div>
+  )}
+  {loai === 'thu' && (
+    <div>
+      <small>Kết quả mô phỏng</small>
+      <b>Cách nào ít tốn nhất?</b>
+      {[2,4,6,8].map(thang => <div class="dong">Tháng {thang}<b class:list={{khac: thang===4}}>{thang===4 ? 'Để dành một ít' : 'Trả nợ trước'}</b></div>)}
+      <footer>Mỗi dòng là một lần thử chi đột xuất 20 triệu vào tháng đó. Riêng bảng này giả sử vay nóng với lãi 8%/tháng.</footer>
+    </div>
+  )}
+</aside>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-lai]')) {
+    const input = el.querySelector('input')!;
+    const heSo = [Number(el.dataset.som), Number(el.dataset.muon)];
+    const viet = (n: number) => Math.round(n).toLocaleString('vi-VN');
+    function tinh() {
+      el.querySelector('[data-gop]')!.textContent = input.value;
+      const tong = heSo.map(n => Math.round(n * input.valueAsNumber));
+      el.querySelectorAll('[data-tong]').forEach((o,i) => o.textContent = viet(tong[i]) + ' tr');
+      el.querySelector('output')!.textContent = 'Chênh khoảng ' + viet(tong[0]-tong[1]) + ' triệu, trong đó ' + (60 * input.valueAsNumber) + ' triệu là tiền góp thêm.';
+    }
+    input.addEventListener('input', tinh);
+    tinh();
+  }
+</script>
+<style>
+  .minh-hoa { margin: 1.4rem 0; padding: 1rem 0; border-block: 1px solid var(--line-strong); font-size: .9rem; line-height: 1.55; }
+  .tien-do { display:grid; grid-template-columns:repeat(13,1fr); gap:4px; margin: .7rem 0 1rem; }
+  .tien-do span { height:1.5rem; border:1px solid var(--line-strong); }
+  .tien-do .xong { background:var(--accent); border-color:var(--accent); }
+  small { display:block; color:var(--accent); font: bold .78rem var(--font-mono); text-transform:uppercase; letter-spacing:.04em; margin-bottom:.8rem; }
+  .dong { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem; margin-top:.65rem; font-size:.86rem; }
+  .dong b, .ket { font-family:var(--font-mono); }
+  .ket { font-size:1.65rem; margin-top:.6rem; }
+  .ket, .khac, summary { color:var(--accent); }
+  summary { cursor:pointer; margin: .7rem 0; }
+  input { display:block; width:100%; accent-color:var(--accent); cursor:pointer; margin:.5rem 0; }
+  .cot { height:.56rem; margin-block:.3rem .75rem; background:var(--accent); }
+  .tre { background:repeating-linear-gradient(120deg,var(--accent) 0 3px,transparent 3px 5px); }
+  footer { color:var(--ink-dim); font-size:.81rem; margin-top:.65rem; }
+</style>

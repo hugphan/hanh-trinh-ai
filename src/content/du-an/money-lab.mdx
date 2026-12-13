@@ -1,5 +1,6 @@
 ---
-ten: Money Lab, vừa học code vừa học về tiền
+ten: "Money Lab,"
+tagline: "vừa học về code, vừa học về tiền"
 mo_ta: Web app tự viết để học tài chính cá nhân bằng cách làm. Mỗi bài có công cụ tính thật, chạy trên số liệu Việt Nam.
 noi_bat_trang_chu: true
 trang_thai: dang-lam
@@ -11,19 +12,23 @@ con_so:
   - { gia_tri: "1.258", nhan: "bài kiểm tra tự động" }
 cong_cu: [Python, FastAPI, JavaScript, Chart.js, Postgres, Render, Claude Code]
 su_co:
-  - tieu_de: Một lỗi đăng nhập hoá ra là ba lỗi
-    hien_tuong: Lên bản thật thì đăng nhập Google báo thất bại, trong khi trên máy mình mọi thứ chạy êm.
-    nguyen_nhan: Trên máy mình dùng một loại cơ sở dữ liệu dễ tính, bản thật dùng loại nghiêm hơn. Ba chỗ code chỉ đúng với loại dễ tính, và lỗi bị một đoạn "bắt lỗi rồi im lặng" nuốt mất nên báo nhầm thành lỗi Google.
-    cach_go: Sửa cả ba, bỏ thói quen nuốt lỗi im lặng, bắt buộc ghi nguyên văn lỗi ra nhật ký. Từ đó viết code dữ liệu là tự hỏi "bản thật có hiểu câu này không".
+  - tieu_de: Mình mua bạc kiểu gì mà lỗ tới 89,7%?
+    hien_tuong: Mình nhập giá mua một lượng bạc vào Money Lab, app tính ra mình đang lỗ tới 89,7%. Giá bạc có giảm đến mức đấy đâu nhỉ?
+    nguyen_nhan: Mình mua bạc thỏi theo lượng, còn bảng giá trên mạng lại tính theo chỉ. Lúc làm app mình bê nguyên cả đơn vị trên bảng giá vào. Thành ra mình vừa đem giá mua cả một lượng so với giá của một chỉ.
+    cach_go: Mình có thể tự chia giá mua cho 10 mỗi lần nhập. Nhưng đến mình là người làm ra cái app này còn nhầm thì người khác dùng sẽ thế nào? Vậy là mình quyết định cứ mua theo đơn vị nào thì nhập theo đơn vị đấy. Việc quy đổi giá trên mạng cứ để Money Lab tự làm.
     noi_bat: true
-  - tieu_de: Lịch sử tài sản lặng lẽ biến mất
-    hien_tuong: Trang chủ không còn so sánh được với tháng trước, dù dữ liệu cũ vẫn nằm đó.
-    nguyen_nhan: Thêm một cột ngày cho bảng ghi tài sản nhưng quên điền ngày cho các dòng cũ. Không có lỗi nào hiện ra, chỉ là các dòng cũ không bao giờ khớp điều kiện tìm.
-    cach_go: Viết bước điền ngày cho dữ liệu cũ, thêm một bài kiểm tra để lần sau thêm cột mà quên điền là báo đỏ ngay.
-  - tieu_de: 648 bài kiểm tra xanh mà mở trang vẫn sai
-    hien_tuong: Ba lần liền mở trang thật là thấy lỗi, trong khi bộ kiểm tra báo mọi thứ đều đạt.
-    nguyen_nhan: Lỗi không nằm ở phép tính mà ở chỗ màn hình không nói ra điều cần nói, ví dụ cột giá không có tiêu đề, đơn vị thiếu chữ.
-    cach_go: Mở trang thật ngay trong lúc làm chứ không đợi tới cuối, mỗi lần mắt người bắt được lỗi thì thêm một phép kiểm cho lỗi đó.
+  - tieu_de: Tối ở nhà ghi chú, hôm sau đến công ty mở ra chẳng thấy đâu
+    hien_tuong: Tối hôm trước mình vừa ghi chú vào bài đang học dở. Hôm sau đến công ty mở đúng bài đấy ra, phần ghi chú trống trơn.
+    nguyen_nhan: Hóa ra mình ghi ở máy nào thì chỉ máy đấy lưu. Còn bản trên mạng thì ai cũng vào học được, nhưng chẳng ai lưu được gì.
+    cach_go: Đưa hết lên mạng là xong chứ gì? Nhưng nếu người khác mở Money Lab lên thì sao? Chẳng lẽ họ cũng thấy luôn mình có bao nhiêu tiền? Lúc đấy mình mới làm được 3 bài, để đến lúc đủ 13 bài mới sửa thì còn mất công hơn nhiều. Thế là mình gác bài thứ 4 lại, làm luôn phần đăng nhập bằng Google cho tất cả mọi người. Giờ thì mình dùng hai máy vẫn đọc được cùng một bản ghi chú. Còn hai người dùng chung một máy, mỗi người đăng nhập vào chỉ thấy ghi chú và tài sản của riêng mình.
+  - tieu_de: Ban đầu mình thấy đợi 30 giây cũng có sao đâu
+    hien_tuong: Mới đầu mình làm Money Lab cho mỗi mình dùng nên cứ chọn gói miễn phí thôi. Mỗi lần mở lên phải chờ khoảng 30 đến 40 giây để web khởi động, mình cũng chẳng thấy phiền lắm.
+    nguyen_nhan: Cứ 15 phút không có ai vào là web lại đi ngủ. Mà cả ngày có khi mình chỉ vào một lần, thành ra lần nào vào cũng phải đợi.
+    cach_go: Đến lúc web chạy ổn rồi mình lại muốn làm cho nó tốt hơn. Mình muốn bất cứ lúc nào mở lên cũng dùng được ngay. Thế nếu cứ 5 phút lại có người vào một lần thì sao nhỉ? Mình nhờ một dịch vụ miễn phí làm việc đấy hộ mình, tiện thể cho Money Lab cập nhật giá luôn.
+  - tieu_de: Web mở được ngay, nhưng mình lại chẳng đăng nhập được
+    hien_tuong: Một hôm mở Money Lab lên, mình đăng nhập mãi cứ báo lỗi.
+    nguyen_nhan: Nơi mình lưu dữ liệu chỉ miễn phí một số giờ mỗi tháng. Cứ 5 phút cập nhật giá một lần, mình dùng hết số giờ đấy lúc nào chẳng hay.
+    cach_go: Mình tắt lịch cập nhật, chấp nhận đợi như cũ. Sau đấy mình chuyển dữ liệu sang chỗ khác không tính theo giờ rồi mới bật lại.
 anh_bia: ../../assets/du-an/money-lab/lab-lai-kep.webp
 ten_app: "MONEY_LAB · Lab"
 giao_dien:
@@ -45,7 +50,7 @@ giao_dien:
 nhung:
   url: "https://money-lab.onrender.com/lab.html"
   nhan: "Bản thật"
-  ghi_chu: "Trang Lab thật của Money Lab nhúng thẳng vào đây. Máy chủ miễn phí nên lần đầu mở phải chờ khoảng nửa phút. Để học, không phải lời khuyên đầu tư."
+  ghi_chu: "Bạn có thể thử trực tiếp các công cụ của Money Lab ở đây. Kết quả chỉ dùng để học, không phải lời khuyên đầu tư."
 giao_dien_toi:
   nen: "#171b17"
   nen_noi: "#1e241f"
@@ -68,58 +73,107 @@ dac_san:
   huong_dan: "Đổi số trong ô rồi xem kết quả đổi theo. Gõ kiểu 10tr, 2,5 tỷ hay 10.000.000 đều được."
   ghi_chu: "Số liệu 2015-2025 tổng hợp từ VNDirect, SJC, nhóm ngân hàng thương mại nhà nước, Cục Thống kê và fmarket. VN-Index chưa tính cổ tức. Để học, không phải lời khuyên đầu tư."
 thu_tu: 1
-nhap: true
+nhap: false
 ---
 import anhLoTrinh from '../../assets/du-an/money-lab/lo-trinh.webp';
 
-## Vì sao làm
+## Tại sao dự án này ra đời?
 
-Mình muốn học hai thứ cùng lúc: viết code và hiểu về tiền. Đọc sách tài chính thì hiểu, nhưng gập sách lại là quên. Học code bằng bài tập mẫu thì chán, vì chẳng dùng vào việc gì.
+Giống như bao bạn trẻ khác, sau một thời gian đi làm mình cũng muốn học hỏi thêm về tài chính để sử dụng những đồng lương mà mình làm ra một cách hiệu quả hơn.
 
-Nên mình gộp hai thứ lại. Tự làm một web app để học tài chính, mỗi bài có một công cụ tính bằng số liệu thật. Học tới đâu viết code tới đó, và cái mình viết ra mình dùng luôn.
+<MinhHoa loai="lo-trinh" />
 
-## Bài toán
+Lang thang trên internet, mỗi nơi mình học được một chút. Cái gì cũng đọc qua rồi mà vẫn thấy không đâu với đâu. **Giờ mình nên học cái gì trước, cái gì sau?**
 
-Mình đặt ra một khuôn chung cho mọi bài học, sáu phần:
+Lúc đấy mình mới nghĩ hay là nhờ AI xây dựng hẳn một lộ trình học tài chính từ đầu cho một người chưa biết gì như mình.
 
-1. **Lý thuyết ngắn**, đủ để hiểu khái niệm.
-2. **Ví dụ có thật**, ưu tiên chuyện ở Việt Nam.
-3. **Ghi chú của mình**, viết bằng lời của mình.
-4. **Công cụ thực hành**: tự nhập số, xem kết quả. Phép tính nằm ở phía máy chủ và có bài kiểm tra.
-5. **Câu hỏi ôn tập.**
-6. **Tiến độ**, biết mình đang ở đâu trên lộ trình.
+Ban đầu chỉ là vài đoạn hướng dẫn cơ bản. Đọc đến đâu thấy khó hiểu thì mình làm thêm công cụ minh họa đến đấy, rồi thêm câu hỏi trắc nghiệm, thêm bài học mới. Dần dần Money Lab ra đời.
 
-Lộ trình có 13 bài: từ lãi kép, lạm phát, tài sản ròng, tới rủi ro, phân bổ tài sản, chi phí đầu tư, ngân sách, quỹ dự phòng, bảo hiểm, thuế và đích cuối là tự do tài chính. Giữa chừng mình chen thêm một giai đoạn 8 bài về chứng khoán.
+## Mình muốn học tài chính như thế nào?
 
-Mình cũng muốn ghi lại tài sản thật của mình trong đó, nên phải có đăng nhập và cơ sở dữ liệu trên mạng, mỗi người một vùng riêng.
+Ví dụ như lãi kép, chắc hẳn ai cũng từng nghe tới sức mạnh của lãi kép rồi. Nhưng với mức lương hiện tại, mỗi tháng mình chỉ để dành được từng này tiền thì sau 20 năm mình sẽ có bao nhiêu?
+
+<MinhHoa loai="lai" />
+
+**Nếu 5 năm nữa mình mới bắt đầu thì sao?** Mình muốn tự thay đổi mấy con số đấy xem có chênh nhau nhiều như mọi người vẫn nói không.
+
+Rồi đang đọc đến đâu có gì thắc mắc, mình muốn ghi chú lại ngay chỗ đấy để sau này tìm hiểu thêm. Cứ học mà thấy thiếu cái gì thì mình lại bổ sung thêm cái đấy. Dần dần mỗi bài có 6 phần.
+
+1. **Lý thuyết** viết sao cho người mới như mình đọc cũng hiểu.
+2. **Ví dụ thực tế** ưu tiên những câu chuyện ở Việt Nam.
+3. **Ghi chú** ngay đoạn mình đang đọc.
+4. **Công cụ thực hành** để thử với số tiền của mình.
+5. **Câu hỏi ôn tập** xem mình hiểu đến đâu.
+6. **Tiến độ** để lần sau vào biết mình đang học dở bài nào.
+
+## Tiện thể thì học luôn cả lập trình
+
+Trước đây mình cứ nghĩ phải học lập trình mất kha khá thời gian mới tự làm được một ứng dụng như thế này. Nhưng giờ có AI rồi, **sao mình không thử vừa làm vừa học luôn nhỉ?**
+
+Mình thống nhất với Claude là cứ dùng đến cái gì mới thì phải giải thích cho mình hiểu nó là cái gì, tại sao lại cần đến nó và nó hoạt động như thế nào.
+
+Thế là đang học về lãi kép, mình lại học thêm cả Python, cách lưu ghi chú, rồi làm thế nào để đưa một trang web lên internet cho mình ngồi ở đâu cũng mở được.
+
+Mình dành khá nhiều thời gian cho bài lãi kép. Mình muốn tự học thử xem có dễ hiểu hơn không, còn thiếu gì không rồi mới lấy bài đấy làm mẫu cho những bài tiếp theo.
+
+## Làm xong rồi mới thấy mình cũng chẳng buồn dùng
+
+Sẵn tiện đã có một ứng dụng về tài chính cá nhân rồi thì sao mình không quản lý luôn tài sản của mình trên đấy?
+
+Mình muốn biết mình có bao nhiêu tiền nằm ở vàng, chứng chỉ quỹ, cổ phiếu,... mỗi khoản đang lãi lỗ bao nhiêu và tổng tài sản thay đổi thế nào qua từng tháng.
+
+Làm xong, đưa lên mạng, nhập thử tài sản vào, các con số đều hiện đúng như mình mong muốn.
+
+Nhưng rồi mình nhận ra một điều khá buồn cười. **Mình chỉ mở Money Lab lúc ngồi cùng AI để làm Money Lab.**
+
+<MinhHoa loai="gia" />
+
+Ngồi nghĩ lại thì mình lười cập nhật giá bằng tay mỗi ngày. Mà nếu mình không nhập thì hôm nay mở ra vẫn là những con số của ngày hôm qua. Vậy mình mở ra làm gì?
+
+Trong khi đấy giá vàng, giá quỹ, giá cổ phiếu người ta công bố hàng ngày trên mạng rồi, sao mình còn phải ngồi chép lại?
+
+Thế là mình nhờ AI tìm cách lấy giá về. Mình chỉ nhập một lần là mình mua bao nhiêu, giá bao nhiêu. Còn hôm nay chỗ đấy đáng giá bao nhiêu thì để Money Lab tự tính.
+
+Giờ thì mỗi lần mở lên mình cũng có cái mới để xem rồi.
+
+## Càng học lại càng thấy khó
+
+Ban đầu mình nghĩ chắc do kiến thức càng về sau càng phức tạp. Đúng một phần, nhưng còn một lý do nữa là mình đã quên kha khá những gì được học ở mấy bài trước rồi.
+
+<MinhHoa loai="on" />
+
+Mình với Claude có bàn đến chuyện mỗi ngày ôn lại một ít như cách nhiều bạn học ngoại ngữ bằng Anki. Nhưng mình biết tính mình, ngày nào cũng phải đăng nhập vào ôn thì chắc được vài hôm mình lại bỏ.
+
+Vậy nên mình **đưa luôn phần ôn tập vào đầu mỗi bài học mới**. Mở bài tiếp theo lên là gặp vài câu hỏi của bài trước. Rồi mình thử đoán kết quả trước khi đọc lý thuyết và bấm tính xem mình đoán có đúng không.
 
 <HongODau />
 
-## Đã làm thế nào
+## Đến giờ mình đã làm được những gì?
 
-**Chọn cách đơn giản nhất mình theo được.** Phía máy chủ là Python với FastAPI. Giao diện là HTML, CSS, JavaScript thuần, không dùng bộ khung phức tạp nào, để mình đọc hiểu được từng dòng. Biểu đồ dùng Chart.js.
+Mình đã làm được **10 trong số 13 bài** của lộ trình ban đầu, từ lãi kép, lạm phát cho đến cách lập ngân sách và quỹ dự phòng. Còn 3 bài về bảo hiểm, thuế và tự do tài chính.
 
-**Làm bài đầu tiên thật kỹ để thành khuôn.** Bài lãi kép là bài thử. Làm xong nó mới biết khuôn sáu phần có chạy được không, rồi các bài sau chép theo.
+Học đến phần đầu tư mình lại thấy hứng thú với chứng khoán nên tiện thể làm thêm hẳn 8 bài riêng về chứng khoán nữa.
 
-**Số liệu thật, ghi rõ nguồn.** VN-Index, vàng SJC, lãi tiết kiệm 12 tháng, lạm phát, quỹ trái phiếu, quỹ ETF từ 2015 tới 2025. Mỗi chuỗi có ghi lấy từ đâu, thiếu gì (ví dụ VN-Index chưa tính cổ tức).
+<AnhThat src={anhLoTrinh} ten="MONEY_LAB · Lộ trình" alt="Trang lộ trình học của Money Lab: các module chia theo giai đoạn nền tảng và đầu tư" chu_thich="Lộ trình mình đang học trên Money Lab. Bấm vào ảnh để xem rõ từng bài." />
 
-**Đưa lên mạng, có đăng nhập.** Đăng nhập bằng tài khoản Google, dữ liệu mỗi người tách riêng. Giữa chừng mình chuyển nơi lưu cơ sở dữ liệu sang chỗ khác, có viết công cụ chép và đối chiếu để không mất dòng nào.
+Nếu năm 2015 mình có 100 triệu, đem gửi tiết kiệm thì đến năm 2025 mình có bao nhiêu tiền? Cũng với 100 triệu đấy mà mình mua vàng hay chứng chỉ quỹ thì sao? Mình đã đưa số liệu của thị trường Việt Nam giai đoạn đấy vào công cụ ở đầu trang để bạn tự thử.
 
-**Claude vừa làm vừa dạy.** Mình nhờ Claude giải thích từng khái niệm mới ngay khi gặp, kèm ví dụ. Mục tiêu là học, không chỉ là có sản phẩm.
+## Mình học được gì sau dự án này?
 
-## Kết quả
+Ban đầu mình tìm đến AI vì muốn nó dạy mình học tài chính. Rồi mình lại phải tự đi học để **kiểm tra xem những gì AI dạy mình có đúng không.**
 
-Money Lab đang chạy trên mạng, mình dùng nó để theo dõi tài sản của mình: giá vàng, giá chứng chỉ quỹ tự cập nhật, lãi lỗ tự tính. 10 trong 13 bài của lộ trình và cả 8 bài chứng khoán đã có nội dung và công cụ. Còn bảo hiểm, thuế và tự do tài chính.
+Có lần làm bài về quỹ dự phòng, mình với AI nghĩ ra một tình huống. Giả sử mình đang nợ thẻ tín dụng, cứ dư đồng nào là mình đem trả nợ hết. Giờ đùng một cái có việc cần tiền, trong tay chẳng còn đồng nào, lại phải đi vay nóng thì sao?
 
-Có một quy tắc mình thích nhất: không lấy được giá thì màn hình nói thật là không lấy được, chứ không bịa ra một con số dự phòng cho đẹp.
+<MinhHoa loai="thu" />
 
-Phần đầu trang là chính Money Lab nhúng vào, đổi số là tính lại ngay như bản thật.
+Cả hai đều hình dung là lúc đấy trả nợ trước có thể từ cách ít tốn tiền nhất thành cách tốn tiền nhất.
 
-<AnhThat src={anhLoTrinh} ten="MONEY_LAB · Lộ trình" alt="Trang lộ trình học của Money Lab: các module chia theo giai đoạn nền tảng và đầu tư" chu_thich="Trang lộ trình trên bản thật. Mỗi ô là một bài, bài nào cũng có công cụ tính đi kèm. Bản thật mở ở money-lab.onrender.com, máy chủ miễn phí nên lần đầu vào phải chờ khoảng nửa phút." />
+Mình viết thử vài dòng code, cho khoản chi bất ngờ rơi vào tháng thứ 2, rồi tháng thứ 4, thứ 6, thứ 8. Có trường hợp để dành sẵn một ít tiền thì đỡ tốn hơn thật. Nhưng **chẳng có lần nào trả nợ trước lại tốn tiền nhất** trong những lần mình thử.
 
-## Bài học
+Thế là lại phải ngồi viết lại phần đấy.
 
-- **Đúng trên máy mình chưa phải là đúng.** Bản thật luôn khắt khe hơn. Thử trên môi trường giống bản thật càng sớm càng tốt.
-- **Đừng nuốt lỗi im lặng.** Một lỗi bị giấu sẽ hiện ra ở chỗ khác, với cái tên khác, và tốn gấp mấy lần thời gian để tìm.
-- **Bài kiểm tra không thay được mắt người.** Máy kiểm được phép tính, không kiểm được chuyện màn hình có dễ hiểu không.
-- **Chạy thử trước khi dạy.** Có lần mình định viết một bài học quanh một kết luận, chạy mô phỏng 20 dòng mới thấy kết luận đó sai.
+Nếu đọc được câu chuyện này ở đâu đấy trên mạng, có lẽ thấy hợp lý là mình cũng gật gù cho qua rồi. Đến lúc phải tự làm một công cụ cho người khác nhập số vào tính thử, mình mới phải ngồi tính cho ra nhẽ.
+
+Còn về lập trình, giờ bảo mình tự viết lại toàn bộ Money Lab mà không có AI thì chắc mình vẫn chưa làm được.
+
+Nhưng từ chỗ chỉ định học xem nên làm gì với mấy đồng lương của mình, giờ mình có hẳn một trang web để theo dõi xem mấy đồng đấy đi đâu rồi.

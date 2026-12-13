@@ -32,6 +32,7 @@ export function taoSchemaDuAn(image: () => z.ZodTypeAny) {
     ten: z.string(),
     /** Số hiệu dự án trong workspace của Hùng (vd "07"), không có thì bỏ trống */
     so_hieu: z.string().optional(),
+    tagline: z.string().optional(),
     mo_ta: z.string().max(140),
     trang_thai: z.enum(TRANG_THAI),
     chu_de: z.array(z.enum(CHU_DE)).min(1),
