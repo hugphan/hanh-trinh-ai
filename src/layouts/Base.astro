@@ -51,6 +51,18 @@ const tieuDe = title === 'Hành trình AI' ? title : `${title} · Hành trình A
         try { if (localStorage.getItem('hta-che-do') === 'toi') document.documentElement.dataset.cheDo = 'toi'; } catch (e) {}
       </script>
     )}
+    {/* Google Analytics: chỉ có trong bản build, bản xem thử trên máy không bị đếm */}
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-S5KZ8PZN6B"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', 'G-S5KZ8PZN6B');
+        </script>
+      </>
+    )}
     <slot name="head" />
   </head>
   <body class={`kieu-${layout}`}>
