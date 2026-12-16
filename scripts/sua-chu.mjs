@@ -10,10 +10,10 @@ const ENDPOINT = '/__sua-chu';
 const TAGS = ['p', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 const INLINE = { strong: 'dam', em: 'nghieng', a: 'link', del: 'gach' };
 const TRANG = new Map([
-  ['/', 'src/pages/index.astro'],
-  ['/ve-hung', 'src/pages/ve-hung.astro'],
-  ...['money-lab', 'slide-toi-video', 'bo-nao-thu-hai', 'ai-window-hub', 'bang-dieu-khien', 'thu-vien-sach']
-    .map((slug) => [`/du-an/${slug}`, `src/content/du-an/${slug}.mdx`]),
+  ['/sua', 'src/components/chu/TrangChu.astro'],
+  ['/sua/ve-hung', 'src/components/chu/VeHung.astro'],
+  ...['money-lab', 'slide-toi-video', 'bo-nao-thu-hai', 'ho-so-xin-viec', 'ai-window-hub', 'bang-dieu-khien', 'thu-vien-sach']
+    .map((slug) => [`/sua/du-an/${slug}`, `src/content/du-an/${slug}.mdx`]),
 ]);
 
 const bam = (text) => createHash('sha256').update(text).digest('hex');

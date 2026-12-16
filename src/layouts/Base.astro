@@ -1,4 +1,5 @@
 ---
+// Khung của các trang /sua/ (chế độ Sửa chữ, chỉ chạy trên máy). Trang công khai dùng DanCai.astro.
 // Font: mỗi file gồm mọi bộ ký tự (có tiếng Việt), trình duyệt chỉ tải phần cần nhờ unicode-range
 import '@fontsource/big-shoulders-display/600';
 import '@fontsource/big-shoulders-display/800';
@@ -50,18 +51,6 @@ const tieuDe = title === 'Hành trình AI' ? title : `${title} · Hành trình A
       <script is:inline>
         try { if (localStorage.getItem('hta-che-do') === 'toi') document.documentElement.dataset.cheDo = 'toi'; } catch (e) {}
       </script>
-    )}
-    {/* Google Analytics: chỉ có trong bản build, bản xem thử trên máy không bị đếm */}
-    {import.meta.env.PROD && (
-      <>
-        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-S5KZ8PZN6B"></script>
-        <script is:inline>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() { dataLayer.push(arguments); }
-          gtag('js', new Date());
-          gtag('config', 'G-S5KZ8PZN6B');
-        </script>
-      </>
     )}
     <slot name="head" />
   </head>

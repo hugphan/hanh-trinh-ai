@@ -1,9 +1,11 @@
 ---
 import SoundToggle from './SoundToggle.astro';
 const duongDan = Astro.url.pathname;
+const xem = duongDan.replace(/^\/sua/, '') || '/';
 const muc = [
-  { href: '/du-an/', ten: 'Dự án' },
-  { href: '/ve-hung/', ten: 'Về Hùng' },
+  { href: xem, ten: 'Xem trang thật' },
+  { href: '/sua/', ten: 'Sửa trang chủ' },
+  { href: '/sua/ve-hung/', ten: 'Sửa Về Hùng' },
 ];
 ---
 <header class="dau">
@@ -16,7 +18,7 @@ const muc = [
       <ul>
         {muc.map((m) => (
           <li>
-            <a href={m.href} class="link" data-nay aria-current={duongDan.startsWith(m.href) ? 'page' : undefined}>
+            <a href={m.href} class="link" data-nay aria-current={duongDan === m.href ? 'page' : undefined}>
               {m.ten}
             </a>
           </li>

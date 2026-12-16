@@ -19,10 +19,11 @@ Thiết kế: `../docs/superpowers/specs/2026-12-08-hanh-trinh-ai-design.md`.
    `rieng-tu.cam.txt` (gitignored, mỗi dòng một tên).
 3. **Viết nháp** `src/content/du-an/<slug>.mdx`, frontmatter theo `src/lib/schema.ts`, `nhap: true`. Các lần hỏng ghi
    vào `su_co` và đặt `<HongODau />` trong bài (test bắt buộc có). Chỉ viết sự cố có trong log, không tự nghĩ ra.
-4. **Làm món đặc sản** theo khuôn bên dưới, đặt trong `<MonDacSan huong_dan="..." ghi_chu="...">`.
+4. **Dựng hình** trong `src/dan-cai/`: khai màu ở `mau.js`, vẽ áp phích ở `ap-phich.js`, vẽ cảnh 3D ở `canh-du-an.js`, xếp đoạn
+   vào màn ở bảng `BAI` của `khuon.js`. Chưa làm bước này thì bài vẫn hiện đủ chữ với màu và cảnh mặc định.
 5. **Hùng duyệt chữ và gỡ `nhap`** → `npm test` + `npm run build` → hỏi Hùng trước khi đẩy lên mạng.
 
-## Khuôn một món đặc sản
+## Khuôn một món đặc sản (giao diện cũ, nay chỉ còn trên trang `/sua/` để sửa chữ)
 
 - `src/lib/dac-san/<ten>.ts`: hàm thuần (không đọc DOM, không đọc đồng hồ), test ở `test/<ten>.test.ts`, viết test
   trước.

@@ -1,0 +1,7 @@
+---
+// Chữ mở đầu trang chủ. Chế độ Sửa chữ ghi thẳng vào file này (xem scripts/sua-chu.mjs).
+const sua = (id: string) => import.meta.env.DEV ? id : undefined;
+---
+<div class="mo-dau__chu">
+  <p class="mo-dau__phu" data-sua-chu={sua('mo-dau')}>Mình là Hùng. Mỗi dự án dưới đây là một câu chuyện thật: vì sao mình làm nó, kẹt ở đâu, gỡ ra sao, và cuối cùng nó chạy được tới đâu.</p>
+</div>

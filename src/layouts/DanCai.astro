@@ -1,0 +1,70 @@
+---
+// Khung chung của web: các màn cố định bên trái là chữ, bên phải là hình 3D. Mã ở src/dan-cai/.
+import '@fontsource/be-vietnam-pro/400';
+import '@fontsource/be-vietnam-pro/500';
+import '@fontsource/be-vietnam-pro/600';
+import '@fontsource/be-vietnam-pro/700';
+import '@fontsource/be-vietnam-pro/800';
+import '@fontsource-variable/anybody/wdth.css';
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/roboto-flex';
+import '../dan-cai/kieu.css';
+import { bienMau, mauCua, phichCua } from '../dan-cai/mau.js';
+import { layDuAn } from '../lib/lay-du-an';
+
+interface Props { trang: string; title: string; description: string }
+const { trang, title, description } = Astro.props;
+const tieuDe = title === 'Hành trình AI' ? title : `${title} · Hành trình AI`;
+const ray = [
+  ['nha', '/', 'Trang chủ', '#2f55a4'],
+  ...(await layDuAn()).map((d) => [d.id, `/du-an/${d.id}/`, phichCua(d.id, d.data.ten)[0], phichCua(d.id)[1]]),
+  ['ve-hung', '/ve-hung/', 'Về Hùng', '#d9b45c'],
+];
+const la = (p: string) => (p === trang ? 'page' : undefined);
+const sua = trang === 'nha' ? '/sua/' : trang === 've-hung' ? '/sua/ve-hung/' : `/sua/du-an/${trang}/`;
+---
+<!doctype html>
+<html lang="vi" class="no-js" style={bienMau(trang)} data-trang={trang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <title>{tieuDe}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={tieuDe} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href={import.meta.env.DEV ? '/favicon-dev.svg' : '/favicon-prod.svg'} type="image/svg+xml" />
+    <meta name="theme-color" content={mauCua(trang)[2]} />
+    {/* Google Analytics: chỉ có trong bản build. Chuyển trang không tải lại vẫn được đếm, vì GA4 tự nghe lịch sử trình duyệt. */}
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-S5KZ8PZN6B"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', 'G-S5KZ8PZN6B');
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <header class="dau">
+      <a href="/" data-p="nha" aria-current={la('nha')}>Hành trình AI</a><a class="chinh" href="/ve-hung/" data-p="ve-hung" aria-current={la('ve-hung')}>Về Hùng</a>
+      <button id="tieng" type="button">Tắt tiếng</button><button id="giam" type="button" aria-pressed="false">Bớt chuyển động</button>
+    </header>
+    <div id="o-luoi" aria-hidden="true"></div><div id="san" aria-hidden="true"></div><canvas id="canh" aria-hidden="true"></canvas>
+    <svg id="day" aria-hidden="true"><path></path><circle r="5"></circle><circle r="5"></circle></svg><div id="nhan" aria-hidden="true"></div>
+    <div id="giay" aria-hidden="true"></div>
+    <main><slot /></main>
+    <nav id="cham" aria-label="Các màn trong trang"></nav>
+    <nav id="ray" aria-label="Các trang">{ray.map(([p, href, ten, m]) => <a href={href} data-p={p} style={`--m:${m}`} aria-current={la(p)}><span>{ten}</span></a>)}</nav>
+    <div id="man" hidden></div>
+    {import.meta.env.DEV && <a id="sua" href={sua} data-astro-reload>Sửa chữ</a>}
+    <script>import '../dan-cai/trang.js';</script>
+  </body>
+</html>

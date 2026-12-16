@@ -27,14 +27,14 @@ function quet(thuMuc: string): string[] {
   return readdirSync(thuMuc).flatMap((f) => {
     const p = join(thuMuc, f);
     if (statSync(p).isDirectory()) return quet(p);
-    return /\.(mdx?|json|ts|astro)$/.test(f) ? [p] : [];
+    return /\.(mdx?|json|ts|js|css|astro)$/.test(f) ? [p] : [];
   });
 }
 
 describe('nội dung công khai sạch thông tin riêng tư', () => {
-  it('src/content, src/data, src/components, src/pages không chứa chuỗi riêng tư', () => {
+  it('nội dung, dữ liệu, thành phần, trang và khung màn không chứa chuỗi riêng tư', () => {
     const cam = docDanhSachCam('rieng-tu.cam.txt');
-    const loi = ['src/content', 'src/data', 'src/components', 'src/pages'].flatMap((d) =>
+    const loi = ['src/content', 'src/data', 'src/components', 'src/pages', 'src/dan-cai', 'src/layouts'].flatMap((d) =>
       quet(d).flatMap((f) =>
         timRiengTu(readFileSync(f, 'utf8'), cam).map((k) => `${f}:${k.dong} ${k.mau}`),
       ),

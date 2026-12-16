@@ -1,0 +1,13 @@
+---
+// Chế độ Sửa chữ cho trang chủ và trang Về Hùng, chỉ chạy trên máy.
+import Base from '../../layouts/Base.astro';
+import TrangChu from '../../components/chu/TrangChu.astro';
+import VeHung from '../../components/chu/VeHung.astro';
+export function getStaticPaths() {
+  return import.meta.env.PROD ? [] : [{ params: { trang: undefined } }, { params: { trang: 've-hung' } }];
+}
+const ve = Astro.params.trang === 've-hung';
+---
+<Base suaChu title={ve ? 'Sửa Về Hùng' : 'Sửa trang chủ'} description="Chế độ sửa chữ trên máy.">
+  {ve ? <VeHung /> : <section class="wrap" style="padding-block: 5rem; font-size: 1.3rem"><TrangChu /></section>}
+</Base>

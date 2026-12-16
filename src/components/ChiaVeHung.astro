@@ -1,0 +1,22 @@
+---
+// Nhận nguyên văn trang Về Hùng rồi xếp vào các màn. Đoạn thêm sau này tự nối theo đoạn đứng trước.
+import { chuCai, GOI, man1, xepMan } from '../dan-cai/khuon.js';
+const html = await Astro.slots.render('default');
+const lay = (re: RegExp) => html.match(re)?.[1].trim() ?? '';
+const than = html.slice(html.indexOf('ve__than'), html.indexOf('<aside'));
+const doan = [...than.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1].trim());
+const moc = [...html.slice(html.indexOf('<aside')).matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1].trim());
+if (!doan.length || !moc.length) throw new Error('Trang Về Hùng đổi cấu trúc, ChiaVeHung không đọc được chữ.');
+const KE = [['v_mo', 0, 1], ['v_lap', 2, 3], ['v_ghep', 4, 5], ['t_mo', 6, 7], ['mo', 8, 9], ['roi', 10, 11], ['v_thu', 12, 13]];
+const p = (canh: string, chu: string) => `<div class="khuc"><p class="nhip" data-canh="${canh}">${chu}</p></div>`;
+const LIEN = '<p class="khuc lien-he"><a href="https://hugphan.github.io/portfolio/">Portfolio</a><a href="https://github.com/hugphan">GitHub</a></p>';
+const man = xepMan(KE, doan.length, 'v_mo') as [string, ...number[]][];
+const chu = man.map(([canh, ...js], i) => man1(canh, 'Về Hùng', false, js.map((j) => p(canh, doan[j])).join('') + (i === man.length - 1 ? LIEN : ''))).join('');
+const duong = man1('v_duong', lay(/<h2\b[^>]*>([\s\S]*?)<\/h2>/), true, `<ul class="khuc dai moc-gio">${moc.map((m) => `<li>${m}</li>`).join('')}</ul>`);
+---
+<section class="man mo" data-canh="v_mo"><div class="mo__chu">
+  <Fragment set:html={chuCai('Về Hùng')} />
+  <p class="mo__ten" set:html={lay(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)} />
+  <Fragment set:html={GOI} />
+</div></section>
+<Fragment set:html={chu + duong} />
