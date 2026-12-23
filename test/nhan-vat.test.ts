@@ -6,10 +6,21 @@ describe('trang theo hướng nhân vật', () => {
   it.each(TRANG_RIENG)('%s có file trang riêng', (p) => expect(existsSync(`src/pages/du-an/${p}.astro`)).toBe(true));
 
   it('mọi cảnh gọi trong trang Money Lab đều có trong mã chuyển động', () => {
-    const trang = readFileSync('src/pages/du-an/money-lab.astro', 'utf8'), ma = readFileSync('src/nhan-vat/money-lab.js', 'utf8');
+    const trang = readFileSync('src/pages/du-an/money-lab.astro', 'utf8'), ma = readFileSync('src/nhan-vat/canh.js', 'utf8');
     const goi = [...trang.matchAll(/data-canh="(\w+)"/g)].map((m) => m[1]);
     expect(goi).toHaveLength(6);
     for (const c of goi) expect(ma).toMatch(new RegExp(`^  ${c}: \\{`, 'm'));
+  });
+
+  it('trang Bộ não thứ 2: cảnh nào cũng có mã, mã trỏ đúng chỗ, đồ thị không có dây trỏ vào khoảng không', () => {
+    const trang = readFileSync('src/pages/du-an/bo-nao-thu-hai.astro', 'utf8'), canh = readFileSync('src/nhan-vat/canh.js', 'utf8'), ma = readFileSync('src/nhan-vat/bo-nao.js', 'utf8');
+    const goi = [...trang.matchAll(/data-canh="(\w+)"/g)].map((m) => m[1]);
+    expect(goi).toEqual(['ngoi', 'soi']);
+    for (const c of goi) expect(canh).toMatch(new RegExp(`^  ${c}: \\{`, 'm'));
+    for (const id of ['dt-dau', 'do-thi', 'doc', 'noi', 'bao', 'lai']) { expect(trang).toContain(`id="${id}"`); expect(ma).toContain(id); }
+    for (const [, id] of trang.matchAll(/href="#([\w-]+)"/g)) expect(trang).toContain(`id="${id}"`);
+    const { nut, canh: day } = JSON.parse(readFileSync('src/data/dac-san/do-thi-nao.json', 'utf8')), co = new Set(nut.map((n: { id: string }) => n.id));
+    for (const c of day) { expect(co).toContain(c.a); expect(co).toContain(c.b); }
   });
 
   it('trang chủ nằm ngoài khung Đan cài, dự án nào cũng có đồ vật 3D', () => {
