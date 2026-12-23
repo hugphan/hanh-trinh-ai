@@ -12,6 +12,14 @@ describe('trang theo hướng nhân vật', () => {
     for (const c of goi) expect(ma).toMatch(new RegExp(`^  ${c}: \\{`, 'm'));
   });
 
+  it('trang chủ nằm ngoài khung Đan cài, dự án nào cũng có đồ vật 3D', () => {
+    expect(DUONG_RIENG).toContain('/');
+    const trang = readFileSync('src/pages/index.astro', 'utf8'), ma = readFileSync('src/nhan-vat/trang-chu.js', 'utf8');
+    const slug = [...trang.matchAll(/slug: '([\w-]+)'/g)].map((m) => m[1]);
+    expect(slug).toHaveLength(6);
+    for (const s of slug) expect(ma).toContain(`'${s}': `);
+  });
+
   it('trang Về Hùng nằm ngoài khung Đan cài, bốn cảnh đều có trong mã chuyển động', () => {
     expect(DUONG_RIENG).toContain('/ve-hung/');
     const trang = readFileSync('src/pages/ve-hung.astro', 'utf8'), ma = readFileSync('src/nhan-vat/ve-hung.js', 'utf8');

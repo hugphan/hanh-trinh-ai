@@ -3,7 +3,7 @@
 import DoLuot from '../components/DoLuot.astro';
 interface Props { title: string; description: string; mau?: string; trang?: 've-hung' }
 const { title, description, mau = '#0c7a48', trang } = Astro.props;
-const tieuDe = `${title} · Hành trình AI`;
+const tieuDe = title === 'Hành trình AI' ? title : `${title} · Hành trình AI`;
 ---
 <!doctype html>
 <html lang="vi">
