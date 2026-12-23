@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { TRANG_RIENG } from '../src/nhan-vat/trang-rieng.js';
+import { DUONG_RIENG, TRANG_RIENG } from '../src/nhan-vat/trang-rieng.js';
 
 describe('trang theo hướng nhân vật', () => {
   it.each(TRANG_RIENG)('%s có file trang riêng', (p) => expect(existsSync(`src/pages/du-an/${p}.astro`)).toBe(true));
@@ -10,5 +10,14 @@ describe('trang theo hướng nhân vật', () => {
     const goi = [...trang.matchAll(/data-canh="(\w+)"/g)].map((m) => m[1]);
     expect(goi).toHaveLength(6);
     for (const c of goi) expect(ma).toMatch(new RegExp(`^  ${c}: \\{`, 'm'));
+  });
+
+  it('trang Về Hùng nằm ngoài khung Đan cài, bốn cảnh đều có trong mã chuyển động', () => {
+    expect(DUONG_RIENG).toContain('/ve-hung/');
+    const trang = readFileSync('src/pages/ve-hung.astro', 'utf8'), ma = readFileSync('src/nhan-vat/ve-hung.js', 'utf8');
+    const goi = [...trang.matchAll(/data-canh="([\w-]+)"/g)].map((m) => m[1]);
+    expect(goi).toHaveLength(4);
+    for (const c of goi) expect(ma).toMatch(new RegExp(`^  '?${c}'?: \\{`, 'm'));
+    for (const [, moc] of ma.matchAll(/'#([a-z-]+)'\]/g)) expect(trang).toContain(`id="${moc}"`); // đồ vật bấm tới đúng đoạn
   });
 });

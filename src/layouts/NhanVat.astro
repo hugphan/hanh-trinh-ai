@@ -1,8 +1,8 @@
 ---
-// Khung trang theo hướng nhân vật: cuộn tự nhiên, mỗi đoạn một dải màu. Trang nào dùng khung này thì khai ở TRANG_RIENG trong src/nhan-vat/trang-rieng.js.
+// Khung trang theo hướng nhân vật: cuộn tự nhiên, mỗi đoạn một dải màu. Trang nào dùng khung này thì khai ở src/nhan-vat/trang-rieng.js. `mau`: màu thanh trình duyệt trên điện thoại, lấy theo nền màn đầu.
 import DoLuot from '../components/DoLuot.astro';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; mau?: string; trang?: 've-hung' }
+const { title, description, mau = '#0c7a48', trang } = Astro.props;
 const tieuDe = `${title} · Hành trình AI`;
 ---
 <!doctype html>
@@ -16,14 +16,14 @@ const tieuDe = `${title} · Hành trình AI`;
     <meta property="og:description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" href={import.meta.env.DEV ? '/favicon-dev.svg' : '/favicon-prod.svg'} type="image/svg+xml" />
-    <meta name="theme-color" content="#0c7a48" />
+    <meta name="theme-color" content={mau} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <DoLuot />
   </head>
   <body>
-    <header><a href="/">Hành trình AI</a><nav><a href="/#du-an">Dự án</a><a href="/ve-hung/">Về Hùng</a></nav></header>
+    <header><a href="/">Hành trình AI</a><nav><a href="/#du-an">Dự án</a><a href="/ve-hung/" aria-current={trang === 've-hung' ? 'page' : undefined}>Về Hùng</a><slot name="muc" /></nav></header>
     <slot />
   </body>
 </html>
