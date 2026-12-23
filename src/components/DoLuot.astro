@@ -1,0 +1,15 @@
+---
+// Đo lượt truy cập, dùng chung cho mọi khung trang
+---
+{/* Google Analytics: chỉ có trong bản build. Chuyển trang không tải lại vẫn được đếm, vì GA4 tự nghe lịch sử trình duyệt. */}
+{import.meta.env.PROD && (
+  <>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-S5KZ8PZN6B"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-S5KZ8PZN6B');
+    </script>
+  </>
+)}

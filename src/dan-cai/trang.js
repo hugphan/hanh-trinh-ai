@@ -1,6 +1,7 @@
 // Phần chạy trên trình duyệt: chia màn, vuốt, hình 3D, chuyển trang không tải lại. Chữ đã có sẵn trong HTML.
 import { taoCanh, tong, dk, sach } from './canh.js';
 import { mauCua, bienMau } from './mau.js';
+import { TRANG_RIENG } from '../nhan-vat/trang-rieng.js';
 import { amThanhDangBat, datAmThanh, tach } from '../scripts/phan-hoi';
 const $ = (q, g = document) => g.querySelector(q), $$ = (q, g = document) => [...g.querySelectorAll(q)], goc = document.documentElement, main = $('main'), kep = (x) => Math.min(1, Math.max(0, x)), muot = (x) => { x = kep(x); return x * x * (3 - 2 * x); };
 const hep = () => innerWidth < 860, so = (n) => Math.round(n).toLocaleString('vi-VN');
@@ -92,7 +93,7 @@ const nenCua = (p) => mauCua(p)[2];
 function datMau(p) { for (const [k, v] of Object.entries(bienMau(p))) goc.style.setProperty(k, v); goc.dataset.trang = p; $$('#ray a, .dau a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.p === p)); }
 const khungCat = (b) => `inset(${Math.max(0, b.top)}px ${Math.max(0, innerWidth - b.right)}px ${Math.max(0, innerHeight - b.bottom)}px ${Math.max(0, b.left)}px round 18px)`;
 // địa chỉ <-> tên trang; trang nào không thuộc khung này thì để trình duyệt mở như thường
-const tenTrang = (duong) => { const d = duong.replace(/index\.html$/, '').replace(/\/*$/, '/'); return d === '/' ? 'nha' : d === '/ve-hung/' ? 've-hung' : d.match(/^\/du-an\/([\w-]+)\/$/)?.[1] || null; };
+const tenTrang = (duong) => { const d = duong.replace(/index\.html$/, '').replace(/\/*$/, '/'); if (TRANG_RIENG.some((p) => d === `/du-an/${p}/`)) return null; return d === '/' ? 'nha' : d === '/ve-hung/' ? 've-hung' : d.match(/^\/du-an\/([\w-]+)\/$/)?.[1] || null; };
 const diaChi = (p) => p === 'nha' ? '/' : p === 've-hung' ? '/ve-hung/' : `/du-an/${p}/`;
 const kho = new Map(), moTa = () => $('meta[name=description]'), layTrang = (d) => ({ html: $('main', d).innerHTML, ten: d.title, mo: $('meta[name=description]', d).content });
 // tải sẵn chữ của trang sắp mở, nhớ lại để lần sau khỏi tải

@@ -14,6 +14,7 @@ import '@fontsource-variable/roboto-flex';
 import '../dan-cai/kieu.css';
 import { bienMau, mauCua, phichCua } from '../dan-cai/mau.js';
 import { layDuAn } from '../lib/lay-du-an';
+import DoLuot from '../components/DoLuot.astro';
 
 interface Props { trang: string; title: string; description: string }
 const { trang, title, description } = Astro.props;
@@ -39,18 +40,7 @@ const sua = trang === 'nha' ? '/sua/' : trang === 've-hung' ? '/sua/ve-hung/' : 
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" href={import.meta.env.DEV ? '/favicon-dev.svg' : '/favicon-prod.svg'} type="image/svg+xml" />
     <meta name="theme-color" content={mauCua(trang)[2]} />
-    {/* Google Analytics: chỉ có trong bản build. Chuyển trang không tải lại vẫn được đếm, vì GA4 tự nghe lịch sử trình duyệt. */}
-    {import.meta.env.PROD && (
-      <>
-        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-S5KZ8PZN6B"></script>
-        <script is:inline>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() { dataLayer.push(arguments); }
-          gtag('js', new Date());
-          gtag('config', 'G-S5KZ8PZN6B');
-        </script>
-      </>
-    )}
+    <DoLuot />
   </head>
   <body>
     <header class="dau">

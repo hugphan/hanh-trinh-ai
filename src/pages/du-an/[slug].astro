@@ -1,11 +1,12 @@
 ---
 import DanCai from '../../layouts/DanCai.astro';
 import { layBai } from '../../dan-cai/du-lieu';
+import { TRANG_RIENG } from '../../nhan-vat/trang-rieng.js';
 import { trangBai } from '../../dan-cai/khuon.js';
 
 export async function getStaticPaths() {
   const ds = await layBai();
-  return ds.map((d) => ({ params: { slug: d.id }, props: { d, ds } }));
+  return ds.filter((d) => !TRANG_RIENG.includes(d.id)).map((d) => ({ params: { slug: d.id }, props: { d, ds } }));
 }
 const { d, ds } = Astro.props;
 const html = trangBai(d, ds);

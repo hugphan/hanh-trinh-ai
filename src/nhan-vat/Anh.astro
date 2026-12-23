@@ -1,0 +1,10 @@
+---
+// Ảnh của trang Money Lab, nén lúc build. `ngay`: ảnh ở màn đầu, tải ngay thay vì đợi cuộn tới.
+import { Image } from 'astro:assets';
+interface Props { ten: string; alt: string; ngay?: boolean }
+const { ten, alt, ngay } = Astro.props;
+const KHO = import.meta.glob<{ default: ImageMetadata }>('../assets/nhan-vat/money-lab/*.jpg', { eager: true });
+const src = KHO[`../assets/nhan-vat/money-lab/${ten}.jpg`]?.default;
+if (!src) throw new Error(`Không thấy ảnh ${ten}`);
+---
+<Image src={src} alt={alt} format="webp" quality={88} loading={ngay ? 'eager' : 'lazy'} fetchpriority={ngay ? 'high' : undefined} />
