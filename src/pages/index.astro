@@ -4,14 +4,18 @@
 import { getImage, Image } from 'astro:assets';
 import NhanVat from '../layouts/NhanVat.astro';
 import nhanVat from '../assets/nhan-vat/trang-chu/nhan-vat.jpg';
+import nen from '../assets/nhan-vat/trang-chu/nen.jpg';
+import manh from '../assets/nhan-vat/trang-chu/manh.webp';
 import lab from '../assets/nhan-vat/money-lab/ml-lab.jpg';
 import doThi from '../assets/nhan-vat/money-lab/bn-dothi.jpg';
-import slide from '../assets/nhan-vat/trang-chu/slide-sau.jpg';
+import slide from '../assets/nhan-vat/trang-chu/slide-video.jpg';
 import hub from '../assets/nhan-vat/trang-chu/hub.jpg';
 import sach from '../assets/du-an/thu-vien-sach/kinh-dien.jpg';
-import bang from '../assets/nhan-vat/trang-chu/bdk-tren.jpg';
+import bang from '../assets/nhan-vat/trang-chu/dashboard.jpg';
 import { layDuAn } from '../lib/lay-du-an';
 import '../nhan-vat/trang-chu.css';
+// Cảnh 3D ghép nền trống và các mảnh cánh tay robot; ảnh đủ chỉ dùng khi máy không chạy 3D hoặc bật giảm chuyển động
+const anhNen = (await getImage({ src: nen, format: 'webp', quality: 92 })).src;
 // Bài nào kể xong thì chuyển từ SAP_KE sang DA_KE. Bài còn nháp không có liên kết ở bản công khai.
 const coBai = new Set((await layDuAn()).map((d) => d.id));
 const DA_KE = [
@@ -20,9 +24,9 @@ const DA_KE = [
   { slug: 'thu-vien-sach', ten: 'Thư viện sách', ta: 'Hơn 3.000 cuốn sách, tối nay đọc cuốn nào?', anh: sach, alt: 'Tủ sách Kinh điển', m: '#ffc533' },
 ];
 const SAP_KE = [
-  { slug: 'slide-toi-video', ten: 'Từ slide tới video', ta: 'Dựng video bài giảng tự động.', anh: slide },
+  { slug: 'slide-toi-video', ten: 'Từ slide tới video', ta: 'Tự động hóa các bước lặp lại khi làm video bài giảng.', anh: slide },
   { slug: 'ai-window-hub', ten: 'AI Window Hub', ta: 'Gom các cửa sổ AI về một chỗ.', anh: hub },
-  { slug: 'bang-dieu-khien', ten: 'Bảng điều khiển', ta: 'Trông máy chạy AI từ xa.', anh: bang },
+  { slug: 'bang-dieu-khien', ten: 'Dashboard', ta: 'Theo dõi và xử lý sự cố các dịch vụ AI trên nhiều máy.', anh: bang },
 ];
 const daKe = new Set(DA_KE.map((d) => d.slug));
 const ba = await Promise.all([...DA_KE, ...SAP_KE].map(async ({ slug, ten, anh }) => ({
@@ -30,17 +34,17 @@ const ba = await Promise.all([...DA_KE, ...SAP_KE].map(async ({ slug, ten, anh }
   ...(daKe.has(slug) && coBai.has(slug) ? { nhan: 'Đọc câu chuyện', link: `/du-an/${slug}/` } : { nhan: 'Sắp kể', link: '#sap-ke' }),
 })));
 ---
-<NhanVat title="Hành trình AI" description="Mình là Hùng. Mình dựng video, và tự làm công cụ với AI. Đây là chuyện thật phía sau từng cái, kể cả lúc hỏng." mau="#fec022">
+<NhanVat title="Hành trình AI" description="Mình là Hùng, làm AI Automation. Đây là những công cụ mình xây bằng AI và code, cùng chuyện thật phía sau từng cái, kể cả lúc hỏng." mau="#fdc01b">
 <a slot="muc" href="#lien-he">Liên hệ</a>
-<section class="dau"><div class="loi"><h1>Hành trình AI</h1><p>Mình là Hùng. Mình dựng video, và tự làm công cụ với AI. Đây là chuyện thật phía sau từng cái, kể cả lúc hỏng.</p><a class="nut" href="#du-an">Xem dự án</a></div>
-<div class="canh"><Image src={nhanVat} alt="Nhân vật Hùng ngồi cạnh màn hình đang mở Money Lab" format="webp" quality={90} loading="eager" fetchpriority="high" /><Image class="mh" src={lab} width={1000} alt="" loading="eager" /></div></section>
+<section class="dau"><div class="loi"><h1>Hành trình AI</h1><p>Mình là Hùng, làm AI Automation. Thấy việc nào tốn thời gian hoặc dễ sai, mình tìm cách làm nó gọn lại bằng AI và code. Đây là chuyện thật phía sau từng công cụ, kể cả lúc hỏng.</p><a class="nut" href="#du-an">Xem dự án</a></div>
+<div class="canh" data-nen={anhNen} data-manh={manh.src}><Image src={nhanVat} alt="Nhân vật Hùng nhấn nút, cánh tay robot xếp chồng giấy lộn xộn vào khay, giữa bàn là màn hình đang mở Money Lab" format="webp" quality={90} loading="eager" fetchpriority="high" /><Image class="mh" src={lab} width={1000} alt="" loading="eager" /></div></section>
 <main class="k" id="du-an">{DA_KE.filter((d) => coBai.has(d.slug)).map((d, i) => (
   <section class:list={['da', i % 2 && 'p']} id={`p-${d.slug}`}><div class="hinh" style={`--m:${d.m}`}><div class="man"><Image src={d.anh} width={Math.min(d.anh.width, 1280)} alt={d.alt} /></div><div class="chan"></div><div class="ban"></div></div><div><h2>{d.ten}</h2><p>{d.ta}</p><a class="nut" href={`/du-an/${d.slug}/`}>Đọc câu chuyện</a></div></section>
 ))}</main>
 <section class="sap" id="sap-ke"><div class="k"><h2>Sắp kể</h2><div class="ds">{SAP_KE.map((d) => (
   <div><Image src={d.anh} width={Math.min(d.anh.width, 800)} alt="" /><h3>{d.ten}</h3><p>{d.ta}</p></div>
 ))}</div></div></section>
-<section class="ve" id="lien-he"><div class="k"><p class="to">Mình học công nghệ thông tin, rồi mê quay phim và dựng video. Thấy việc nào lặp lại, mình tìm cách để AI làm giúp.</p><div><p>Bạn cũng đang mày mò? Viết cho mình nhé.</p><a class="nut" href="mailto:hungphan2804@gmail.com">Gửi email</a><div class="lk"><a href="/ve-hung/">Về Hùng</a><a href="https://hugphan.github.io/portfolio/">Portfolio</a><a href="https://github.com/hugphan">GitHub</a><span>Hà Nội</span></div></div></div></section>
+<section class="ve" id="lien-he"><div class="k"><p class="to">Mình học công nghệ thông tin và từng làm vận hành hệ thống. Gặp một việc lặp đi lặp lại, mình tìm hiểu cả quy trình trước, rồi mới chọn phần nào giao cho code, phần nào giao cho AI.</p><div><p>Bạn đang có một công việc tốn quá nhiều thời gian? Kể cho mình nghe nhé.</p><a class="nut" href="mailto:hungphan2804@gmail.com">Gửi email</a><div class="lk"><a href="/ve-hung/">Về Hùng</a><a href="https://hugphan.github.io/portfolio/">Portfolio</a><a href="https://github.com/hugphan">GitHub</a><span>Hà Nội</span></div></div></div></section>
 <script is:inline type="application/json" id="du-an-3d" set:html={JSON.stringify(ba).replace(/</g, '\\u003c')} />
 <script>import '../nhan-vat/trang-chu.js';</script>
 </NhanVat>
