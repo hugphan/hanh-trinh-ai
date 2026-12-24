@@ -49,4 +49,15 @@ describe('trang theo hướng nhân vật', () => {
     for (const [, id] of ma.matchAll(/\$\('#([\w-]+)/g)) expect(trang).toContain(`id="${id}"`);
     expect(trang + ma).not.toMatch(/\.html"|\.\.\/hinh\//);
   });
+
+  it('trang Từ slide tới video: bốn cảnh có mã chuyển động, mã trỏ đúng chỗ, không dùng slide thật của khách', () => {
+    const trang = readFileSync('src/pages/du-an/slide-toi-video.astro', 'utf8'), ma = readFileSync('src/nhan-vat/slide-video.js', 'utf8');
+    const goi = [...trang.matchAll(/data-canh="([\w-]+)"/g)].map((m) => m[1]);
+    expect(goi).toEqual(['sv-mo', 'sv-tay', 'sv-xong', 'sv-duyet']);
+    for (const c of goi) expect(ma).toContain(`'${c}': {`);
+    for (const [, id] of ma.matchAll(/\$\('#([\w-]+)/g)) expect(trang).toContain(`id="${id}"`);
+    for (const [, id] of trang.matchAll(/href="#([\w-]+)"/g)) expect(trang).toContain(`id="${id}"`);
+    expect(trang + ma).not.toMatch(/\.html"|\.\.\/hinh\/|(co|goc)-\d+\.webp/);
+    expect(ma).not.toMatch(/\)\s*(\/\*[^*]*\*\/\s*)?\n\(\(\) =>/); // thiếu chấm phẩy trước (() => thì cả trang mất chuyển động
+  });
 });

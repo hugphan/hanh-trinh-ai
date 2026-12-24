@@ -22,7 +22,7 @@ h1{font-size:clamp(56px,6.6vw,100px);margin-bottom:24px}.loi p{font-size:22px;ma
 body{font-size:16px}.k{max-width:1240px}header{padding:22px max(40px,calc(50vw - 580px));gap:28px;font-size:15px}.nut{padding:11px 20px;font-size:15px}
 .dau{height:min(660px,72vh);min-height:500px}.loi{left:max(40px,calc(50vw - 580px));width:min(390px,35vw)}.loi h1{white-space:nowrap}.loi p{max-width:25em}h1{font-size:clamp(34px,3.7vw,56px);margin-bottom:16px}.loi p{font-size:17px;margin-bottom:22px}
 .canh{right:calc(max(40px,calc(50vw - 580px)) - 17px);width:min(780px,52vw)}
-main.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-top:72px}.da,.da.p{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:0}.da.p .hinh{order:-1}
+main.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;padding-top:72px}.da,.da.p{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:0}.da.p .hinh{order:-1}
 .man{border-radius:12px;padding:8px}.man img{border-radius:5px;aspect-ratio:16/10;object-fit:cover;object-position:left top}.da.p .man img{object-position:center}.chan{height:26px;width:92px}.ban{height:9px}
 .da h2{font-size:28px;margin-bottom:6px}.da p{font-size:16px;margin-bottom:16px}
 .sap{margin-top:80px;padding:56px 0 60px}.sap h2{font-size:28px;margin-bottom:24px}.ds{grid-template-columns:repeat(3,1fr);gap:28px}.ds div{display:block;align-content:start}.ds img{height:auto;aspect-ratio:16/10;border-width:4px;border-radius:8px;margin-bottom:14px}.ds h3{font-size:18px;margin-bottom:4px}.ds p{font-size:15px}
