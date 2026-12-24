@@ -92,6 +92,15 @@ vec2 r=(p-dau.xy)/dau.zw;p-=nhin*vec2(17.,10.)*nhe*(.25*m+max(0.,1.-dot(r,r))*m)
 vec2 s=p;if(mA.w>0.){vec2 d1=(p-mA.xy)/vec2(mA.w*.75,cA.x),d2=(p-mB.xy)/vec2(mB.w*.75,cB.x);s-=mat*vec2(3.6,1.1)*(exp(-dot(d1,d1))+exp(-dot(d2,d2)));}
 vec3 c=lay(s);mi(c,p,mA,cA.x);mi(c,p,mB,cB.x);gl_FragColor=vec4(c,1.);}`;
 
+// Cảnh Thư viện sách dùng tư thế ngồi của Money Lab với cử động riêng ở tay.
+CANH.phanVan = {
+  ...CANH.sach, vong: 5.4,
+  vung: [[586,205,92,162,493,415], [1090,400,210,260,1090,640]],
+  lac: (t,s) => {
+    const gai = Math.sin(s*11)*em(s*3)*(1-em((s-1.8)*2));
+    return [[gai*.021,0,gai*12],[Math.sin(t*1.5)*.025]];
+  }
+};
 const tai = (src) => new Promise((ok, sai) => { const i = new Image(); i.onload = () => ok(i); i.onerror = sai; i.src = src; });
 export function nhanVat() {
   const khung = $$('[data-canh]'), man = document.createElement('canvas'), gl = man.getContext('webgl', { alpha: false, preserveDrawingBuffer: true });

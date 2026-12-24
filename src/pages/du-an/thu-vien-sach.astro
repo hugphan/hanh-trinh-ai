@@ -1,0 +1,31 @@
+---
+import { Image, getImage } from 'astro:assets';
+import NhanVat from '../../layouts/NhanVat.astro';
+import Anh from '../../nhan-vat/Anh.astro';
+import nghi from '../../assets/nhan-vat/ve-hung/vh-nghi.webp';
+import ke from '../../assets/du-an/thu-vien-sach/kinh-dien.jpg';
+import '../../nhan-vat/thu-vien.css';
+const anhKe = await getImage({src: ke, format:'webp', quality:92});
+---
+<NhanVat title="Thư viện sách" description="Hơn 3.000 cuốn sách, tối nay đọc cuốn nào? Mình làm thư viện riêng, dùng AI trên máy để viết lời giới thiệu và gửi sách đã chọn sang Kindle." mau="#ffc533">
+<a slot="muc" href="/#lien-he">Liên hệ</a>
+<main>
+<section class="dau hai"><div><p class="ten">Thư viện sách, từ tháng 11/2026 đến nay</p><h1>Hơn 3.000 cuốn sách, tối nay đọc cuốn nào?</h1></div>
+<div class="canh" role="img" aria-label="Hùng ngồi xem giờ giữa hai chồng sách"><Image src={nghi} alt="" loading="eager" fetchpriority="high" quality={92} />
+<div class="chong "><i style="--m:#2542b8"></i><i style="--m:#e74132"></i><i style="--m:#087e63"></i><i style="--m:#723db4"></i><i style="--m:#e95a30"></i><i style="--m:#20295e"></i><i style="--m:#089999"></i><i style="--m:#2542b8"></i><i style="--m:#e74132"></i><i style="--m:#087e63"></i></div>
+<div class="chong phai"><i style="--m:#723db4"></i><i style="--m:#e95a30"></i><i style="--m:#20295e"></i><i style="--m:#089999"></i><i style="--m:#2542b8"></i><i style="--m:#e74132"></i><i style="--m:#087e63"></i></div></div></section>
+<section class="d hai"><div class="nv nhan-anh anh-sau mo-vien" data-canh="phanVan"><Anh ten="ml-vi-sao" alt="Hùng bối rối giữa những chồng sách" /></div><div><p>Sau nhiều năm sưu tầm, mình có hơn 3.000 đầu sách điện tử. Kho sách quá lớn để chép hết vào Kindle hay điện thoại, nên mình lưu trên máy tính, chia thành nhiều thư mục.</p><p>Nếu đã biết tên cuốn cần tìm, mình chỉ việc gõ vài chữ. Nhưng những hôm chỉ muốn tìm một cuốn nào đó để đọc, mình lại phải mở từng thư mục, nhìn một loạt tên file rồi đoán xem cuốn nào hợp với mình.</p></div></section>
+<section class="d hai gia"><div><h2>Một giá sách có thể mở ở bất cứ đâu</h2><p>Mình làm một thư viện riêng trên web. Sách vẫn nằm ở một nơi, còn mình có thể dùng điện thoại để xem bìa, tìm theo tác giả hoặc thể loại, rồi đọc thử vài trang xem có hợp văn phong không. Chọn được cuốn nào, mình gửi thẳng cuốn đó sang Kindle.</p><p>Thư viện còn dựa vào lượng chữ trong sách để ước tính thời gian đọc. Chẳng hạn, đọc hết <em>Rừng Na Uy</em> mất khoảng 9 tiếng rưỡi. Nếu muốn đọc trọn một cuốn trong tối nay, mình sẽ chọn cuốn ngắn hơn.</p></div>
+<div class="man"><div class="tu-sach" style={`--anh-ke:url("${anhKe.src}")`}><img src={anhKe.src} loading="lazy" width="1285" height="1034" alt="Mười cuốn trong tủ sách Kinh điển. Rê chuột hoặc chạm vào từng bìa để xem gần hơn."></div></div></section>
+<section class="d hai ai">
+<div class="so anh-sau" aria-hidden="true"><div class="trang"><b>2.538</b><span>lời giới thiệu</span></div><div class="trang"><svg viewBox="0 0 200 270"><path fill="#ffbc23" d="M28 84h142v19H28zM28 147h96v19H28z"/><path stroke="#363973" stroke-width="6" stroke-linecap="round" d="M32 94h129M32 115h117M32 136h132M32 156h88M32 189h131M32 210h104M32 231h68"/></svg></div></div>
+<div><h2>Lấy đâu ra hàng nghìn lời giới thiệu?</h2><p>Ở hiệu sách, mình có thể lật ra bìa sau để xem cuốn sách viết về gì. Mình muốn trên web cũng có vài dòng như thế cho từng cuốn.</p><p>Dùng dịch vụ AI tính phí theo token để đọc cả kho sẽ rất tốn kém. Mình chọn chạy Qwen ngay trên máy, cho AI đọc các đoạn trích rồi tóm tắt ý chính mà không tiết lộ kết truyện. Cách này giúp mình có lời giới thiệu cho 2.538 cuốn.</p><p>Đọc lại, mình thấy vài đoạn trích chưa đủ để AI giới thiệu sát nội dung một số cuốn. Mình tìm thêm lời giới thiệu trên mạng, đối chiếu với sách trong kho rồi thay những bản tóm tắt chưa đạt. Cuốn nào còn thiếu ảnh bìa, mình cũng tìm để bổ sung.</p></div></section>
+<section class="d thu"><p>Giờ mình chọn sách dễ hơn nhiều. Nhưng điều mình thích nhất là cảm giác được ngắm lại những cuốn sách mình đã sưu tầm suốt bao năm. Có khi chỉ cần lướt qua mấy hàng bìa là mình đã muốn đọc rồi.</p>
+<div class="tim"><input type="search" placeholder="Tìm sách, tác giả (200 cuốn mẫu)" aria-label="Tìm tên sách, tác giả trong 200 cuốn mẫu"><button class="nut" id="boc">Bốc đại một cuốn</button></div>
+<div class="ke" aria-label="Bìa minh họa"></div>
+<div id="chi-tiet" aria-live="polite" aria-atomic="true"><h3></h3><div id="tacgia"></div><p></p></div>
+<button class="nut" id="them" hidden>Xem tiếp</button>
+</section></main>
+<a class="tiep" href="/du-an/money-lab/"><div class="k"><div><p>Câu chuyện khác</p><h2>Money Lab</h2><p>Muốn học về tiền, mình xây luôn một phòng thí nghiệm.</p><span class="nut">Đọc câu chuyện</span></div><div class="man"><Anh ten="ml-lab" alt="" /></div></div></a>
+<script>import '../../nhan-vat/thu-vien.js';</script>
+</NhanVat>

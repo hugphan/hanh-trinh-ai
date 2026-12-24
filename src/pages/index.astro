@@ -8,7 +8,7 @@ import lab from '../assets/nhan-vat/money-lab/ml-lab.jpg';
 import doThi from '../assets/nhan-vat/money-lab/bn-dothi.jpg';
 import slide from '../assets/nhan-vat/trang-chu/slide-sau.jpg';
 import hub from '../assets/nhan-vat/trang-chu/hub.jpg';
-import sach from '../assets/nhan-vat/trang-chu/tv-trangchu.jpg';
+import sach from '../assets/du-an/thu-vien-sach/kinh-dien.jpg';
 import bang from '../assets/nhan-vat/trang-chu/bdk-tren.jpg';
 import { layDuAn } from '../lib/lay-du-an';
 import '../nhan-vat/trang-chu.css';
@@ -17,11 +17,11 @@ const coBai = new Set((await layDuAn()).map((d) => d.id));
 const DA_KE = [
   { slug: 'money-lab', ten: 'Money Lab', ta: 'Học tài chính cá nhân bằng cách làm, trên số liệu Việt Nam.', anh: lab, alt: 'Công cụ tính lãi kép của Money Lab', m: '#12a562' },
   { slug: 'bo-nao-thu-hai', ten: 'Bộ não thứ 2', ta: 'Nối những gì đã học, từ một ý trong bài viết đến một ví dụ trong video.', anh: doThi, alt: 'Đồ thị nối các khái niệm', m: '#7b4dff' },
+  { slug: 'thu-vien-sach', ten: 'Thư viện sách', ta: 'Hơn 3.000 cuốn sách, tối nay đọc cuốn nào?', anh: sach, alt: 'Tủ sách Kinh điển', m: '#ffc533' },
 ];
 const SAP_KE = [
   { slug: 'slide-toi-video', ten: 'Từ slide tới video', ta: 'Dựng video bài giảng tự động.', anh: slide },
   { slug: 'ai-window-hub', ten: 'AI Window Hub', ta: 'Gom các cửa sổ AI về một chỗ.', anh: hub },
-  { slug: 'thu-vien-sach', ten: 'Thư viện sách', ta: '3.114 cuốn, có tóm tắt AI.', anh: sach, vi: 'right bottom' },
   { slug: 'bang-dieu-khien', ten: 'Bảng điều khiển', ta: 'Trông máy chạy AI từ xa.', anh: bang },
 ];
 const daKe = new Set(DA_KE.map((d) => d.slug));
@@ -38,7 +38,7 @@ const ba = await Promise.all([...DA_KE, ...SAP_KE].map(async ({ slug, ten, anh }
   <section class:list={['da', i % 2 && 'p']} id={`p-${d.slug}`}><div class="hinh" style={`--m:${d.m}`}><div class="man"><Image src={d.anh} width={Math.min(d.anh.width, 1280)} alt={d.alt} /></div><div class="chan"></div><div class="ban"></div></div><div><h2>{d.ten}</h2><p>{d.ta}</p><a class="nut" href={`/du-an/${d.slug}/`}>Đọc câu chuyện</a></div></section>
 ))}</main>
 <section class="sap" id="sap-ke"><div class="k"><h2>Sắp kể</h2><div class="ds">{SAP_KE.map((d) => (
-  <div><Image src={d.anh} width={Math.min(d.anh.width, 800)} alt="" style={d.vi && `object-position:${d.vi}`} /><h3>{d.ten}</h3><p>{d.ta}</p></div>
+  <div><Image src={d.anh} width={Math.min(d.anh.width, 800)} alt="" /><h3>{d.ten}</h3><p>{d.ta}</p></div>
 ))}</div></div></section>
 <section class="ve" id="lien-he"><div class="k"><p class="to">Mình học công nghệ thông tin, rồi mê quay phim và dựng video. Thấy việc nào lặp lại, mình tìm cách để AI làm giúp.</p><div><p>Bạn cũng đang mày mò? Viết cho mình nhé.</p><a class="nut" href="mailto:hungphan2804@gmail.com">Gửi email</a><div class="lk"><a href="/ve-hung/">Về Hùng</a><a href="https://hugphan.github.io/portfolio/">Portfolio</a><a href="https://github.com/hugphan">GitHub</a><span>Hà Nội</span></div></div></div></section>
 <script is:inline type="application/json" id="du-an-3d" set:html={JSON.stringify(ba).replace(/</g, '\\u003c')} />
