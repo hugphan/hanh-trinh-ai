@@ -44,6 +44,7 @@ describe('video sản phẩm', () => {
   it('ba bài có video', () => expect(ten.sort()).toEqual(['bo-nao-thu-hai', 'slide-toi-video', 'thu-vien-sach']));
   it.each(ten)('%s: đủ file, video dưới 9 MB', (t) => {
     expect(existsSync(`public/video/${t}.webp`)).toBe(true);
+    expect(readFileSync(`public/video/${t}.mp4`).includes('mp4a'), 'video phải có tiếng').toBe(true);
     expect(statSync(`public/video/${t}.mp4`).size).toBeLessThan(9 * 1024 * 1024);
   });
 });
