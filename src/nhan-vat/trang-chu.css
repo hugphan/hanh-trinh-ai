@@ -41,3 +41,6 @@ main.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;
 @media(min-width:801px){.dau{height:calc(min(780px,52vw)*.84);min-height:0}}
 @media(min-width:801px) and (max-width:1200px){.dau{height:calc(52vw*.84 + 64px)}.canh{bottom:24px}.ten{white-space:nowrap}.ten b{font-size:19px}}
 @media(min-width:801px) and (max-width:1080px){main.k{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
+
+/* Lối vào bản dùng thử */
+.thu-lk{display:inline-block;color:#2340d9;font-weight:600;font-size:15px;padding:11px 0;text-underline-offset:5px;text-decoration-thickness:2px}.nut+.thu-lk{margin-left:20px}

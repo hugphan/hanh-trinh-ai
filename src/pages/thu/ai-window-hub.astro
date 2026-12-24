@@ -1,0 +1,15 @@
+---
+// Bản dùng thử AI Window Hub, vẽ lại theo app Mac thật. Mã ở src/thu/hub.js, dữ liệu giả ở src/thu/hub-du-lieu.js.
+import { getImage } from 'astro:assets';
+import DungThu from '../../layouts/DungThu.astro';
+import icon from '../../assets/du-an/ai-window-hub/icon.png';
+import { layDuAn } from '../../lib/lay-du-an';
+import { TRANG_RIENG } from '../../nhan-vat/trang-rieng.js';
+import '../../thu/hub.css';
+const coBai = TRANG_RIENG.includes('ai-window-hub') && (await layDuAn()).some((d) => d.id === 'ai-window-hub');
+const anh = await getImage({ src: icon, width: 88, format: 'webp' });
+---
+<DungThu title="Dùng thử AI Window Hub" description="Thử gom tám cửa sổ AI giả lập về một chỗ và xếp theo dự án." slug="ai-window-hub" ten="AI Window Hub" coBai={coBai}>
+<main id="ban"><h1 hidden>AI Window Hub, bản dùng thử</h1><div id="bua"></div><button id="neo"><img src={anh.src} width="44" height="44" alt="" />Mở AI Window Hub</button></main>
+<script>import '../../thu/hub.js';</script>
+</DungThu>

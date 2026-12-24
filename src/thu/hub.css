@@ -1,0 +1,52 @@
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;font:13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;color:#e8e8e8;background:#7ea6df}
+*{box-sizing:border-box}button,input{font:inherit;color:inherit}
+#ban{color-scheme:dark;--claude:#d98a68;--codex:#6fa8ff;--anti:#62cf9a;flex:1;min-height:0;position:relative;overflow:hidden}
+#ban button{cursor:pointer}#ban :focus-visible{outline:3px solid #ffd264;outline-offset:1px}
+.den{display:flex;gap:7px;flex:none}.den i,.den button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:#ff5f57;position:relative}.den :nth-child(2){background:#febc2e}.den :nth-child(3){background:#28c840}
+.den button::after{content:"";position:absolute;inset:-14px}
+
+/* Một cửa sổ AI: dùng chung cho màn hình bừa, ô thu nhỏ và vùng chat */
+.w{--m:var(--claude);display:flex;flex-direction:column;background:#262624;border:1px solid #4b4b48;border-radius:11px;overflow:hidden;font-size:15px}
+.w.Codex{--m:var(--codex);background:#1b1c1f}.w.Antigravity{--m:var(--anti);background:#1b2028}
+.w .thanh{display:flex;align-items:center;gap:12px;padding:0 13px;height:40px;flex:none;border-bottom:1px solid #ffffff1a;background:#ffffff0a;user-select:none}
+.w .thanh b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.w .thanh em{font-style:normal;color:var(--m);font-weight:600;margin-left:auto}
+.w .chat{flex:1;min-height:0;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:11px;overscroll-behavior:contain}
+.chat p{margin:0;max-width:92%;text-wrap:pretty}.chat .toi{align-self:flex-end;background:#ffffff1c;border-radius:14px;padding:10px 14px;max-width:80%}
+.chat .viec{color:#b5b5b0;font-size:.93em;display:flex;gap:9px;align-items:baseline}.chat .viec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--m);flex:none}
+.chat .xin{border:1.5px solid #ffbf38;background:#ffbf3820;border-radius:12px;padding:13px 15px;max-width:460px}.chat .xin div{display:flex;gap:9px;margin-top:11px}
+.xin button{border:0;border-radius:8px;padding:8px 15px;min-height:36px;background:#ffbf38;color:#1b1c1f;font-weight:600}.xin button+button{background:#ffffff1f;color:#eee}
+.w form{display:flex;gap:9px;padding:0 16px 16px;flex:none}.w input{flex:1;min-width:0;background:#ffffff12;border:1px solid #ffffff2e;border-radius:11px;padding:10px 14px;font-size:15px}.w input::placeholder{color:#a5a5a0}
+.w form button{border:0;border-radius:11px;padding:0 16px;background:var(--m);color:#17181a;font-weight:600}
+
+/* Màn hình bừa */
+#bua .w{position:absolute;width:var(--r);height:calc(var(--r)*.66);left:var(--x);top:var(--y);box-shadow:0 14px 34px #1b215059;transition:left .5s,top .5s,scale .5s,opacity .35s}
+#bua .w.keo{transition:none}#bua .w .thanh{cursor:grab;touch-action:none}#bua .w.thay{border:3px solid #ffd264}
+#bua.gom .w{left:12px;top:calc(12% + var(--i)*9%);scale:.35;transform-origin:0 0;opacity:0;pointer-events:none}
+#neo{position:absolute;left:50%;bottom:14px;translate:-50%;z-index:99;display:flex;align-items:center;gap:12px;background:#fff;color:#1b2150;border:0;border-radius:18px;padding:8px 20px 8px 9px;font:600 15px/1.3 Lexend,sans-serif;box-shadow:0 8px 24px #1b215059;white-space:nowrap}
+#neo img{width:44px;height:44px;display:block}#neo:hover{background:#fff6da}
+
+/* Hub */
+#hub{position:absolute;inset:0;background:#1e1e1e;display:flex;flex-direction:column;animation:hien .45s .12s both}@keyframes hien{from{opacity:0;scale:.97}}
+.dau-hub{display:flex;align-items:center;gap:14px;height:46px;padding:0 14px;background:#2a2a2a;border-bottom:1px solid #383838;flex:none}.dau-hub b{flex:1;text-align:center;font-weight:600;color:#d6d6d6}
+.che-do{display:flex;background:#3c3c3c;border-radius:8px;padding:2px}.che-do button{border:0;background:none;border-radius:6px;padding:6px 14px;min-height:32px}.che-do [aria-pressed=true]{background:#6a6a6a;color:#fff}
+.tabs{display:flex;gap:7px;padding:8px 12px;background:#242424;border-bottom:1px solid #383838;overflow-x:auto;flex:none;scrollbar-width:none}
+.tabs button{display:flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid #474747;background:#2d2d2d;border-radius:8px;padding:7px 13px;min-height:36px;font-weight:500}.tabs button:hover{border-color:#6d6d6d}.tabs [aria-selected=true]{background:#0a6fe0;border-color:#0a6fe0;color:#fff}
+.cham{width:8px;height:8px;border-radius:50%;background:#30d158;flex:none}
+.than{flex:1;min-height:0;display:flex}.cot{width:var(--cot,290px);flex:none;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;background:#232323}
+.o{position:relative;border:1px solid #454545;border-radius:11px;background:#2c2c2c;padding:9px;flex:none;cursor:pointer;-webkit-touch-callout:none;user-select:none}.o:hover{border-color:#777}.o.chon{border:2px solid #2f8cff;padding:8px}
+.anh{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:7px;background:#161616}.anh .w{position:absolute;inset:0 auto auto 0;width:560px;height:373px;transform-origin:0 0;transform:scale(var(--s,.4));border:0;border-radius:0;pointer-events:none;font-size:20px}.anh .chat{overflow:hidden;justify-content:flex-end}.anh .chat p{flex:none}.anh .thanh em{display:none}
+.o h3{margin:9px 2px 1px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}.o>p{margin:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.o>p+p{color:#a9a9a9;font-size:12px}
+.o .mo{position:absolute;inset:0;border:0;background:none;border-radius:11px;padding:0}.o .dong{position:absolute;top:3px;right:3px;width:40px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center}.o .dong span{width:22px;height:22px;border-radius:50%;background:#5a5a5a;color:#fff;display:grid;place-items:center;font-size:14px;line-height:1}.o .dong:hover span{background:#858585}
+.them{border:1.5px dashed #666;border-radius:11px;background:none;min-height:54px;flex:none;color:#bdbdbd}.them:hover{border-color:#aaa;color:#fff}
+.vach{width:12px;flex:none;cursor:col-resize;display:grid;place-items:center;touch-action:none;background:#1e1e1e}.vach::after{content:"";width:3px;height:44px;border-radius:2px;background:#666}
+.san{flex:1;min-width:0;padding:10px 12px 10px 0;display:flex}.san>.w{flex:1;min-width:0}.san .w .chat{padding:26px max(22px,6%)}.trong{margin:auto;text-align:center;color:#b5b5b5;font-size:15px;padding:24px}
+.luoi .cot{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-content:start}
+.chan-hub{height:34px;flex:none;display:flex;align-items:center;gap:16px;padding:0 14px;background:#242424;border-top:1px solid #383838;color:#b5b5b5;font-size:12px}.chan-hub span+span{margin-left:auto}
+#menu{position:fixed;z-index:200;min-width:210px;max-width:290px;background:#333;border:1px solid #5a5a5a;border-radius:10px;padding:6px;box-shadow:0 12px 34px #0009}#menu small{display:block;padding:6px 12px 4px;color:#b5b5b5;font-size:12px}#menu hr{border:0;border-top:1px solid #555;margin:5px 8px}
+#menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:6px;padding:8px 12px;min-height:36px;color:#fff}#menu button:hover:not(:disabled),#menu button:focus-visible{background:#0a6fe0}#menu button:disabled{color:#8a8a8a;cursor:default}
+/* Cao hơn rộng: vùng chat ở trên, hàng ô nằm ngang bên dưới, như app thật */
+.doc:not(.luoi) .than{flex-direction:column-reverse}.doc:not(.luoi) .cot{width:auto;flex-direction:row;overflow:auto hidden;padding:10px 12px}.doc:not(.luoi) .o{width:172px}.doc:not(.luoi) .o>p+p{display:none}.doc:not(.luoi) .them{width:92px}.doc:not(.luoi) .vach{display:none}.doc .san{padding:10px 12px 4px;min-height:0}
+.doc .w{font-size:14px}.doc .san .w .chat{padding:16px}.doc .chan-hub span:first-child{display:none}.doc .chan-hub span+span{margin:0}
+@media(max-width:759px){.w input{font-size:16px}#bua .w{font-size:13px}#bua .w .chat{padding:11px 13px;gap:8px}#bua .w form{display:none}#bua .w .thanh em{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#bua .w{transition:none}#hub{animation:none}}
+[hidden]{display:none!important}

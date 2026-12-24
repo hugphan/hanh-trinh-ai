@@ -22,11 +22,11 @@ const DA_KE = [
   { slug: 'money-lab', ten: 'Money Lab', ta: 'Học tài chính cá nhân bằng cách làm, trên số liệu Việt Nam.', anh: lab, alt: 'Công cụ tính lãi kép của Money Lab', m: '#12a562' },
   { slug: 'bo-nao-thu-hai', ten: 'Bộ não thứ 2', ta: 'Nối những gì đã học, từ một ý trong bài viết đến một ví dụ trong video.', anh: doThi, alt: 'Đồ thị nối các khái niệm', m: '#7b4dff' },
   { slug: 'thu-vien-sach', ten: 'Thư viện sách', ta: 'Hơn 3.000 cuốn sách, tối nay đọc cuốn nào?', anh: sach, alt: 'Tủ sách Kinh điển', m: '#ffc533' },
-  { slug: 'bang-dieu-khien', ten: 'Dashboard', ta: 'Theo dõi và xử lý sự cố các dịch vụ AI trên nhiều máy.', anh: bang, alt: 'Dashboard theo dõi máy tính và các dịch vụ AI', m: '#16b8a6' },
+  { slug: 'bang-dieu-khien', ten: 'Dashboard', ta: 'Theo dõi và xử lý sự cố các dịch vụ AI trên nhiều máy.', anh: bang, alt: 'Dashboard theo dõi máy tính và các dịch vụ AI', m: '#16b8a6', thu: '/thu/bang-dieu-khien/' },
   { slug: 'slide-toi-video', ten: 'Từ slide tới video', ta: 'Tự động hóa các bước lặp lại khi làm video bài giảng.', anh: slide, alt: 'Slide bài giảng và dải thời gian dựng video', m: '#f0705a' },
 ];
 const SAP_KE = [
-  { slug: 'ai-window-hub', ten: 'AI Window Hub', ta: 'Gom các cửa sổ AI về một chỗ.', anh: hub },
+  { slug: 'ai-window-hub', ten: 'AI Window Hub', ta: 'Gom các cửa sổ AI về một chỗ.', anh: hub, thu: '/thu/ai-window-hub/' },
 ];
 const daKe = new Set(DA_KE.map((d) => d.slug));
 const ba = await Promise.all([...DA_KE, ...SAP_KE].map(async ({ slug, ten, anh }) => ({
@@ -39,10 +39,10 @@ const ba = await Promise.all([...DA_KE, ...SAP_KE].map(async ({ slug, ten, anh }
 <section class="dau"><div class="loi"><h1>Hành trình AI</h1><p>Mình là Hùng, làm AI Automation. Thấy việc nào tốn thời gian hoặc dễ sai, mình tìm cách làm nó gọn lại bằng AI và code. Đây là chuyện thật phía sau từng công cụ, kể cả lúc hỏng.</p><a class="nut" href="#du-an">Xem dự án</a></div>
 <div class="canh" data-nen={anhNen} data-manh={manh.src}><Image src={nhanVat} alt="Nhân vật Hùng nhấn nút, cánh tay robot xếp chồng giấy lộn xộn vào khay, giữa bàn là màn hình đang mở Money Lab" format="webp" quality={90} loading="eager" fetchpriority="high" /><Image class="mh" src={lab} width={1000} alt="" loading="eager" /></div></section>
 <main class="k" id="du-an">{DA_KE.filter((d) => coBai.has(d.slug)).map((d, i) => (
-  <section class:list={['da', i % 2 && 'p']} id={`p-${d.slug}`}><div class="hinh" style={`--m:${d.m}`}><div class="man"><Image src={d.anh} width={Math.min(d.anh.width, 1280)} alt={d.alt} /></div><div class="chan"></div><div class="ban"></div></div><div><h2>{d.ten}</h2><p>{d.ta}</p><a class="nut" href={`/du-an/${d.slug}/`}>Đọc câu chuyện</a></div></section>
+  <section class:list={['da', i % 2 && 'p']} id={`p-${d.slug}`}><div class="hinh" style={`--m:${d.m}`}><div class="man"><Image src={d.anh} width={Math.min(d.anh.width, 1280)} alt={d.alt} /></div><div class="chan"></div><div class="ban"></div></div><div><h2>{d.ten}</h2><p>{d.ta}</p><a class="nut" href={`/du-an/${d.slug}/`}>Đọc câu chuyện</a>{d.thu && <a class="thu-lk" href={d.thu}>Dùng thử</a>}</div></section>
 ))}</main>
 <section class="sap" id="sap-ke"><div class="k"><h2>Sắp kể</h2><div class="ds">{SAP_KE.map((d) => (
-  <div><Image src={d.anh} width={Math.min(d.anh.width, 800)} alt="" /><h3>{d.ten}</h3><p>{d.ta}</p></div>
+  <div><Image src={d.anh} width={Math.min(d.anh.width, 800)} alt="" /><h3>{d.ten}</h3><p>{d.ta}</p>{d.thu && <a class="thu-lk" href={d.thu}>Dùng thử</a>}</div>
 ))}</div></div></section>
 <section class="ve" id="lien-he"><div class="k"><p class="to">Mình học công nghệ thông tin và từng làm vận hành hệ thống. Gặp một việc lặp đi lặp lại, mình tìm hiểu cả quy trình trước, rồi mới chọn phần nào giao cho code, phần nào giao cho AI.</p><div><p>Bạn đang có một công việc tốn quá nhiều thời gian? Kể cho mình nghe nhé.</p><a class="nut" href="mailto:hungphan2804@gmail.com">Gửi email</a><div class="lk"><a href="/ve-hung/">Về Hùng</a><a href="https://hugphan.github.io/portfolio/">Portfolio</a><a href="https://github.com/hugphan">GitHub</a><span>Hà Nội</span></div></div></div></section>
 <script is:inline type="application/json" id="du-an-3d" set:html={JSON.stringify(ba).replace(/</g, '\\u003c')} />

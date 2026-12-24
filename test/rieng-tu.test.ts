@@ -34,7 +34,7 @@ function quet(thuMuc: string): string[] {
 describe('nội dung công khai sạch thông tin riêng tư', () => {
   it('nội dung, dữ liệu, thành phần, trang và khung màn không chứa chuỗi riêng tư', () => {
     const cam = docDanhSachCam('rieng-tu.cam.txt');
-    const loi = ['src/content', 'src/data', 'src/components', 'src/pages', 'src/dan-cai', 'src/nhan-vat', 'src/layouts'].flatMap((d) =>
+    const loi = ['src/content', 'src/data', 'src/components', 'src/pages', 'src/dan-cai', 'src/nhan-vat', 'src/layouts', 'src/thu'].flatMap((d) =>
       quet(d).flatMap((f) =>
         timRiengTu(readFileSync(f, 'utf8'), cam).map((k) => `${f}:${k.dong} ${k.mau}`),
       ),

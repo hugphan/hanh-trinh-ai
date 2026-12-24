@@ -1,0 +1,21 @@
+---
+// Bản dùng thử Dashboard. Giao diện chép từ app thật (src/thu/dashboard.{css,js}), số liệu do src/thu/dashboard-gia-lap.js tạo ra.
+import DungThu from '../../layouts/DungThu.astro';
+import '../../thu/dashboard.css';
+---
+<DungThu title="Dùng thử Dashboard" description="Thử xử lý sự cố trên Dashboard với hai máy tính và các dịch vụ AI giả lập." slug="bang-dieu-khien" ten="Dashboard">
+<script is:inline slot="dau">document.documentElement.dataset.theme = localStorage.getItem('dc-theme') === 'sang' ? 'sang' : 'toi';</script>
+<main>
+<header><h1 id="brand"></h1><span id="clock"><i></i><span>đang tải…</span></span><button id="theme" aria-label="Đổi nền sáng / tối"></button></header>
+<div id="warnings"></div>
+<div id="speed" aria-live="off"></div>
+<div id="stats"></div>
+<nav><h2>Dịch vụ</h2><input type="search" placeholder="Tìm dịch vụ…" id="query" aria-label="Tìm dịch vụ">
+<select aria-label="Lọc theo máy" id="machine"><option value="">Cả hai máy</option><option value="pc">PC</option><option value="mac">Laptop</option></select></nav>
+<div id="list"></div>
+</main>
+<dialog id="log"><div class="dlg-head"><b id="logname"></b><button id="logclose">Đóng</button></div><pre id="logtext"></pre></dialog>
+<div id="toast"></div>
+<div id="pop" hidden></div>
+<script>import '../../thu/dashboard.js';</script>
+</DungThu>

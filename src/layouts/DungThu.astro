@@ -1,0 +1,30 @@
+---
+// Khung chung của các bản dùng thử ở /thu/<slug>/. Phần việc gợi ý do mã của từng bản điền qua src/thu/nhiem-vu.js.
+import DoLuot from '../components/DoLuot.astro';
+import '../thu/khung.css';
+interface Props { title: string; description: string; slug: string; ten: string; coBai?: boolean }
+const { title, description, slug, ten, coBai = true } = Astro.props;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Hành trình AI</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href={import.meta.env.DEV ? '/favicon-may-bay.svg' : '/favicon-robot.svg'} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet" />
+    <DoLuot />
+    <slot name="dau" />
+  </head>
+  <body>
+    <div class="thu">
+      <div class="tren"><a href={coBai ? `/du-an/${slug}/` : '/'}>← {coBai ? `Câu chuyện ${ten}` : 'Trang chủ'}</a><span><i>Bản dùng thử, </i>dữ liệu giả lập</span></div>
+      <div class="viec" id="viec"><p aria-live="polite"></p><button class="phu" id="goi-y">Gợi ý</button><button id="tiep" hidden></button></div>
+    </div>
+    <slot />
+  </body>
+</html>
