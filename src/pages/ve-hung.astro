@@ -1,59 +1,65 @@
 ---
-// Trang Về Hùng theo hướng nhân vật 3D (Hùng duyệt 2026-12-23), thay bản Đan cài.
-// Chữ sửa ở file này. Kiểu và chuyển động: src/nhan-vat/ve-hung.css, ve-hung.js.
-// Chế độ Sửa chữ (/sua/ve-hung/) vẫn đọc bản chữ dài cũ ở components/chu/VeHung.astro, không đổi trang này.
+// Trang Về Hùng, bản AI Automation (Hùng duyệt 2026-12-24). Chữ sửa ở file này, bản gốc ở bai-nhap/ve-hung.md.
+// Kiểu và chuyển động: src/nhan-vat/ve-hung.css, ve-hung.js. Ảnh cảnh giữ nguyên kích thước vì toạ độ chuyển động tính theo ảnh.
+// data-manh: các mảnh "đã xong" chồng lên ảnh. Chế độ Sửa chữ (/sua/ve-hung/) vẫn đọc bản chữ dài cũ ở components/chu/VeHung.astro.
 import { Image } from 'astro:assets';
 import NhanVat from '../layouts/NhanVat.astro';
-import chao from '../assets/nhan-vat/ve-hung/vh-chao.webp';
-import kyThuat from '../assets/nhan-vat/ve-hung/vh-ky-thuat.webp';
-import kyThuatTinh from '../assets/nhan-vat/ve-hung/vh-ky-thuat-tinh.webp';
-import quayPhim from '../assets/nhan-vat/ve-hung/vh-quay-phim.webp';
-import nghi from '../assets/nhan-vat/ve-hung/vh-nghi.webp';
-import slide from '../assets/du-an/slide-toi-video/co-5.webp';
-import hub from '../assets/du-an/ai-window-hub/mockup-tap-trung.webp';
+import moDau from '../assets/nhan-vat/ve-hung/a-mo-dau.webp';
+import heThong from '../assets/nhan-vat/ve-hung/b-he-thong.webp';
+import lapLai from '../assets/nhan-vat/ve-hung/c-lap-lai.webp';
+import hoi from '../assets/nhan-vat/ve-hung/d1-hoi.webp';
+import chia from '../assets/nhan-vat/ve-hung/d2-chia.webp';
+import chinh from '../assets/nhan-vat/ve-hung/d3-chinh.webp';
+import xay from '../assets/nhan-vat/ve-hung/e-xay.webp';
+import moi from '../assets/nhan-vat/ve-hung/g-moi.webp';
+import aSau from '../assets/nhan-vat/ve-hung/a-sau.webp';
+import aGiay from '../assets/nhan-vat/ve-hung/a-giay.webp';
+import bongDen from '../assets/nhan-vat/ve-hung/bong-den.webp';
+import d3Sau from '../assets/nhan-vat/ve-hung/d3-sau.webp';
+import gSau from '../assets/nhan-vat/ve-hung/g-sau.webp';
+import chanDung from '../assets/nhan-vat/ve-hung/vh-chao.webp';
 import doThi from '../assets/nhan-vat/money-lab/bn-dothi.jpg';
-import sach from '../assets/du-an/thu-vien-sach/trang-chu.webp';
+import sach from '../assets/du-an/thu-vien-sach/kinh-dien.jpg';
 import lab from '../assets/nhan-vat/money-lab/ml-lab.jpg';
 import { layDuAn } from '../lib/lay-du-an';
 import '../nhan-vat/ve-hung.css';
 // Bài còn nháp thì bản công khai chỉ ghi "sắp kể", không có liên kết
 const coBai = new Set((await layDuAn()).map((d) => d.id));
-const CONG_CU = [
-  { slug: 'slide-toi-video', ten: 'Từ slide tới video', vuong: 'Dựng video bài giảng, thao tác nào cũng lặp lại', anh: slide, m: '#c22a1c', n: '#ffe9e6' },
-  { slug: 'ai-window-hub', ten: 'AI Window Hub', vuong: 'Mở nhiều AI một lúc, cửa sổ nằm khắp nơi', anh: hub, m: '#2340d9', n: '#e9edff' },
-  { slug: 'bo-nao-thu-hai', ten: 'Bộ não thứ 2', vuong: 'Thích học nhiều thứ nhưng hay quên', anh: doThi, m: '#6a3df0', n: '#f0eaff' },
-  { slug: 'thu-vien-sach', ten: 'Thư viện sách', vuong: 'Có hơn 3.000 cuốn sách, muốn tìm lại cho nhanh', anh: sach, m: '#8a5a00', n: '#fff3d6' },
-  { slug: 'money-lab', ten: 'Money Lab', vuong: 'Muốn học tài chính mà không biết bắt đầu từ đâu', anh: lab, m: '#0c7a48', n: '#e2f7ec' },
-];
 ---
-<NhanVat title="Về Hùng" description="Hùng là ai, vì sao lại tự học làm sản phẩm AI, và hành trình tới giờ." mau="#8ed1fc" trang="ve-hung">
+<NhanVat title="Về Hùng" description="Mình là Hùng, làm AI Automation. Mình tìm hiểu cách công việc vận hành, tìm ra điểm chưa hợp lý và xây dựng giải pháp để mọi thứ đơn giản hơn." mau="#7bcbfd" trang="ve-hung">
 <a slot="muc" href="#lien-he">Liên hệ</a>
 <main>
-<section class="dau"><div class="loi"><h1>Chào, mình là Hùng</h1><p>Dân công nghệ thông tin rẽ sang quay phim, dựng video. Giờ mình dạy AI làm giúp những việc cứ lặp đi lặp lại.</p><a class="nut" href="#ky-thuat">Nghe chuyện của mình</a></div>
-<div class="canh" data-canh="chao" data-anh={chao.src}><img src={chao.src} width={chao.width} height={chao.height} alt="Chân dung nhân vật Hùng" fetchpriority="high" /></div></section>
+<section class="dau"><div><h1>Chào, mình là Hùng</h1><p class="nghe">AI Automation</p><p>Mình thích tìm hiểu cách mọi thứ vận hành, tìm ra những điểm chưa hợp lý và xây dựng giải pháp để công việc trở nên đơn giản hơn.</p><p>AI và tự động hóa là hai công cụ mình sử dụng để làm điều đó.</p><a class="nut" href="#cach-lam">Khám phá cách mình làm việc</a></div>
+<div class="canh" data-canh="mo-dau" data-manh={[aSau, aGiay].map((m) => m.src).join(" ")}><img src={moDau.src} width={moDau.width} height={moDau.height} fetchpriority="high" alt="Hùng chống cằm, chỉ vào bước đang bị kẹt giấy trong một mô hình quy trình" /></div></section>
 
-<section class="chang p c1" id="ky-thuat"><div class="k"><div class="loi"><h2>Mình bắt đầu từ kỹ thuật</h2><p>Mình học công nghệ thông tin, thực tập về bảo mật ở VNPT, rồi đi làm vận hành hệ thống.</p></div><div class="canh" data-canh="ky-thuat" data-anh={kyThuat.src}><img src={kyThuatTinh.src} width={kyThuatTinh.width} height={kyThuatTinh.height} alt="Hùng ngồi cạnh bàn làm việc có màn hình lớn" loading="lazy" /></div></div></section>
+<section class="doan b"><div><h2>Nền tảng công nghệ</h2><p>Mình học Công nghệ thông tin, từng thực tập về bảo mật tại VNPT và làm việc trong lĩnh vực vận hành hệ thống.</p><p>Khoảng thời gian đó cho mình một thói quen mà đến giờ vẫn giữ. Khi gặp một vấn đề, mình muốn hiểu cả hệ thống đang vận hành như thế nào, điều gì gây ra vấn đề và nếu thay đổi một phần thì những phần còn lại sẽ bị ảnh hưởng ra sao.</p></div>
+<div class="canh" data-canh="he-thong"><img src={heThong.src} width={heThong.width} height={heThong.height} loading="lazy" alt="Hùng quỳ bên tủ máy chủ, dây nối ra màn hình, khóa bảo mật và bộ định tuyến" /></div></section>
 
-<section class="chang c2" id="quay-phim"><div class="k"><div class="canh" data-canh="quay-phim" data-anh={quayPhim.src}><img src={quayPhim.src} width={quayPhim.width} height={quayPhim.height} alt="Hùng đứng đút tay túi áo" loading="lazy" /></div><div class="loi"><h2>Rồi mình mê cầm máy</h2><p>Mình thích tự do, thích đi đây đó và ghi lại những khoảnh khắc đẹp. Thế là học chụp ảnh, quay phim, rồi học cả dựng video.</p><p>Học vì thích, dần dần lại thành nghề.</p><button class="nut chup" type="button">Chụp một tấm</button></div></div></section>
+<section class="doan c"><div class="canh" data-canh="lap-lai" data-manh={[bongDen].map((m) => m.src).join(" ")}><img src={lapLai.src} width={lapLai.width} height={lapLai.height} loading="lazy" alt="Hùng chống tay lên má, tay cầm con dấu trước một dãy giấy giống hệt nhau" /></div>
+<div><h2>Mình hay tự hỏi “Có cách nào làm việc này tốt hơn không?”</h2><p>Nhất là khi thấy một công việc phải lặp đi lặp lại mỗi ngày.</p><p>Có những việc chỉ cần thay đổi vài bước trong quy trình. Có việc cần viết một công cụ nhỏ. Cũng có những việc trước đây phải mất hàng giờ xử lý thủ công, giờ đã có thể giao phần lớn cho AI.</p><p>Mình thích tìm ra cách phù hợp cho từng bài toán như vậy.</p></div></section>
 
-<section class="chang p c3" id="lam-voi-ai"><div class="k"><div class="loi"><h2>“Sao mình không để AI làm giúp nhỉ?”</h2><p>Mình nghĩ vậy vào một hôm ngồi dựng video, khi cứ phải làm đi làm lại mấy thao tác. Thế là tính dân kỹ thuật trong mình trỗi dậy.</p><p>Mình chia việc thành từng bước nhỏ, để AI làm từng bước, rồi ghép lại thành một quy trình.</p></div><div class="canh" data-canh="nghi" data-anh={nghi.src}><img src={nghi.src} width={nghi.width} height={nghi.height} alt="Hùng ngồi chống cằm nhìn đồng hồ" loading="lazy" /></div></div></section>
+<section class="cach" id="cach-lam"><h2>Cách mình giải quyết một vấn đề</h2>
+<ol class="buoc">
+<li style="--m:#e8503f"><div class="hinh canh" data-canh="hoi"><img src={hoi.src} width={hoi.width} height={hoi.height} loading="lazy" alt="Hùng ghi chép khi nghe một đồng nghiệp kể về công việc" /></div><span class="o" aria-hidden="true">1</span><p>Mình thường bắt đầu bằng việc tìm hiểu người đang làm công việc đó. Họ cần kết quả gì? Bước nào đang ngốn nhiều thời gian nhất? Chỗ nào thường xảy ra sai sót?</p></li>
+<li style="--m:#7a4be0"><div class="hinh canh" data-canh="chia"><img src={chia.src} width={chia.width} height={chia.height} loading="lazy" alt="Hùng xếp các phần việc vào ba khay" /><span class="nhan" style="left:20%">Code</span><span class="nhan" style="left:50%">AI</span><span class="nhan" style="left:80%">Con người</span></div><span class="o" aria-hidden="true">2</span><p>Sau đó, mình chia nhỏ quy trình để xác định phần nào có thể tự động hóa bằng code, phần nào cần đến khả năng xử lý của AI và phần nào vẫn cần con người quyết định.</p></li>
+<li style="--m:#2340d9"><div class="hinh canh" data-canh="chinh" data-manh={[d3Sau].map((m) => m.src).join(" ")}><img src={chinh.src} width={chinh.width} height={chinh.height} loading="lazy" alt="Hùng vặn lại chiếc máy khi thấy một gói hàng ra bị lệch" /></div><span class="o" aria-hidden="true">3</span><p>Khi có phiên bản đầu tiên, mình đưa vào sử dụng, quan sát những trường hợp công cụ xử lý chưa tốt rồi tiếp tục điều chỉnh.</p></li>
+</ol>
+<div class="chot" style="--m:#17a673"><span class="o" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l6 6L23 8"/></svg></span><p>Với mình, một giải pháp tốt là giải pháp mà người dùng vẫn muốn sử dụng sau khi sự hào hứng ban đầu với AI đã qua.</p></div></section>
 
-<section class="do" id="cong-cu"><h2>Vướng chỗ nào, mình làm công cụ cho chỗ đó</h2><div class="hai"><ul>
-{CONG_CU.map((c) => { const The = coBai.has(c.slug) ? 'a' : 'button'; return (
-  <li style={`--m:${c.m};--n:${c.n}`}><The {...(The === 'a' ? { href: `/du-an/${c.slug}/` } : { type: 'button' })}><Image src={c.anh} alt="" width={1200} format="webp" quality={85} /><span>{c.vuong}</span><small><b>{c.ten}</b>, {The === 'a' ? <u>đọc câu chuyện</u> : 'sắp kể'}</small></The></li>
-); })}
-</ul><div class="phai" aria-hidden="true"><div class="man"><div></div></div><div class="chan"></div><div class="ban"></div></div></div></section>
+<section class="toan" id="bai-toan"><h2>Những bài toán mình đã giải quyết</h2><ul class="luoi">
+<li style="--m:#6a3df0;--n:#ece4ff"><div class="tam"><div class="man"><Image src={doThi} alt="Đồ thị nối các khái niệm trong Bộ não thứ 2" format="webp" quality={85} /></div><div class="chan"></div><div class="ban"></div></div><h3>Làm sao biến hàng giờ học thành một kho kiến thức có thể tra cứu?</h3><p>Mình xây dựng quy trình để AI nghe bài giảng, đọc nội dung trên bảng, đối chiếu hình ảnh với lời nói, viết ghi chú và liên kết kiến thức mới với những gì đã học trước đó.</p><a class="di" href="/du-an/bo-nao-thu-hai/">Khám phá Bộ não thứ 2</a></li>
+<li style="--m:#8a5a00;--n:#ffeab8"><div class="tam"><div class="man"><Image src={sach} width={1100} alt="Tủ sách Kinh điển trong Thư viện sách" format="webp" quality={85} /></div><div class="chan"></div><div class="ban"></div></div><h3>Làm sao quản lý hơn 3.000 cuốn sách điện tử?</h3><p>Mình xây dựng một thư viện trực tuyến, chạy AI ngay trên máy cá nhân để tạo lời giới thiệu cho 2.538 cuốn sách, giúp việc tìm kiếm và lựa chọn sách dễ dàng hơn.</p><a class="di" href="/du-an/thu-vien-sach/">Khám phá Thư viện sách</a></li>
+<li style="--m:#0b7468;--n:#c4f3ec"><div class="tam"><div class="man"><div class="bd" role="img" aria-label="Dashboard minh họa, dữ liệu mẫu"><span class="vong"><i style="--v:32%;--c:#87e7dc"><span>CPU<b>32%</b></span></i><i style="--v:84%;--c:#ffde83"><span>GPU<b>84%</b></span></i><i style="--v:57%;--c:#87e7dc"><span>RAM<b>57%</b></span></i></span><div>Trang CV<em style="--c:#87e7dc">Hoạt động</em></div><div>Thư viện sách<em style="--c:#ffde83">Đang khởi động</em></div><div>Tạo video<em style="--c:#ff928b">Gặp lỗi</em></div></div></div><div class="chan"></div><div class="ban"></div></div><h3>Làm sao quản lý nhiều dịch vụ AI trên nhiều máy tính?</h3><p>Mình xây dựng một bảng điều khiển tập trung để theo dõi trạng thái, khởi động và xử lý sự cố của các dịch vụ từ cùng một giao diện.</p>{coBai.has("bang-dieu-khien") ? <a class="di" href="/du-an/bang-dieu-khien/">Khám phá Dashboard</a> : <span class="di">Dashboard <small>(sắp kể)</small></span>}</li>
+<li style="--m:#c22a1c;--n:#ffdfda"><div class="tam"><div class="man"><div class="dv" role="img" aria-label="Minh họa slide, người giảng và dải thời gian có một đoạn được đánh dấu cần kiểm tra"><div class="khung"><div class="sl"><i></i><i></i><i style="width:84%"></i><i style="width:92%"></i></div><div class="ng"><img src={chanDung.src} alt="" loading="lazy" /></div></div><div class="tl"><div><i style="--f:3"></i><i style="--f:2"></i><i style="--f:1.4;--c:#ffc533"></i><i style="--f:3"></i></div><div class="song"><i style="--f:1"></i></div></div></div></div><div class="chan"></div><div class="ban"></div></div><h3>Làm sao tự động hóa quy trình sản xuất video bài giảng?</h3><p>Biết dựng video giúp mình hiểu rõ từng công đoạn của công việc này. Mình kết hợp AI với các công cụ tự động hóa để xử lý bố cục slide, nhận diện lời giảng, xác định thời điểm chuyển slide và đánh dấu những đoạn cần kiểm tra lại.</p>{coBai.has("slide-toi-video") ? <a class="di" href="/du-an/slide-toi-video/">Khám phá Từ slide tới video</a> : <span class="di">Từ slide tới video <small>(sắp kể)</small></span>}</li>
+<li style="--m:#0c7a48;--n:#cdf3de"><div class="tam"><div class="man"><Image src={lab} alt="Công cụ thử nghiệm đầu tư trong Money Lab" format="webp" quality={85} /></div><div class="chan"></div><div class="ban"></div></div><h3>Làm sao để việc học tài chính dễ hiểu hơn?</h3><p>Mình xây dựng một ứng dụng cho phép người học thử nghiệm các quyết định đầu tư bằng dữ liệu lịch sử, quan sát kết quả và tự rút ra bài học.</p><a class="di" href="/du-an/money-lab/">Khám phá Money Lab</a></li>
+</ul></section>
 
-<section class="duong"><div class="tren"><h2>Làm tới đâu, mình ghi lại tới đó</h2><p>Kể cả những lần làm sai, làm hỏng, phải quay lại từ đầu. Mỗi bài ở đây kể mình đã thử gì, vấp ở đâu, gỡ ra sao, và giờ còn dùng hay đã cất đi. Biết đâu bạn lại tìm thấy một ý hay cho việc của mình.</p></div>
-<ol class="thang">
-<li><ul><li>Co slide bài giảng tự động</li><li>Money Lab</li></ul><h3>Tháng 7</h3></li>
-<li><ul><li>Dựng video bài giảng từ slide</li></ul><h3>Tháng 8</h3></li>
-<li class="trong"><h3>Tháng 9</h3></li>
-<li><ul><li>Phim hoạt hình ngắn bằng code</li><li>Video bán hàng bằng CapCut</li></ul><h3>Tháng 10</h3></li>
-<li><ul><li>Công cụ tạo video ngắn tự động</li><li>Bảng điều khiển máy chạy AI</li><li>Thư viện sách có tóm tắt AI</li><li>AI Window Hub</li></ul><h3>Tháng 11</h3></li>
-<li><ul><li class="nay">Trang web này</li></ul><h3>Tháng 12, 2026</h3></li>
-</ol></section>
+<section class="doan xay"><div><h2>Mình học bằng cách xây dựng sản phẩm</h2><p>Mỗi dự án trên trang này xuất phát từ một vấn đề mình thực sự gặp phải.</p><p>Có những giải pháp mình vẫn dùng hằng ngày. Có những thứ mình phải làm lại vài lần. Cũng có những ý tưởng sau khi thử mới thấy không đáng để tiếp tục.</p><p>Mình ghi lại cả quá trình đó, từ cách đặt bài toán, lựa chọn công nghệ, những đánh đổi phải cân nhắc đến kết quả sau khi đưa vào sử dụng.</p><a class="nut" href="/#du-an">Xem tất cả dự án</a></div>
+<div class="canh" data-canh="xay"><img src={xay.src} width={xay.width} height={xay.height} loading="lazy" alt="Hùng ngồi lắp một món đồ, bên cạnh là bản đã xong, hai bản còn lệch và một hộp đồ bỏ dở" /></div></section>
+
+<section class="doan moi" id="lien-he"><div class="canh" data-canh="moi" data-manh={[gSau].map((m) => m.src).join(" ")}><img src={moi.src} width={moi.width} height={moi.height} loading="lazy" alt="Hùng mời bạn ngồi vào chiếc ghế trống, trên bàn là một mớ dây rối" /></div>
+<div><h2>Bạn đang có bài toán nào cần giải quyết?</h2><p>Mình đang tìm kiếm cơ hội làm việc trong lĩnh vực <b>AI Automation</b>, nơi mình có thể cùng các phòng ban tìm hiểu công việc thực tế, cải tiến quy trình và xây dựng những công cụ giúp mọi người làm việc hiệu quả hơn.</p><p>Nếu đội ngũ của bạn đang có một công việc tốn quá nhiều thời gian, dễ xảy ra sai sót hoặc khó mở rộng, mình rất muốn nghe về nó.</p>
+<div class="lk"><a class="nut" href="mailto:hungphan2804@gmail.com">Trao đổi với mình</a><a href="https://github.com/hugphan">GitHub</a></div><p>Hà Nội, Việt Nam</p></div></section>
 </main>
-<section class="ve" id="lien-he"><div class="k"><div><h2>Bạn cũng đang mày mò?</h2><p>Hay tò mò về một dự án nào đó? Viết cho mình nhé.</p></div><div class="lk"><a class="nut v" href="mailto:hungphan2804@gmail.com">Gửi email</a><a href="https://hugphan.github.io/portfolio/">Portfolio</a><a href="https://github.com/hugphan">GitHub</a><span>Hà Nội</span></div></div></section>
 <script>import '../nhan-vat/ve-hung.js';</script>
 </NhanVat>

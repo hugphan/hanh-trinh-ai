@@ -31,12 +31,13 @@ describe('trang theo hướng nhân vật', () => {
     for (const s of slug) expect(ma).toContain(`'${s}': `);
   });
 
-  it('trang Về Hùng nằm ngoài khung Đan cài, bốn cảnh đều có trong mã chuyển động', () => {
+  it('trang Về Hùng nằm ngoài khung Đan cài, tám cảnh đều có trong mã chuyển động, mốc và nút không trỏ vào khoảng không', () => {
     expect(DUONG_RIENG).toContain('/ve-hung/');
     const trang = readFileSync('src/pages/ve-hung.astro', 'utf8'), ma = readFileSync('src/nhan-vat/ve-hung.js', 'utf8');
     const goi = [...trang.matchAll(/data-canh="([\w-]+)"/g)].map((m) => m[1]);
-    expect(goi).toHaveLength(4);
+    expect(goi).toHaveLength(8);
     for (const c of goi) expect(ma).toMatch(new RegExp(`^  '?${c}'?: \\{`, 'm'));
-    for (const [, moc] of ma.matchAll(/'#([a-z-]+)'\]/g)) expect(trang).toContain(`id="${moc}"`); // đồ vật bấm tới đúng đoạn
+    for (const [, moc] of trang.matchAll(/href="#([\w-]+)"/g)) expect(trang).toContain(`id="${moc}"`);
+    expect(trang).not.toMatch(/\.html"|\.\.\/hinh\//); // không sót đường dẫn của bản xem thử
   });
 });
