@@ -39,5 +39,5 @@ main.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;paddi
 /* Khung ảnh co theo bề ngang còn tên dự án và hàng chấm cao cố định: màn càng hẹp càng phải chừa thêm đáy. Lề trên cũng theo bề ngang vì vật thể 3D nhô lên khỏi ảnh. */
 @media(max-width:800px){.dau{padding-bottom:max(0px,calc(100px - 17vw))}.canh{margin-top:calc(24px + 13vw)}.ten{white-space:nowrap}.ten b{font-size:17px}.ten span{font-size:14px}.san{top:67%}.cham{margin-top:2px}}
 @media(min-width:801px){.dau{height:calc(min(780px,52vw)*.84);min-height:0}}
-@media(min-width:801px) and (max-width:1000px){.dau{height:calc(52vw*.84 + 24px)}.canh{bottom:24px}}
+@media(min-width:801px) and (max-width:1200px){.dau{height:calc(52vw*.84 + 64px)}.canh{bottom:24px}.ten{white-space:nowrap}.ten b{font-size:19px}}
 @media(min-width:801px) and (max-width:1080px){main.k{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
