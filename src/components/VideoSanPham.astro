@@ -1,18 +1,18 @@
 ---
-// Video giới thiệu sản phẩm đặt sau màn đầu của bài. File nằm ở public/video/<ten>.mp4 và <ten>.webp, nguồn dựng ở monorepo video-san-pham/.
+// Video giới thiệu sản phẩm đặt sau màn đầu của bài. Ảnh bìa đã có sẵn lớp phủ đen và tiêu đề (am-thanh/bia.py), nút play vẽ ở đây. File nằm ở public/video/<ten>.mp4 và <ten>.webp, nguồn dựng ở monorepo video-san-pham/.
 // gon: chỉ hiện khung video, dùng trong thẻ dự án ở trang chủ.
 interface Props { ten: string; tua: string; ta: string; nen?: string; gon?: boolean }
 const { ten, tua, ta, nen = 'none', gon = false } = Astro.props;
 ---
 <section class:list={['vsp', gon && 'gon']} style={`--nen:${nen}`}>
   {!gon && <div><h2>{tua}</h2><p>{ta}</p></div>}
-  <div class="khung"><video controls playsinline preload="none" poster={`/video/${ten}.webp`} width="1920" height="1080" aria-label={`${tua}. ${ta}`}><source src={`/video/${ten}.mp4`} type="video/mp4" /></video><button type="button" hidden><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0v14l12-7z" fill="currentColor" /></svg>Xem video</button></div>
+  <div class="khung"><video controls playsinline preload="none" poster={`/video/${ten}.webp?v=2`} width="1920" height="1080" aria-label={`${tua}. ${ta}`}><source src={`/video/${ten}.mp4`} type="video/mp4" /></video><button type="button" hidden aria-label="Xem video"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z" fill="currentColor" /></svg></button></div>
 </section>
 <style>
   .vsp{background:var(--nen);color:#1b2150;padding:60px var(--le) 68px}
   .vsp>div:not(.khung){display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-bottom:22px}.vsp h2{margin:0}.vsp p{margin:0}
   video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1b2150}
-  .khung{position:relative}button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;border:0;border-radius:40px;background:#1b2150;color:#fff;font:600 17px/1.5 Lexend,sans-serif;padding:14px 28px;white-space:nowrap;cursor:pointer}button:hover{background:#2340d9}button[hidden]{display:none}button:focus-visible{outline:3px solid #2340d9;outline-offset:4px}
+  .khung{position:relative}button{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(68px,9vw,116px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:#ffc533;color:#1b2150;cursor:pointer;transition:transform .15s,background .15s}button svg{width:34%;margin-left:9%}button:hover,video:hover+button{background:#fff;transform:translate(-50%,-50%) scale(1.06)}button[hidden]{display:none}button:focus-visible{outline:4px solid #fff;outline-offset:4px}
   .vsp.gon{padding:0}.vsp.gon video{width:100%;margin:0;border-radius:14px}
   video:focus-visible{outline:3px solid #2340d9;outline-offset:4px}
   @media(max-width:800px){.vsp{padding-block:44px}video{border-radius:0;width:calc(100% + 2*var(--le));margin-inline:calc(-1*var(--le))}}
