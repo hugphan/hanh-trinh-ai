@@ -1,0 +1,25 @@
+---
+// Video giới thiệu sản phẩm đặt sau màn đầu của bài. File nằm ở public/video/<ten>.mp4 và <ten>.webp, nguồn dựng ở monorepo video-san-pham/.
+interface Props { ten: string; tua: string; ta: string; nen: string }
+const { ten, tua, ta, nen } = Astro.props;
+---
+<section class="vsp" style={`--nen:${nen}`}>
+  <div><h2>{tua}</h2><p>{ta}</p></div>
+  <div class="khung"><video controls muted playsinline preload="none" poster={`/video/${ten}.webp`} width="1920" height="1080" aria-label={`${tua}. ${ta}`}><source src={`/video/${ten}.mp4`} type="video/mp4" /></video><button type="button" hidden>Xem video</button></div>
+</section>
+<style>
+  .vsp{background:var(--nen);color:#1b2150;padding:60px var(--le) 68px}
+  .vsp>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-bottom:22px}.vsp h2{margin:0}.vsp p{margin:0}
+  video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1b2150}
+  .khung{position:relative}button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:40px;background:#1b2150;color:#fff;font:600 17px/1.5 Lexend,sans-serif;padding:14px 28px;cursor:pointer}button:hover{background:#2340d9}button[hidden]{display:none}button:focus-visible{outline:3px solid #2340d9;outline-offset:4px}
+  video:focus-visible{outline:3px solid #2340d9;outline-offset:4px}
+  @media(max-width:800px){.vsp{padding-block:44px}video{border-radius:0;width:calc(100% + 2*var(--le));margin-inline:calc(-1*var(--le))}}
+</style>
+<script>
+  // Có JS thì giấu thanh điều khiển cho tới khi bấm, để không che ảnh bìa. Không có JS vẫn xem được bằng thanh của trình duyệt.
+  document.querySelectorAll<HTMLElement>('.vsp .khung').forEach((k) => {
+    const v = k.querySelector('video')!, nut = k.querySelector('button')!;
+    v.controls = false; nut.hidden = false;
+    nut.onclick = () => { nut.hidden = true; v.controls = true; v.focus(); v.play().catch(() => {}); };
+  });
+</script>

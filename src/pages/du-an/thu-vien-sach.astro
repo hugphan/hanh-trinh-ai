@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import NhanVat from '../../layouts/NhanVat.astro';
+import VideoSanPham from '../../components/VideoSanPham.astro';
 import Anh from '../../nhan-vat/Anh.astro';
 import nghi from '../../assets/nhan-vat/ve-hung/vh-nghi.webp';
 import ke from '../../assets/du-an/thu-vien-sach/kinh-dien.jpg';
@@ -14,6 +15,8 @@ const anhKe = await getImage({src: ke, format:'webp', quality:92});
 <div class="canh" role="img" aria-label="Hùng ngồi xem giờ giữa hai chồng sách"><Image src={nghi} alt="" loading="eager" fetchpriority="high" quality={92} />
 <div class="chong "><i style="--m:#2542b8"></i><i style="--m:#e74132"></i><i style="--m:#087e63"></i><i style="--m:#723db4"></i><i style="--m:#e95a30"></i><i style="--m:#20295e"></i><i style="--m:#089999"></i><i style="--m:#2542b8"></i><i style="--m:#e74132"></i><i style="--m:#087e63"></i></div>
 <div class="chong phai"><i style="--m:#723db4"></i><i style="--m:#e95a30"></i><i style="--m:#20295e"></i><i style="--m:#089999"></i><i style="--m:#2542b8"></i><i style="--m:#e74132"></i><i style="--m:#087e63"></i></div></div></section>
+<VideoSanPham ten="thu-vien-sach" tua="Xem thư viện chạy" ta="Tìm một cuốn, đọc thử vài trang rồi mang đi đọc tiếp." nen="#fff4d6" />
+
 <section class="d hai"><div class="nv nhan-anh anh-sau mo-vien" data-canh="phanVan"><Anh ten="ml-vi-sao" alt="Hùng bối rối giữa những chồng sách" /></div><div><p>Sau nhiều năm sưu tầm, mình có hơn 3.000 đầu sách điện tử. Kho sách quá lớn để chép hết vào Kindle hay điện thoại, nên mình lưu trên máy tính, chia thành nhiều thư mục.</p><p>Nếu đã biết tên cuốn cần tìm, mình chỉ việc gõ vài chữ. Nhưng những hôm chỉ muốn tìm một cuốn nào đó để đọc, mình lại phải mở từng thư mục, nhìn một loạt tên file rồi đoán xem cuốn nào hợp với mình.</p></div></section>
 <section class="d hai gia"><div><h2>Một giá sách có thể mở ở bất cứ đâu</h2><p>Mình làm một thư viện riêng trên web. Sách vẫn nằm ở một nơi, còn mình có thể dùng điện thoại để xem bìa, tìm theo tác giả hoặc thể loại, rồi đọc thử vài trang xem có hợp văn phong không. Chọn được cuốn nào, mình gửi thẳng cuốn đó sang Kindle.</p><p>Thư viện còn dựa vào lượng chữ trong sách để ước tính thời gian đọc. Chẳng hạn, đọc hết <em>Rừng Na Uy</em> mất khoảng 9 tiếng rưỡi. Nếu muốn đọc trọn một cuốn trong tối nay, mình sẽ chọn cuốn ngắn hơn.</p></div>
 <div class="man"><div class="tu-sach" style={`--anh-ke:url("${anhKe.src}")`}><img src={anhKe.src} loading="lazy" width="1285" height="1034" alt="Mười cuốn trong tủ sách Kinh điển. Rê chuột hoặc chạm vào từng bìa để xem gần hơn."></div></div></section>

@@ -82,7 +82,7 @@ const LAM = {
 };
 function traLoiXin(b, dongY) {
   const c = tim(b.dataset.id); delete c.doi; c.phut = 0;
-  c.chat.push(...(dongY ? [['viec', 'Được phép mở thư mục Nhật ký'], ['may', 'Tìm ra rồi: nút bấm hai lần liền thì gửi hai lệnh. Mình khóa nút trong lúc chờ, giờ cả 6 bài kiểm tra đều đạt.']] : [['may', 'Không sao, mình dừng ở đây. Khi nào bạn cho phép thì mình làm tiếp.']]));
+  c.chat.push(...(dongY ? [['viec', 'Đã được phép mở thư mục'], ['may', 'Tìm ra rồi: nút bấm hai lần liền thì gửi hai lệnh. Mình khóa nút trong lúc chờ, giờ cả 6 bài kiểm tra đều đạt.']] : [['may', 'Không sao, mình dừng ở đây. Khi nào bạn cho phép thì mình làm tiếp.']]));
   moHub ? veHub() : capNhat(c); viec.xem();
 }
 ban.addEventListener('click', (e) => { const b = e.target.closest('[data-lam]'); if (b && !giuLau) LAM[b.dataset.lam](b); });
