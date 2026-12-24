@@ -36,6 +36,8 @@ main.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;paddi
 .cham{display:flex;justify-content:center;margin-top:8px}.cham button{width:26px;height:26px;padding:8px;border:0;background:none;cursor:pointer}.cham button::before{content:"";display:block;width:10px;height:10px;border-radius:50%;border:2px solid #1b2150;transition:background .2s}.cham button[aria-pressed=true]::before{background:#1b2150}.cham button:focus-visible{outline:3px solid #2340d9;border-radius:8px}
 .canh{transform-origin:48.7% 33.3%}.dau::after{content:"";position:absolute;inset:0;background:#0c7a48;opacity:0;pointer-events:none;z-index:4}
 .lao .canh{transform:scale(7);transition:transform .62s cubic-bezier(.6,0,.9,.4)}.lao .loi,.lao .san,.lao .nut-do{opacity:0;transition:opacity .2s}.lao::after{opacity:1;transition:opacity .22s .4s}
-@media(max-width:800px){.canh{margin-top:44px}.ten b{font-size:17px}.ten span{font-size:14px}.san{top:67%}.cham{margin-top:2px}}
+/* Khung ảnh co theo bề ngang còn tên dự án và hàng chấm cao cố định: màn càng hẹp càng phải chừa thêm đáy. Lề trên cũng theo bề ngang vì vật thể 3D nhô lên khỏi ảnh. */
+@media(max-width:800px){.dau{padding-bottom:max(0px,calc(100px - 17vw))}.canh{margin-top:calc(24px + 13vw)}.ten{white-space:nowrap}.ten b{font-size:17px}.ten span{font-size:14px}.san{top:67%}.cham{margin-top:2px}}
 @media(min-width:801px){.dau{height:calc(min(780px,52vw)*.84);min-height:0}}
+@media(min-width:801px) and (max-width:1000px){.dau{height:calc(52vw*.84 + 24px)}.canh{bottom:24px}}
 @media(min-width:801px) and (max-width:1080px){main.k{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
