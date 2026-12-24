@@ -1,14 +1,14 @@
 ---
 /**
  * Món đặc sản bài "Từ slide tới video bài giảng": đường dây 4 chặng.
- * Chặng 1 dùng slide thật của bài 3 (bản gốc và bản máy đã co). Chặng 2-3 là minh hoạ.
+ * Chặng 1 dùng slide mẫu tự vẽ, không dùng slide của khách. Chặng 2-3 là minh hoạ.
  * Chặng 4 mô phỏng bố cục và chuyển slide của video bài giảng.
  * Không JS: 4 chặng xếp dọc, tĩnh.
  */
 import { Image } from 'astro:assets';
 import VideoMoPhong from './VideoMoPhong.astro';
-import slideGoc from '../../assets/du-an/slide-toi-video/goc-5.webp';
-import slideCo from '../../assets/du-an/slide-toi-video/co-5.webp';
+import slideGoc from '../../assets/du-an/slide-toi-video/mau-truoc.webp';
+import slideCo from '../../assets/du-an/slide-toi-video/mau-sau.webp';
 const Y = [
   'Mỗi đàn có một ong chúa và hàng chục nghìn ong thợ.',
   'Ong thợ chia việc theo tuổi, cuối đời mới đi lấy mật.',
@@ -33,7 +33,7 @@ const CHANG = ['Co slide', 'Khớp lời với slide', 'Sang Premiere', 'Video t
 
   <!-- Chặng 1: thanh kéo trước/sau -->
   <section id="dd-p0" role="tabpanel" aria-labelledby="dd-t0" class="dd__p">
-    <p class="dd__mo">Ở bản trước khi co, ba ô trải ngang cả màn hình. Mình đã bỏ logo chìm trong ảnh xem thử. Sau khi co, ba ô nằm trong 55% bên trái và dải đỏ được gỡ để chừa chỗ ghép giảng viên bên phải. Kéo vạch để so.</p>
+    <p class="dd__mo">Ở bản trước khi co, ba ô trải ngang cả màn hình. Sau khi co, ba ô nằm trong 55% bên trái và dải màu ở đáy được gỡ để chừa chỗ ghép giảng viên bên phải. Kéo vạch để so.</p>
     <div class="dd__ss" data-ss>
       <Image class="dd__anh dd__slide--truoc" src={slideGoc} alt="Slide gốc: ba ô mục con xếp ngang cả màn hình" widths={[640, 1280]} sizes="(max-width: 760px) 100vw, 720px" />
       <div class="dd__slide--sau dd__lop">

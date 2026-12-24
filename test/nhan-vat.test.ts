@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { DUONG_RIENG, TRANG_RIENG } from '../src/nhan-vat/trang-rieng.js';
 
 describe('trang theo hướng nhân vật', () => {
@@ -60,4 +60,7 @@ describe('trang theo hướng nhân vật', () => {
     expect(trang + ma).not.toMatch(/\.html"|\.\.\/hinh\/|(co|goc)-\d+\.webp/);
     expect(ma).not.toMatch(/\)\s*(\/\*[^*]*\*\/\s*)?\n\(\(\) =>/); // thiếu chấm phẩy trước (() => thì cả trang mất chuyển động
   });
+
+  it('không còn ảnh slide thật của khách trong repo', () =>
+    expect(readdirSync('src/assets/du-an/slide-toi-video').sort()).toEqual(['mau-sau.webp', 'mau-truoc.webp']));
 });
