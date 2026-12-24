@@ -1,17 +1,19 @@
 ---
 // Video giới thiệu sản phẩm đặt sau màn đầu của bài. File nằm ở public/video/<ten>.mp4 và <ten>.webp, nguồn dựng ở monorepo video-san-pham/.
-interface Props { ten: string; tua: string; ta: string; nen: string }
-const { ten, tua, ta, nen } = Astro.props;
+// gon: chỉ hiện khung video, dùng trong thẻ dự án ở trang chủ.
+interface Props { ten: string; tua: string; ta: string; nen?: string; gon?: boolean }
+const { ten, tua, ta, nen = 'none', gon = false } = Astro.props;
 ---
-<section class="vsp" style={`--nen:${nen}`}>
-  <div><h2>{tua}</h2><p>{ta}</p></div>
+<section class:list={['vsp', gon && 'gon']} style={`--nen:${nen}`}>
+  {!gon && <div><h2>{tua}</h2><p>{ta}</p></div>}
   <div class="khung"><video controls muted playsinline preload="none" loop poster={`/video/${ten}.webp`} width="1920" height="1080" aria-label={`${tua}. ${ta}`}><source src={`/video/${ten}.mp4`} type="video/mp4" /></video><button type="button" hidden>Xem video</button></div>
 </section>
 <style>
   .vsp{background:var(--nen);color:#1b2150;padding:60px var(--le) 68px}
-  .vsp>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-bottom:22px}.vsp h2{margin:0}.vsp p{margin:0}
+  .vsp>div:not(.khung){display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-bottom:22px}.vsp h2{margin:0}.vsp p{margin:0}
   video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1b2150}
   .khung{position:relative}button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:40px;background:#1b2150;color:#fff;font:600 17px/1.5 Lexend,sans-serif;padding:14px 28px;cursor:pointer}button:hover{background:#2340d9}button[hidden]{display:none}button.goc{left:24px;top:auto;bottom:24px;transform:none}@media(max-width:800px){button.goc{left:10px;bottom:10px;font-size:15px;padding:9px 18px}}button:focus-visible{outline:3px solid #2340d9;outline-offset:4px}
+  .vsp.gon{padding:0}.vsp.gon video{width:100%;margin:0;border-radius:14px}
   video:focus-visible{outline:3px solid #2340d9;outline-offset:4px}
   @media(max-width:800px){.vsp{padding-block:44px}video{border-radius:0;width:calc(100% + 2*var(--le));margin-inline:calc(-1*var(--le))}}
 </style>

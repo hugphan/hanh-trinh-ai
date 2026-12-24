@@ -41,7 +41,9 @@ describe('bản dùng thử AI Window Hub', () => {
 describe('video sản phẩm', () => {
   const trang = readdirSync('src/pages/du-an').filter((f) => f.endsWith('.astro'));
   const ten = trang.flatMap((f) => [...readFileSync(`src/pages/du-an/${f}`, 'utf8').matchAll(/<VideoSanPham ten="([\w-]+)"/g)].map((m) => m[1]));
-  it('ba bài có video', () => expect(ten.sort()).toEqual(['bo-nao-thu-hai', 'slide-toi-video', 'thu-vien-sach']));
+  ten.push('ai-window-hub'); // chưa có bài, video nằm ở mục Sắp kể trên trang chủ
+  it('đủ năm video', () => expect([...ten].sort()).toEqual(['ai-window-hub', 'bang-dieu-khien', 'bo-nao-thu-hai', 'slide-toi-video', 'thu-vien-sach']));
+  it('trang chủ gắn video AI Window Hub', () => expect(readFileSync('src/pages/index.astro', 'utf8')).toMatch(/slug: 'ai-window-hub'.*video: true/));
   it.each(ten)('%s: đủ file, video dưới 9 MB', (t) => {
     expect(existsSync(`public/video/${t}.webp`)).toBe(true);
     expect(readFileSync(`public/video/${t}.mp4`).includes('mp4a'), 'video phải có tiếng').toBe(true);
