@@ -1,0 +1,41 @@
+---
+// Trang Dashboard (Hùng duyệt 2026-12-24). Chữ sửa ở file này, bản gốc ở bai-nhap/bang-dieu-khien.md.
+// Kiểu và chuyển động: src/nhan-vat/dashboard.css, dashboard.js. Ảnh cảnh giữ nguyên kích thước vì toạ độ chuyển động tính theo ảnh.
+// Dashboard trong trang vẽ theo giao diện thật, số liệu là dữ liệu mẫu, không có tên máy hay địa chỉ thật.
+import NhanVat from '../../layouts/NhanVat.astro';
+import Anh from '../../nhan-vat/Anh.astro';
+import moDau from '../../assets/nhan-vat/dashboard/a-mo-dau.webp';
+import haiMay from '../../assets/nhan-vat/dashboard/b-hai-may.webp';
+import cham from '../../assets/nhan-vat/dashboard/c-cham.webp';
+import moiNoi from '../../assets/nhan-vat/dashboard/d-moi-noi.webp';
+import '../../nhan-vat/dashboard.css';
+---
+<NhanVat title="Dashboard" description="Mình dùng AI trên hai máy tính ở hai nơi. Đây là chuyện mình làm một dashboard để theo dõi và điều khiển tất cả từ xa." mau="#7cefdf">
+<a slot="muc" href="/#lien-he">Liên hệ</a>
+<main>
+<section class="dau"><div><p class="ten">Dashboard, từ tháng 11/2026 đến nay</p><h1>Quản lý <span>từ xa</span> <span>nhiều AI,</span> <span>nhiều máy tính</span> <span>ở nhiều nơi</span></h1><p>Càng làm nhiều dự án với AI, mình càng có nhiều thứ phải quản lý. Từ các mô hình AI chạy trực tiếp trên máy tính, các công cụ tạo ảnh, tạo video, cho đến những trang web và dịch vụ do mình tự xây dựng.</p></div>
+<div class="canh" data-canh="dash-mo"><img src={moDau.src} width={moDau.width} height={moDau.height} fetchpriority="high" alt="Hùng đứng cạnh một màn hình lớn, nối dây tới một chiếc PC và một chiếc laptop"><div class="lap" id="man-dau" role="img" aria-label="Dashboard minh họa: tình trạng PC, card đồ họa, laptop và các dịch vụ"></div></div></section>
+
+<section class="d may"><div class="hai"><h2>Mình sử dụng hai máy tính</h2><div><p>Chiếc laptop theo mình mỗi khi di chuyển. Chiếc PC đặt cố định một chỗ, có CPU Intel Core i9 và card đồ họa RTX 4060 Ti, chuyên xử lý những tác vụ nặng.</p><p>Có những việc nếu chạy trên laptop, AI phải mất vài tiếng mới xong. Mình muốn giao chúng cho chiếc PC, kể cả khi đang ở ngoài.</p></div><div><p>Mình bắt đầu tìm cách kết nối hai máy tính, cho phép truy cập và điều khiển chúng từ xa.</p><p>Và khi đã kết nối được, mình muốn có một dashboard duy nhất để theo dõi toàn bộ hệ thống, bất kể mình đang ở đâu.</p></div></div>
+<div class="canh" data-canh="dash-hai"><img src={haiMay.src} width={haiMay.width} height={haiMay.height} loading="lazy" alt="Hùng ngồi quán cà phê gõ laptop, ở một nơi khác chiếc PC tự chạy trên bàn"></div></section>
+
+<section class="d hoi"><div class="hai"><div><h2>Từ theo dõi máy tính đến quản lý cả hệ thống</h2><p>Ban đầu, mình chỉ cần theo dõi những thông số cơ bản như CPU, GPU, RAM, nhiệt độ và dung lượng ổ cứng của từng máy.</p><p>Nhưng khi thấy GPU đang chạy ở mức 90%, câu hỏi tiếp theo của mình là AI nào đang sử dụng nó?</p><p>Tương tự, khi RAM gần đầy, mình muốn biết dịch vụ nào đang chiếm nhiều bộ nhớ nhất. Khi một công việc mất nhiều thời gian hơn dự kiến, mình muốn biết nó vẫn đang chạy hay đã gặp lỗi.</p><p>Sẵn chiếc PC luôn bật để chạy AI, mình dùng nó để host thêm các trang web và dịch vụ do mình xây dựng. Dashboard cũng dần trở thành nơi quản lý cả những ứng dụng chạy nội bộ lẫn những trang web đã công khai trên Internet.</p></div>
+<div><div class="may-soi"><div class="chon"><button aria-pressed="true"><span class="v" style="--p:90;--c:var(--do)">90%</span>GPU</button><button aria-pressed="false"><span class="v" style="--p:88;--c:var(--vang)">88%</span>RAM</button><button aria-pressed="false"><span class="v" style="--p:58;--c:var(--xanh)">7/12</span>Việc đang chạy</button></div><div class="tra" aria-live="polite"></div></div><p class="mau">Bấm vào từng vòng để xem bên trong. Dữ liệu mẫu.</p></div></div></section>
+
+<section class="d cham"><div class="hai"><div class="canh" data-canh="dash-cham"><img src={cham.src} width={cham.width} height={cham.height} loading="lazy" alt="Hùng chống cằm chờ một chiếc máy tính bị chồng đồng hồ đo đè oằn xuống"></div><div><h2>Khi chính dashboard làm máy chậm đi</h2><p>Càng có nhiều thứ cần theo dõi, lượng dữ liệu phải thu thập và cập nhật liên tục càng lớn.</p><p>Đến một lúc, chính dashboard mà mình tạo ra để theo dõi hiệu suất máy tính lại trở thành một trong những nguyên nhân khiến máy chạy chậm và trang web thường xuyên bị đơ.</p><p>Mình phải tính lại xem thông tin nào cần cập nhật liên tục, thông tin nào có thể cập nhật ít hơn và thông tin nào có thể lưu tạm để dùng lại.</p></div></div>
+<div class="nhip"><div><i style="--b:11px"></i><b>Cập nhật liên tục</b>CPU, GPU, RAM: mỗi giây</div><div><i style="--b:44px"></i><b>Cập nhật ít hơn</b>Trạng thái dịch vụ: vài giây một lần</div><div><i class="kho"></i><b>Lưu tạm để dùng lại</b>Thông tin của từng tiến trình</div></div>
+<div class="do"><p style="margin-bottom:18px">Riêng thời gian lấy danh sách dịch vụ đã giảm từ 17 giây xuống còn 0,1 giây.</p><div aria-hidden="true"><span>Trước</span><b>17 giây</b></div><i></i><div aria-hidden="true"><span>Sau</span></div><div class="sau" aria-hidden="true"><i class="ngan"></i><b>0,1 giây</b></div></div></section>
+
+<section class="d nhin"><h2>Làm sao để nhìn một lần là hiểu?</h2><div class="hai"><div><p>Những phiên bản đầu tiên có gần như đầy đủ thông tin mình cần. Nhưng mỗi lần mở dashboard, mình vẫn phải đọc từng thông số để biết hệ thống có đang hoạt động bình thường hay không.</p><p>Mình thử nhiều cách bố trí, đặt các phiên bản giao diện cạnh nhau để so sánh và liên tục điều chỉnh thứ tự, kích thước, màu sắc của từng nhóm thông tin.</p></div><div><p>Những thông số ổn định được hiển thị màu xanh. Khi gần chạm ngưỡng cảnh báo, chúng chuyển sang màu vàng và chuyển sang màu đỏ khi có vấn đề.</p><p>Mục tiêu là chỉ cần nhìn lướt qua dashboard, mình đã biết đâu là thứ cần chú ý và đâu là thứ có thể yên tâm bỏ qua.</p></div></div>
+<div class="canhnhau"><figure><figcaption>Phải đọc từng dòng</figcaption><div class="cu"><h3>Thông số</h3><div id="so-cu"></div><h3>Dịch vụ</h3><section id="dv-cu"></section></div></figure>
+<figure><figcaption>Nhìn lướt là thấy</figcaption><div class="gon"><div class="bao">Tạo ảnh AI không phản hồi</div><div class="hang" id="so-moi"></div><div class="ds" id="dv-moi"></div></div></figure></div>
+<div class="muc"><span style="--c:#1fae6d">Ổn định, dưới 75%</span><span style="--c:#f0a800">Cần chú ý, từ 75%</span><span style="--c:#e5484d">Có vấn đề, từ 90%</span></div><p class="mau">Hai bảng dùng cùng một bộ số liệu mẫu.</p></section>
+
+<section class="d dau-cung"><div><h2>Một nơi để quản lý mọi thứ</h2><p>Giờ đây, dù đang ở đâu, mình chỉ cần mở dashboard trên máy tính hoặc điện thoại là có thể biết từng máy đang làm gì, từng mô hình AI đang sử dụng bao nhiêu tài nguyên, trang web hay dịch vụ nào đang gặp sự cố.</p><p>Khi cần, mình có thể xem chi tiết từng tiến trình, bật, tắt hoặc khởi động lại dịch vụ ngay từ xa.</p></div>
+<div class="canh" data-canh="dash-noi"><img src={moiNoi.src} width={moiNoi.width} height={moiNoi.height} loading="lazy" alt="Hùng ngồi trên ghế công viên, mỉm cười xem điện thoại"></div>
+<div class="dt"><div><p class="tua"><span class="logo"></span>PC</p><div class="hang" id="so-dt"></div><div class="khoi"><div class="dv" id="dv-loi">Tạo ảnh AI<span></span></div><div class="sua"><button id="sua">Khởi động lại</button></div><div class="dv" style="--c:var(--xanh)">Tạo video AI<span>Đang chạy</span></div><div class="dv" style="--c:var(--xanh)">Thư viện sách<span>Đang chạy</span></div></div></div></div></section>
+
+</main>
+<a class="tiep" href="/du-an/money-lab/"><div class="k"><div><p>Câu chuyện khác</p><h2>Money Lab</h2><p>Muốn học về tiền, mình xây luôn một phòng thí nghiệm.</p><span class="nut">Đọc câu chuyện</span></div><div class="man"><Anh ten="ml-lab" alt="" /></div></div></a>
+<script>import '../../nhan-vat/dashboard.js';</script>
+</NhanVat>

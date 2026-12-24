@@ -22,11 +22,11 @@ const DA_KE = [
   { slug: 'money-lab', ten: 'Money Lab', ta: 'Học tài chính cá nhân bằng cách làm, trên số liệu Việt Nam.', anh: lab, alt: 'Công cụ tính lãi kép của Money Lab', m: '#12a562' },
   { slug: 'bo-nao-thu-hai', ten: 'Bộ não thứ 2', ta: 'Nối những gì đã học, từ một ý trong bài viết đến một ví dụ trong video.', anh: doThi, alt: 'Đồ thị nối các khái niệm', m: '#7b4dff' },
   { slug: 'thu-vien-sach', ten: 'Thư viện sách', ta: 'Hơn 3.000 cuốn sách, tối nay đọc cuốn nào?', anh: sach, alt: 'Tủ sách Kinh điển', m: '#ffc533' },
+  { slug: 'bang-dieu-khien', ten: 'Dashboard', ta: 'Theo dõi và xử lý sự cố các dịch vụ AI trên nhiều máy.', anh: bang, alt: 'Dashboard theo dõi máy tính và các dịch vụ AI', m: '#16b8a6' },
 ];
 const SAP_KE = [
   { slug: 'slide-toi-video', ten: 'Từ slide tới video', ta: 'Tự động hóa các bước lặp lại khi làm video bài giảng.', anh: slide },
   { slug: 'ai-window-hub', ten: 'AI Window Hub', ta: 'Gom các cửa sổ AI về một chỗ.', anh: hub },
-  { slug: 'bang-dieu-khien', ten: 'Dashboard', ta: 'Theo dõi và xử lý sự cố các dịch vụ AI trên nhiều máy.', anh: bang },
 ];
 const daKe = new Set(DA_KE.map((d) => d.slug));
 const ba = await Promise.all([...DA_KE, ...SAP_KE].map(async ({ slug, ten, anh }) => ({

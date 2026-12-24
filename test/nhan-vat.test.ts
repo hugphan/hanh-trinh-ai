@@ -40,4 +40,13 @@ describe('trang theo hướng nhân vật', () => {
     for (const [, moc] of trang.matchAll(/href="#([\w-]+)"/g)) expect(trang).toContain(`id="${moc}"`);
     expect(trang).not.toMatch(/\.html"|\.\.\/hinh\//); // không sót đường dẫn của bản xem thử
   });
+
+  it('trang Dashboard: bốn cảnh có mã chuyển động, mã trỏ đúng chỗ, không sót đường dẫn của bản xem thử', () => {
+    const trang = readFileSync('src/pages/du-an/bang-dieu-khien.astro', 'utf8'), ma = readFileSync('src/nhan-vat/dashboard.js', 'utf8');
+    const goi = [...trang.matchAll(/data-canh="([\w-]+)"/g)].map((m) => m[1]);
+    expect(goi).toHaveLength(4);
+    for (const c of goi) expect(ma).toContain(`'${c}': {`);
+    for (const [, id] of ma.matchAll(/\$\('#([\w-]+)/g)) expect(trang).toContain(`id="${id}"`);
+    expect(trang + ma).not.toMatch(/\.html"|\.\.\/hinh\//);
+  });
 });
