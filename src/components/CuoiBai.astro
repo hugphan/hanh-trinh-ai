@@ -1,0 +1,40 @@
+---
+// Cuối mỗi bài dự án: thẻ sang bài kế và lời mời liên hệ. Sáu bài nối thành một vòng theo thứ tự VONG, bài còn nháp thì bỏ qua.
+// Thêm bài mới: thêm một dòng vào VONG.
+import { Image } from 'astro:assets';
+import lab from '../assets/nhan-vat/money-lab/ml-lab.jpg';
+import doThi from '../assets/nhan-vat/money-lab/bn-dothi.jpg';
+import slide from '../assets/nhan-vat/trang-chu/slide-video.jpg';
+import hub from '../assets/nhan-vat/trang-chu/hub.jpg';
+import bang from '../assets/nhan-vat/trang-chu/dashboard.jpg';
+import sach from '../assets/du-an/thu-vien-sach/kinh-dien.jpg';
+import { layDuAn } from '../lib/lay-du-an';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const VONG = [
+  { slug: 'money-lab', ten: 'Money Lab', ta: 'Muốn học về tiền, mình xây luôn một phòng thí nghiệm.', anh: lab, nen: '#0c7a48', chu: '#fff' },
+  { slug: 'bo-nao-thu-hai', ten: 'Bộ não thứ 2', ta: 'Nối những gì đã học, từ một ý trong bài viết đến một ví dụ trong video.', anh: doThi, nen: '#5a34d1', chu: '#fff' },
+  { slug: 'thu-vien-sach', ten: 'Thư viện sách', ta: 'Hơn 3.000 cuốn sách, tối nay đọc cuốn nào?', anh: sach, nen: '#ffc533', chu: '#1b2150' },
+  { slug: 'bang-dieu-khien', ten: 'Dashboard', ta: 'Quản lý từ xa nhiều AI, nhiều máy tính ở nhiều nơi.', anh: bang, nen: '#7cefdf', chu: '#1b2150' },
+  { slug: 'slide-toi-video', ten: 'Từ slide tới video', ta: 'Tự động hóa các bước lặp lại khi làm video bài giảng.', anh: slide, nen: '#23e074', chu: '#1b2150' },
+  { slug: 'ai-window-hub', ten: 'AI Window Hub', ta: 'Gom các cửa sổ AI về một chỗ.', anh: hub, nen: '#fe9ac4', chu: '#1b2150' },
+];
+const coBai = new Set((await layDuAn()).map((d) => d.id));
+const i = VONG.findIndex((d) => d.slug === slug);
+if (i < 0) throw new Error(`Bài ${slug} chưa có trong VONG`);
+const ke = [...VONG.slice(i + 1), ...VONG.slice(0, i)].find((d) => coBai.has(d.slug));
+---
+{ke && <a class="ke-tiep" href={`/du-an/${ke.slug}/`} style={`--nen:${ke.nen};--chu:${ke.chu}`}><div><p>Câu chuyện tiếp theo</p><h2>{ke.ten}</h2><p>{ke.ta}</p><span>Đọc câu chuyện</span></div><div class="anh"><Image src={ke.anh} width={Math.min(ke.anh.width, 1160)} alt="" format="webp" quality={85} loading="lazy" /></div></a>}
+<section class="moi" id="lien-he"><p>Bạn đang có một công việc tốn quá nhiều thời gian? Kể cho mình nghe nhé.</p><div><a class="gui" href="mailto:hungphan2804@gmail.com">Gửi email</a><a href="/ve-hung/">Về Hùng</a></div></section>
+<style>
+  .ke-tiep{background:var(--nen);color:var(--chu);text-decoration:none;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:52px var(--le) 0;height:380px;overflow:hidden}
+  .ke-tiep h2{margin:4px 0 10px}.ke-tiep p{margin:0}
+  .ke-tiep span{display:inline-block;margin-top:20px;background:var(--chu);color:var(--nen);font-weight:600;font-size:15px;padding:11px 20px;border-radius:40px}
+  .anh{align-self:start;background:#1b2150;padding:8px;border-radius:12px}.anh img{display:block;width:100%;height:auto;border-radius:5px}
+  .moi{background:#2340d9;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 56px;padding:44px var(--le)}
+  .moi p{margin:0;font-size:22px;line-height:1.4;font-weight:600;max-width:27em;text-wrap:balance}
+  .moi div{display:flex;align-items:center;gap:24px}.moi a{color:#fff;font-weight:600;font-size:15px;text-underline-offset:5px}
+  .moi .gui{background:#ffc533;color:#1b2150;text-decoration:none;padding:12px 22px;border-radius:40px}
+  .moi a:focus-visible{outline:3px solid #fff;outline-offset:4px}.ke-tiep:focus-visible{outline:4px solid #1b2150;outline-offset:-8px}
+  @media(max-width:800px){.ke-tiep{grid-template-columns:minmax(0,1fr);gap:28px;height:auto}.anh{height:190px;overflow:hidden;border-radius:12px 12px 0 0}.moi p{font-size:20px}}
+</style>

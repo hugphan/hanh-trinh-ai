@@ -1,8 +1,10 @@
 ---
 // Khung trang theo hướng nhân vật: cuộn tự nhiên, mỗi đoạn một dải màu. Trang nào dùng khung này thì khai ở src/nhan-vat/trang-rieng.js. `mau`: màu thanh trình duyệt trên điện thoại, lấy theo nền màn đầu.
 import DoLuot from '../components/DoLuot.astro';
-interface Props { title: string; description: string; mau?: string; trang?: 've-hung' }
-const { title, description, mau = '#0c7a48', trang } = Astro.props;
+interface Props { title: string; description: string; mau?: string; trang?: 've-hung'; chiaSe?: string }
+const { title, description, mau = '#0c7a48', trang, chiaSe = 'trang-chu' } = Astro.props;
+// Ảnh hiện ra khi gửi link qua Zalo, Facebook: public/chia-se/<chiaSe>.jpg, 1200x630, tạo bằng scripts/anh-chia-se.mjs
+const anhChiaSe = new URL(`/chia-se/${chiaSe}.jpg`, Astro.site);
 const tieuDe = title === 'Hành trình AI' ? title : `${title} · Hành trình AI`;
 ---
 <!doctype html>
@@ -14,6 +16,12 @@ const tieuDe = title === 'Hành trình AI' ? title : `${title} · Hành trình A
     <meta name="description" content={description} />
     <meta property="og:title" content={tieuDe} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={anhChiaSe} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" href={import.meta.env.DEV ? '/favicon-may-bay.svg' : '/favicon-robot.svg'} type="image/svg+xml" />
     <meta name="theme-color" content={mau} />
@@ -23,7 +31,12 @@ const tieuDe = title === 'Hành trình AI' ? title : `${title} · Hành trình A
     <DoLuot />
   </head>
   <body>
-    <header><a href="/">Hành trình AI</a><nav><a href="/#du-an">Dự án</a><a href="/ve-hung/" aria-current={trang === 've-hung' ? 'page' : undefined}>Về Hùng</a><slot name="muc" /></nav></header>
+    <header><a href="/">Hành trình AI</a><nav><a href="/#du-an">Dự án</a><a href="/ve-hung/" aria-current={trang === 've-hung' ? 'page' : undefined}>Về Hùng</a><slot name="muc"><a href="#lien-he">Liên hệ</a></slot></nav></header>
     <slot />
   </body>
 </html>
+<style is:global>
+  /* Điện thoại: giữ tên web ở góc trái để về trang chủ. Trang chủ tự ẩn vì đã có tên lớn. */
+  @media(max-width:800px){body>header{gap:12px}body>header>a{white-space:nowrap}body>header,body>header nav{font-size:15px}body>header nav{gap:14px;white-space:nowrap}}
+  @media(max-width:350px){body>header,body>header nav{font-size:14px}body>header nav{gap:10px}}
+</style>

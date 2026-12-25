@@ -1,0 +1,78 @@
+*{box-sizing:border-box;margin:0}body{font:400 16px/1.65 Lexend,sans-serif;color:#1b2150;background:#fff;overflow-x:hidden;--le:max(40px,calc(50vw - 580px));--xanh:#4fd89a;--vang:#ffbf38;--do:#ff7f87;--n-a:#fe9ac4;--n-b:#8dd7fe;--n-c:#fea473;--n-d:#d7c4fd;--n-e:#fed05e}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #2340d9;outline-offset:4px}img{display:block;width:100%;height:auto}ul{list-style:none;padding:0}button{font:inherit;color:inherit;cursor:pointer;border:0}
+h1,h2{font-weight:700;line-height:1.16;letter-spacing:-.025em;text-wrap:balance}h2{font-size:32px;margin-bottom:16px}p{text-wrap:pretty}p+p{margin-top:12px}
+.nut{display:inline-block;background:#fff;color:#0c7a48;font-weight:600;padding:12px 22px;font-size:15px;line-height:1.5;border-radius:40px}
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:22px var(--le);font-weight:600;font-size:15px}header a{text-decoration:none}nav{display:flex;gap:28px}
+.d{padding:76px var(--le)}.hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
+
+/* Màn đầu */
+.dau{background:var(--n-a);display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:40px;align-items:center;padding:88px var(--le) 48px;min-height:min(720px,82vh)}
+.ten{font-weight:600}h1{font-size:clamp(34px,2.9vw,46px);margin:14px 0 20px}h1 span{white-space:nowrap}.dau p:not(.ten){font-size:17px}
+.canh{position:relative}.lap{position:absolute;container-type:inline-size}
+.dau .nut{text-decoration:none;margin-top:24px;color:#1b2150}
+
+/* Cửa sổ AI thu nhỏ: dùng chung cho mọi khung */
+.w{--m:#d98a68;display:block;background:#262624;border:1px solid #55554f;border-radius:8px;overflow:hidden;color:#eee;text-align:left}
+.w.ChatGPT{--m:#6fa8ff;background:#1b1c1f}.w.Antigravity{--m:#62cf9a;background:#1b2028}
+.w .t{display:flex;align-items:center;gap:6px;padding:0 8px;height:22px;background:#ffffff12;font-size:12px;line-height:1;font-weight:600;color:var(--m);white-space:nowrap}.w .t::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--m);flex:none}
+.w .n{display:grid;gap:6px;padding:9px 8px}.w .n i{height:5px;border-radius:3px;background:#ffffff38;width:var(--r)}.w .n i:first-child{background:#ffffff70;justify-self:end}
+.o{display:block;width:100%;padding:0;background:none;text-align:left;font-size:13px;line-height:1.35;color:#e8e8e8;min-width:0}.o .w{aspect-ratio:3/2;margin-bottom:7px}.o b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.o:hover .w{border-color:#fff}button.o[aria-pressed=true] .w{outline:3px solid #2f8cff}
+.hub{background:#1e1e1e;color:#e8e8e8;border-radius:14px;overflow:hidden;font-size:14px;line-height:1.4}.hub .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#2c2c2c;padding:0 14px;height:46px;font-weight:600}
+.luoi{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;padding:16px}
+
+/* Màn đầu: ChatGPT ở trước, Claude khuất phía sau. Bản tĩnh là lúc đã mở Claude lên */
+#hoi{left:40.8%;top:2.2%;width:57.8%;height:59%}#hoi .w{position:absolute;border-radius:2cqw;border:1px solid #6b6b65;box-shadow:0 1cqw 4cqw #0008}#hoi .t{font-size:3.6cqw;height:8cqw;padding:0 3cqw;gap:1.6cqw}#hoi .t::before{width:2cqw;height:2cqw}
+#hoi .cl{left:4%;top:5%;width:84%;height:78%;z-index:2}#hoi .gp{left:6%;top:20%;width:90%;height:76%;z-index:1}#hoi.gpt .gp{z-index:3}
+.xq{display:block;padding:3.4cqw 4cqw;font-size:4.9cqw;line-height:1.3}.xq small{display:block;font-size:3.5cqw;color:#ffd264;font-weight:500;margin-bottom:1.6cqw}.xq b{font-weight:600}.xq span{display:flex;gap:2cqw;margin-top:3cqw;font-size:4cqw}.xq i{font-style:normal;font-weight:600;background:#ffd264;color:#1b2150;border-radius:1.6cqw;padding:1.4cqw 3.4cqw}.xq i+i{background:#ffffff26;color:#eee}
+.tn{height:calc(100% - 8cqw);display:grid;grid-template-rows:auto 1fr auto;gap:1.8cqw;padding:2.4cqw 4cqw;font-size:4.5cqw;line-height:1.3}#hoi .toi{font-size:inherit;margin:0}.tn .toi{justify-self:end;background:#ffffff24;border-radius:3cqw;padding:1.2cqw 3cqw}.tn .dap{display:grid;align-content:start;gap:1.7cqw}.tn .dap i{height:1.7cqw;border-radius:1cqw;background:#ffffff45;width:86%}.tn .dap i:nth-child(2){width:68%}.tn .dap i:nth-child(3){width:76%}.tn .go{border:1px solid #ffffff40;border-radius:3cqw;padding:1.2cqw 3cqw;min-height:8.4cqw;color:#fff}.tn .go span:empty::before{content:"Nhắn ChatGPT";color:#999}
+
+/* Hai bên cùng chờ */
+.cho{display:grid;grid-template-columns:1fr 1fr;position:relative}.cho>div{display:grid;grid-template-rows:auto 1fr;gap:28px;padding:64px 40px 40px;background:var(--n-b)}.cho>.noi{display:block;padding:0;background:none}.cho>div:nth-child(2){padding-left:var(--le)}.cho>div:nth-child(3){background:var(--n-c);padding-right:var(--le);padding-left:64px}
+.cho p{font-size:32px;font-weight:700;line-height:1.22;letter-spacing:-.02em;margin:0;min-height:2.44em;max-width:13em}.cho .canh{align-self:end;height:400px;width:fit-content;justify-self:center}.cho .canh img{height:100%;width:auto}
+.bien{left:11%;top:40.2%;width:61%;height:23%;display:grid;place-items:center}.bien button{background:#1b2150;color:#fff;font-weight:600;font-size:max(14px,9cqw);line-height:1.2;border-radius:3cqw;padding:.6em .9em;white-space:nowrap}.bien button:hover{background:#2340d9}.bien button:disabled{background:#0c7a48;cursor:default}
+
+.noi{position:absolute;inset:0;z-index:1;pointer-events:none}.noi svg{position:absolute;inset:0;width:100%;height:100%}.noi path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 13}.cho p,.cho .bien{position:relative;z-index:2}.cho .bien{position:absolute}
+.thiep{position:absolute;left:0;top:0;offset-rotate:0deg;offset-distance:100%;background:#fff;border-radius:9px;padding:8px 12px;font-size:14px;line-height:1.2;font-weight:600;white-space:nowrap;box-shadow:0 5px 14px #1b215040}.thiep.duoc{background:#0c7a48;color:#fff}.thiep.xong{background:#1b2150;color:#fff}
+.nghi{position:absolute;left:66%;top:1%;background:#fff;border-radius:22px;padding:10px 17px;font-size:16px;line-height:1.3;font-weight:600;white-space:nowrap}.nghi::before,.nghi::after{content:"";position:absolute;background:#fff;border-radius:50%;width:13px;height:13px;left:4px;bottom:-11px}.nghi::after{width:7px;height:7px;left:-5px;bottom:-19px}
+
+/* Từng cửa sổ, rồi một màn hình */
+.gom{background:#fff}.gom .hai{gap:40px 48px;grid-template-rows:auto auto;align-items:start}
+.gom .chu1{grid-area:1/1}.gom .chu2{grid-area:1/2}.ban,.gom .hub{grid-row:2;height:504px}
+.ban{background:#a9c4ee;border-radius:14px;position:relative;overflow:hidden}.ban .w{position:absolute;left:var(--x);top:var(--y);width:46%;height:44%;border-radius:10px;box-shadow:0 8px 20px #1b215055}.ban .w .t{height:30px;font-size:13px;padding:0 11px}.ban .w .n{padding:14px 12px;gap:9px}.ban .w .n i{height:7px}
+.ve{background:#4a4a4a;color:#fff;border-radius:8px;padding:7px 13px;font-size:13px;font-weight:500}.ve:hover{background:#666}
+.mot{padding:16px;height:calc(100% - 46px)}.mot .w{height:100%;border-radius:10px;font-size:15px;line-height:1.5}.mot .t{height:36px;font-size:14px;padding:0 14px}.mot .noi{padding:18px;display:grid;gap:14px}.mot .noi p{margin:0}.mot .toi{justify-self:end;background:#ffffff1c;border-radius:14px;padding:10px 14px;max-width:85%}
+
+/* Xếp theo ứng dụng */
+.tim{background:var(--n-d)}.tim .hai{align-items:center}.tim .canh{max-width:440px;margin-top:28px}.nhom{padding:14px 16px 16px}.nhom+.nhom{border-top:1px solid #3d3d3d}.nhom h3{font-size:14px;font-weight:600;margin-bottom:10px;line-height:1.3}.nhom .luoi{padding:0}
+.nhom .o small{display:inline-block;font-size:12px;line-height:1.3;color:#b9b9b9;padding:2px 0}.nhom .o.tr small{background:#ffd264;color:#1b2150;font-weight:600;border-radius:5px;padding:2px 7px}.nhom .o.tr .w{outline:3px solid #ffd264}.nhom .o .w{aspect-ratio:2/1}.nhom .o:not(.tr) .w{opacity:.5}
+
+/* Mỗi dự án một tab */
+.tab{background:#fff}.tab .hai{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}.tabs{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid #3d3d3d;flex-wrap:wrap}.tabs button{background:#333;border:1px solid #555;border-radius:9px;padding:9px 15px;font-weight:500;font-size:14px;color:#eee}.tabs button:hover{border-color:#999}.tabs button[aria-selected=true]{background:#0a6fe0;border-color:#0a6fe0;color:#fff}
+.tab .luoi{padding:20px 16px 24px}.tab .o{font-size:14px}.tab .w{aspect-ratio:4/3}.tab .w .t{height:28px;font-size:13px}.tab .w .n{padding:14px 10px;gap:9px}.tab .w .n i{height:7px}
+
+/* Tự nhìn từng ô */
+.nhin{background:var(--n-e);display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:40px;align-items:center}
+.tuong{left:26.4%;top:15.8%;width:72.3%;height:62.9%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2.2%;padding:2.2%;background:#1e1e1e}.tuong button{padding:0;background:none;min-width:0;min-height:0}.tuong .w{height:100%;border-radius:1.2cqw}.tuong .t{height:4.6cqw;font-size:2.4cqw;padding:0 1.4cqw;gap:1cqw}.tuong .t::before{width:1.3cqw;height:1.3cqw}.tuong .n{gap:1.3cqw;padding:1.7cqw 1.4cqw}.tuong .n i{height:1.1cqw}.tuong button:hover .w{border-color:#fff}
+.tuong .xin{justify-self:start;background:#ffffff30;border-radius:.8cqw;font-size:2.1cqw;line-height:1;padding:.9cqw 1.3cqw;font-weight:500}.tuong .thay .w{outline:.7cqw solid #ffd264}.tuong .thay .xin{background:#ffd264;color:#1b2150}
+.thu{font-weight:600;margin-top:20px;min-height:3.3em}
+
+
+
+@media(max-width:1000px) and (min-width:801px){.hai{gap:32px}.cho .canh{height:330px}.cho p{font-size:27px}}
+@media(max-width:800px){body{font-size:17px;--le:20px}nav{gap:20px;font-size:16px}h2{font-size:29px}.d{padding-block:56px}
+.dau{grid-template-columns:minmax(0,1fr);padding:84px 20px 32px;gap:28px;min-height:0}h1{font-size:35px}.hai,.tab .hai,.nhin{grid-template-columns:minmax(0,1fr);gap:28px}
+.cho{grid-template-columns:minmax(0,1fr)}.cho>div:nth-child(2),.cho>div:nth-child(3){padding:44px 20px 28px;gap:20px}.cho p{font-size:28px;min-height:0}.cho .canh{height:300px}
+.nghi{left:58%}
+.gom .hai{gap:24px;grid-template-rows:none}.gom .hai>*,.ban,.gom .hub{grid-area:auto!important}.ban{height:300px}.gom .hub{height:auto}.mot{height:340px}.ban+.chu2{margin-top:20px}.luoi{gap:14px 10px;padding:12px}.o{font-size:12px}
+.nhom{padding:12px}.tab .luoi{padding:14px 12px 18px}.tab .o{font-size:12px}.tab .w{aspect-ratio:1}.tab .hai>:last-child{order:-1}.tabs{padding:10px 12px}.tabs button{padding:11px 12px;font-size:13px}.ve{min-height:40px}
+.o b{white-space:normal}.o .w .t{padding:0 6px;gap:5px;font-size:11.5px}.nhom .o .w{aspect-ratio:3/2}.tabs{gap:6px}.tabs button{padding:11px 9px}.nhin .canh{margin-inline:-12px}}
+
+/* Chuyển động: canvas phủ lên ảnh; lớp .dong chỉ có khi máy cho phép chuyển động */
+.canh canvas{position:absolute;pointer-events:none}.canh.song>img{opacity:0}section{overflow-x:clip}[data-canh=wh-mo].song,[data-canh=wh-cho].song{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dong .xq{transition:opacity .2s}.lv{position:absolute;inset:8cqw 0 0;padding:5cqw 4cqw;display:grid;align-content:start;gap:3cqw;opacity:0;transition:opacity .2s}.lv i{height:2cqw;border-radius:1cqw;background:#ffffff45;width:80%;transform-origin:0 50%;animation:go 1.6s ease-out infinite}.lv i:nth-child(2){width:62%;animation-delay:.2s}.lv i:nth-child(3){width:88%;animation-delay:.4s}.lv i:nth-child(4){width:45%;animation-delay:.6s}@keyframes go{from{transform:scaleX(0)}45%,100%{transform:none}}
+#hoi.lam .xq{opacity:0}#hoi.lam .lv{opacity:1}.xq i,.nhan{transition:scale .12s}#hoi .nhan{scale:.93}#hoi .tro{width:6cqw;z-index:9;opacity:0;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .2s}#hoi .tro svg{width:100%;display:block}
+.dong #hoi.gpt .go span::after{content:"";display:inline-block;width:.4cqw;height:1.1em;background:#fff;vertical-align:-.2em;margin-left:.3cqw}
+.tro{position:absolute;z-index:999;left:50%;top:60%;transition:left .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1);pointer-events:none}.hub.bay{overflow:visible;position:relative;z-index:2}.hub.bay .dh{border-radius:14px 14px 0 0}
+.dong .nhom .o .w{transition:opacity .2s,outline-color .2s}.nhom .o.do:not(.tr) .w{opacity:1;outline:3px solid #fff}
+.dong #tuong .w{transition:border-color .2s}#tuong .do .w{border-color:#fff}.dong #tuong button:not(:has(.xin)) .n i:last-of-type{transform-origin:0 50%;animation:go 2.6s ease-out infinite}.dong #tuong button:nth-child(3n) .n i{animation-delay:.9s!important}.dong #tuong button:nth-child(3n+1) .n i{animation-delay:.4s!important}

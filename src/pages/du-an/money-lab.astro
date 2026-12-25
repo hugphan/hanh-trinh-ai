@@ -6,17 +6,16 @@ import NhanVat from '../../layouts/NhanVat.astro';
 import Anh from '../../nhan-vat/Anh.astro';
 import nen from '../../assets/nhan-vat/money-lab/ml-can-nen.jpg';
 import manh from '../../assets/nhan-vat/money-lab/ml-can-manh.webp';
+import CuoiBai from '../../components/CuoiBai.astro';
 import VideoSanPham from '../../components/VideoSanPham.astro';
-import { layDuAn } from '../../lib/lay-du-an';
 import '../../nhan-vat/money-lab.css';
 const nenCan = await getImage({ src: nen, format: 'webp', quality: 88 }), manhCan = { src: manh.src };
-const coBoNao = (await layDuAn()).some((d) => d.id === 'bo-nao-thu-hai');
 ---
-<NhanVat title="Money Lab" description="Muốn học về tiền, mình xây luôn một phòng thí nghiệm. Chuyện những lựa chọn khi làm Money Lab, web app học tài chính cá nhân.">
+<NhanVat chiaSe="money-lab" title="Money Lab" description="Muốn học về tiền, mình xây luôn một phòng thí nghiệm. Chuyện những lựa chọn khi làm Money Lab, web app học tài chính cá nhân.">
 <main>
+<VideoSanPham ten="money-lab" tua="Xem Money Lab chạy" ta="Đọc một ví dụ, thử bằng số của mình, rồi theo dõi tiền thật." nen="#0c7a48" />
 <section class="dau"><div class="loi"><p class="ten">Money Lab, từ tháng 7/2026 đến nay</p><h1>Muốn học về tiền, mình xây luôn một phòng thí nghiệm</h1><a class="nut v" href="https://moneylab.tech" target="_blank" rel="noopener">Mở Money Lab</a></div>
 <div class="may-tinh"><div class="man"><Anh ten="ml-lab" alt="Phòng Lab của Money Lab với công cụ tính lãi kép" ngay /></div><div class="chan"></div><div class="de"></div></div></section>
-<VideoSanPham ten="money-lab" tua="Xem Money Lab chạy" ta="Đọc một ví dụ, thử bằng số của mình, rồi theo dõi tiền thật." nen="#fff0ea" />
 
 <section class="d hai"><div class="nv nhan-anh anh-sau" data-canh="sach"><Anh ten="ml-vi-sao" alt="Nhân vật ngồi gãi đầu giữa những chồng sách báo" /></div><div><p>Mình muốn học lại về đầu tư. Bài viết và video thì không thiếu. Cái thiếu là một chỗ để học xong thì thử ngay, bằng chính số tiền của mình.</p><p>Thế là mình làm Money Lab. Đến giờ mình vẫn mở nó để học và quản lý các khoản đầu tư.</p><p>Phần code có AI viết cùng. Phần khó hơn là quyết định: nên làm gì, làm theo cách nào, và chịu mất gì để đổi lấy cái gì. Bài này kể về những quyết định đó.</p></div></section>
 
@@ -54,6 +53,6 @@ const coBoNao = (await layDuAn()).some((d) => d.id === 'bo-nao-thu-hai');
 <section class="d khoi"><div class="hai"><div><h2>Nhìn lại từ trên cao</h2><p>Money Lab giờ có bốn khối, mỗi khối lo một việc.</p><p>Tách như vậy nên thêm một bài học không đụng đến tiền của ai, và đổi một nguồn giá cũng không làm hỏng bài học nào.</p></div><ul class="bon"><li><b>Nội dung</b>Bài học, ví dụ, câu hỏi.</li><li><b>Máy tính</b>Các phép tính phía sau công cụ.</li><li><b>Dữ liệu của bạn</b>Ghi chú, tiến độ, tài sản.</li><li><b>Giá thị trường</b>Tự cập nhật, dùng chung cho mọi người.</li></ul></div></section>
 <section class="ket"><p>Mình bắt đầu vì muốn hiểu về tiền. Xây xong, mình hiểu thêm một điều nữa: code thì AI viết giúp được, còn nên làm gì và nên bỏ gì thì mình phải tự quyết. Phần đó mới tốn công nhất.</p><a class="nut" href="https://moneylab.tech" target="_blank" rel="noopener">Mở Money Lab</a></section>
 </main>
-{coBoNao && <a class="tiep" href="/du-an/bo-nao-thu-hai/"><div class="k"><div><p>Câu chuyện tiếp theo</p><h2>Bộ não thứ 2</h2><p>Nối những gì đã học, từ một ý trong bài viết đến một ví dụ trong video.</p><span class="nut v">Đọc câu chuyện</span></div><div class="man"><Anh ten="bn-dothi" alt="" /></div></div></a>}
+<CuoiBai slug="money-lab" />
 <script>import '../../nhan-vat/money-lab.js';</script>
 </NhanVat>

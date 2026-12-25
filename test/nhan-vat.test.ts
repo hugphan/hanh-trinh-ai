@@ -61,6 +61,30 @@ describe('trang theo hướng nhân vật', () => {
     expect(ma).not.toMatch(/\)\s*(\/\*[^*]*\*\/\s*)?\n\(\(\) =>/); // thiếu chấm phẩy trước (() => thì cả trang mất chuyển động
   });
 
+  it('trang AI Window Hub: năm cảnh có mã chuyển động, mã trỏ đúng chỗ, không sót đường dẫn của bản xem thử', () => {
+    const trang = readFileSync('src/pages/du-an/ai-window-hub.astro', 'utf8'), ma = readFileSync('src/nhan-vat/window-hub.js', 'utf8');
+    const goi = [...trang.matchAll(/data-canh="([\w-]+)"/g)].map((m) => m[1]);
+    expect(goi).toEqual(['wh-mo', 'wh-cho', 'wh-robot', 'wh-tim', 'wh-nhin']);
+    for (const c of goi) expect(ma).toContain(`'${c}': {`);
+    for (const [, id] of ma.matchAll(/\$\('#([\w-]+)/g)) expect(trang).toContain(`id="${id}"`);
+    expect(trang + ma).not.toMatch(/\.html"|\.\.\/hinh\//);
+    expect(ma).not.toMatch(/[^;}\s]\s*\n\(\(\) =>/); // thiếu chấm phẩy trước (() => thì cả trang mất chuyển động
+  });
+
+  it.each(TRANG_RIENG)('%s: video đứng trước màn đầu, cuối bài dùng CuoiBai, có ảnh chia sẻ', (p) => {
+    const trang = readFileSync(`src/pages/du-an/${p}.astro`, 'utf8');
+    expect(trang.indexOf(`<VideoSanPham ten="${p}"`)).toBeGreaterThan(0);
+    expect(trang.indexOf('<VideoSanPham')).toBeLessThan(trang.indexOf('<section class="dau'));
+    expect(trang).toContain(`<CuoiBai slug="${p}" />`);
+    expect(trang).toContain(`chiaSe="${p}"`);
+    expect(existsSync(`public/chia-se/${p}.jpg`)).toBe(true);
+  });
+
+  it('vòng "Câu chuyện tiếp theo" có đủ mọi bài', () => {
+    const ma = readFileSync('src/components/CuoiBai.astro', 'utf8');
+    expect([...ma.matchAll(/\{ slug: '([\w-]+)'/g)].map((m) => m[1]).sort()).toEqual([...TRANG_RIENG].sort());
+  });
+
   it('không còn ảnh slide thật của khách trong repo', () =>
     expect(readdirSync('src/assets/du-an/slide-toi-video').sort()).toEqual(['mau-sau.webp', 'mau-truoc.webp']));
 });

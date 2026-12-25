@@ -40,11 +40,11 @@ header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:s
 
 .khoi{background:#0c7a48;color:#fff}.bon{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bon li{background:#fff;color:#1b2150;border-radius:12px;padding:20px 22px}.bon b{display:block;font-size:21px;letter-spacing:-.02em;line-height:1.25;margin-bottom:6px}
 .ket{padding:64px var(--le)}.ket p{font-size:22px;line-height:1.5;font-weight:500;max-width:34em}.ket .nut{margin-top:26px}
-.tiep{background:#5a34d1;color:#fff;text-decoration:none;display:block;padding:52px var(--le) 0;overflow:hidden}.tiep .k{display:grid;grid-template-columns:1fr 1fr;gap:56px}.tiep h2{margin:4px 0 10px}.tiep .nut{margin:18px 0 52px}.tiep .man{margin-bottom:-60px}
+
 
 @media(max-width:1000px){.thu-tu{display:grid;justify-items:start;gap:14px}.thu-tu li+li{margin-left:0}.thu-tu li+li::before{left:24px;top:-14px;width:2px;height:14px}.may{padding:22px}.canh{padding-left:28px;padding-right:28px}.hai{gap:36px}}
-@media(max-width:800px){body{--le:20px;font-size:17px}h2{font-size:29px}header>a{display:none}nav{gap:20px}
-.d{padding-top:52px;padding-bottom:52px}.hai,.vi-du .hai,.giao-dien .hai,.dau,.hai-canh,.tiep .k{grid-template-columns:minmax(0,1fr);gap:28px}.hai-canh{gap:0}.dau{min-height:0;padding-top:84px;gap:20px}.dau .loi{padding-bottom:12px}h1{font-size:37px}
+@media(max-width:800px){body{--le:20px;font-size:17px}h2{font-size:29px}nav{gap:20px}
+.d{padding-top:52px;padding-bottom:52px}.hai,.vi-du .hai,.giao-dien .hai,.dau,.hai-canh{grid-template-columns:minmax(0,1fr);gap:28px}.hai-canh{gap:0}.dau{min-height:0;padding-top:84px;gap:20px}.dau .loi{padding-bottom:12px}h1{font-size:37px}
 .canh,.canh:first-child,.canh:last-child{padding:28px 20px 44px}.bd{height:240px;margin-right:104px}.truc{margin-right:104px}.nh{width:98px;left:calc(100% + 8px)}.nh b{font-size:17px}
-.anh-sau{order:2}.bon{gap:10px}.bon li{padding:16px}.bon b{font-size:18px}.ket p{font-size:20px}.tiep .nut{margin-bottom:16px}.tiep .man{margin-bottom:-40px}}
+.anh-sau{order:2}.bon{gap:10px}.bon li{padding:16px}.bon b{font-size:18px}.ket p{font-size:20px}}
 @media(max-width:480px){.bon{grid-template-columns:1fr}.chu-giai{flex-direction:column;gap:4px}}

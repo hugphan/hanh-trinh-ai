@@ -3,13 +3,13 @@
 // Chữ gốc: bai-nhap/bo-nao-thu-hai.md ở monorepo. Kiểu và chuyển động: src/nhan-vat/bo-nao.css, bo-nao.js.
 import { Image } from 'astro:assets';
 import NhanVat from '../../layouts/NhanVat.astro';
+import CuoiBai from '../../components/CuoiBai.astro';
 import VideoSanPham from '../../components/VideoSanPham.astro';
 import Anh from '../../nhan-vat/Anh.astro';
 import dung from '../../assets/nhan-vat/ve-hung/vh-quay-phim.webp';
 import '../../nhan-vat/bo-nao.css';
 ---
-<NhanVat title="Bộ não thứ 2" description="Từ những ghi chú rời rạc đến một hệ thống kiến thức: mình cùng AI nạp video khóa học vào Obsidian và nối các khái niệm với nhau." mau="#5a34d1">
-<a slot="muc" href="/#lien-he">Liên hệ</a>
+<NhanVat chiaSe="bo-nao-thu-hai" title="Bộ não thứ 2" description="Từ những ghi chú rời rạc đến một hệ thống kiến thức: mình cùng AI nạp video khóa học vào Obsidian và nối các khái niệm với nhau." mau="#5a34d1">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="b1" viewBox="0 0 320 200"><rect width="320" height="200" fill="#3b2a78"/><rect x="34" y="20" width="252" height="138" rx="5" fill="#fff"/><path d="M48 140H264" stroke="#1b2150" stroke-width="4" stroke-linecap="round"/><rect x="58" y="106" width="34" height="34" rx="3" fill="#8f7be0"/><rect x="112" y="90" width="34" height="50" rx="3" fill="#8f7be0"/></symbol>
 <symbol id="b2" viewBox="0 0 320 200"><use href="#b1"/><rect x="166" y="74" width="34" height="66" rx="3" fill="#8f7be0"/></symbol>
@@ -17,10 +17,10 @@ import '../../nhan-vat/bo-nao.css';
 <symbol id="ng" viewBox="0 0 90 170"><circle cx="45" cy="30" r="25" fill="#17132e"/><path d="M4 170V98q0-36 41-36t41 36v72z" fill="#17132e"/></symbol>
 </defs></svg>
 <main>
+<VideoSanPham ten="bo-nao-thu-hai" tua="Xem bộ não chạy" ta="Từ một video học tới bài ghi chép nối với những gì đã biết." nen="#5a34d1" />
 <section class="dau"><div class="loi"><p class="ten">Bộ não thứ 2, từ tháng 7 đến tháng 10/2026</p><h1>Second Brain: Từ những ghi chú rời rạc đến một hệ thống kiến thức</h1></div>
 <div class="mang" id="dt-dau" role="img" aria-label="Nhân vật đứng giữa các ghi chú trôi rời rạc, rồi những ghi chú cùng một ý tự nối vào khái niệm chung"><div class="ng"><Image src={dung} alt="" format="webp" quality={90} loading="eager" fetchpriority="high" /></div></div></section>
 
-<VideoSanPham ten="bo-nao-thu-hai" tua="Xem bộ não chạy" ta="Từ một video học tới bài ghi chép nối với những gì đã biết." nen="#efeaff" />
 
 <section class="d"><div class="hai"><div class="quanh nhan-anh anh-sau"><div class="nv" data-canh="ngoi"><Anh ten="bn-ngoi" alt="Nhân vật ngồi gãi đầu, chung quanh là video khóa học, video YouTube, bài viết và blog" /></div>
 <ul aria-hidden="true">
@@ -62,6 +62,6 @@ import '../../nhan-vat/bo-nao.css';
 
 <section class="ket"><div class="hai tren"><p>Kết quả là một kho kiến thức trên Obsidian, có ghi chép, hình ảnh, nguồn đối chiếu và các trang khái niệm liên kết với nhau. Mình có thể đọc lại từng khóa như sách, hoặc bắt đầu từ một khái niệm rồi đi qua những nguồn cùng bàn về nó.</p><p style="margin:0">Mỗi lần nạp thêm tài liệu, công việc còn bao gồm quay lại bổ sung những trang đã có. Đó là cách kho kiến thức tiếp tục lớn lên mà vẫn giữ được các mối liên hệ.</p></div><div id="do-thi" data-nhan="Đồ thị minh họa: 37 khái niệm marketing phổ biến nối với nhau"></div><p class="doc" id="doc" aria-live="polite">Rê chuột hoặc chạm vào một bong bóng để xem nó nối với đâu. Kéo đi thử cũng được.</p><p class="ghi">Đồ thị minh họa bằng các khái niệm marketing phổ biến, không phải kho thật của mình.</p></section>
 </main>
-<a class="tiep" href="/du-an/money-lab/"><div class="k"><div><p>Câu chuyện khác</p><h2>Money Lab</h2><p>Muốn học về tiền, mình xây luôn một phòng thí nghiệm.</p><span class="nut">Đọc câu chuyện</span></div><div class="man"><Anh ten="ml-lab" alt="" /></div></div></a>
+<CuoiBai slug="bo-nao-thu-hai" />
 <script>import '../../nhan-vat/bo-nao.js';</script>
 </NhanVat>

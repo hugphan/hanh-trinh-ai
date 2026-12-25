@@ -3,8 +3,8 @@
 // Kiểu và chuyển động: src/nhan-vat/slide-video.css, slide-video.js. Ảnh cảnh giữ nguyên kích thước vì toạ độ chuyển động tính theo ảnh.
 // Slide, lời giảng và timeline trong hình là nội dung tự đặt, không lấy từ bài giảng thật của khách.
 import NhanVat from '../../layouts/NhanVat.astro';
+import CuoiBai from '../../components/CuoiBai.astro';
 import VideoSanPham from '../../components/VideoSanPham.astro';
-import Anh from '../../nhan-vat/Anh.astro';
 import khung from '../../assets/nhan-vat/slide-video/a-khung.webp';
 import lamTay from '../../assets/nhan-vat/slide-video/b-lam-tay.webp';
 import baoXong from '../../assets/nhan-vat/slide-video/d-bao-xong.webp';
@@ -12,18 +12,17 @@ import duyet from '../../assets/nhan-vat/slide-video/g-duyet.webp';
 import giangVien from '../../assets/nhan-vat/slide-video/giang-vien.webp';
 import '../../nhan-vat/slide-video.css';
 ---
-<NhanVat title="Từ slide tới video" description="Từ căn chỉnh slide đến dựng video bài giảng bằng AI: mình chia công việc hai ngày thành từng bước, để AI làm phần lặp lại còn mình giữ phần quyết định." mau="#23e074">
-<a slot="muc" href="/#lien-he">Liên hệ</a>
+<NhanVat chiaSe="slide-toi-video" title="Từ slide tới video" description="Từ căn chỉnh slide đến dựng video bài giảng bằng AI: mình chia công việc hai ngày thành từng bước, để AI làm phần lặp lại còn mình giữ phần quyết định." mau="#23e074">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="hinh" viewBox="0 0 130 100" preserveAspectRatio="none"><rect width="130" height="100" rx="6" fill="#a9dcff"/><circle cx="96" cy="28" r="14" fill="#ffc52e"/><path d="M0 88L40 38L74 88Z" fill="#2fb36b"/><path d="M46 88L86 52L130 88Z" fill="#46cf83"/><path d="M0 84H130V94Q130 100 124 100H6Q0 100 0 94Z" fill="#0c6b40"/></symbol>
 <symbol id="mt" viewBox="0 0 30 20"><path d="M2 10H26M18 3L26 10L18 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#3ecf7c"/><path d="M5.5 10.4L8.8 13.5L14.6 7" fill="none" stroke="#14183a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <main>
+<VideoSanPham ten="slide-toi-video" tua="Xem hai công cụ chạy" ta="Căn một slide mẫu, rồi dựng một bài giảng thật 24 phút." nen="#23e074" />
 <section class="dau"><div><p class="ten">Từ slide tới video, từ tháng 7 đến tháng 11/2026</p><h1>Từ căn chỉnh slide đến dựng video bài giảng bằng AI</h1><p>Mình có một khách hàng đặt làm video bài giảng. Mỗi bài, khách hàng gửi cho mình một bộ slide PowerPoint và video giảng viên quay trên phông xanh, giảng theo nội dung của bộ slide đó.</p><p>Công việc của mình là ghép hai thứ lại với nhau, sao cho giảng viên xuất hiện ở một vị trí phù hợp trên màn hình và nội dung slide hiển thị đúng lúc giảng viên nói đến.</p></div>
 <div class="canh khung169" data-canh="sv-mo"><div class="chu" aria-hidden="true"><h3>Phần 1: Lý thuyết</h3><ul><li>Khái niệm quan trọng cần nhớ trước khi làm bài tập</li><li>Công thức và cách áp dụng vào từng dạng bài</li></ul><i></i><i></i><i></i><i></i></div><img src={khung.src} width={khung.width} height={khung.height} fetchpriority="high" alt="Khung hình 16:9: chữ của slide dồn sang trái, giảng viên đứng giảng ở phần ba bên phải, không che mất chữ"></div></section>
 
-<VideoSanPham ten="slide-toi-video" tua="Xem hai công cụ chạy" ta="Căn một slide mẫu, rồi dựng một bài giảng thật 24 phút." nen="#fff4d6" />
 
 <section class="d tay"><div class="hai"><div><p class="lon">Nghe thì khá đơn giản.</p><p>Nhưng trước khi bắt tay vào dựng video, mình phải dành từ một đến hai tiếng chỉ để căn chỉnh lại PowerPoint. Slide ban đầu được thiết kế để trình chiếu toàn màn hình, giờ phải sắp xếp lại toàn bộ chữ, hình ảnh và bảng biểu để chừa chỗ cho giảng viên.</p><p>Đến khi mở Premiere lên, mình lại ngồi nghe từng đoạn, tìm slide tương ứng rồi kéo vào đúng thời điểm trên timeline.</p><p>Một video bài giảng dài một tiếng thường mất khoảng hai ngày để hoàn thành.</p></div>
 <div class="canh" data-canh="sv-tay"><img src={lamTay.src} width={lamTay.width} height={lamTay.height} loading="lazy" alt="Hùng đeo tai nghe, chống cằm mệt mỏi trước màn hình dựng video, bên cạnh là chồng slide cao"><div class="bang" id="bang-tay" aria-hidden="true"><div><div class="sl"><div><i></i><i></i><i style="width:88%"></i><i style="width:64%"></i></div></div><div class="h"><b style="--w:5;background:#7f8df0"></b><b style="--w:3;background:#7f8df0"></b><b style="--w:6;background:#7f8df0"></b></div><div class="h"><b style="--w:2;background:#fff"></b><b style="--w:3;background:#fff"></b><b style="--w:9;border:.4cqw dashed #7f8df0"></b></div></div></div></div></div></section>
@@ -55,6 +54,6 @@ import '../../nhan-vat/slide-video.css';
 <section class="d ai"><div class="hai"><div><h2>AI đã thay thế được mình chưa?</h2><p>Sau khi tự động hóa phần lớn quy trình, mình nhận ra có một việc AI vẫn chưa thể làm thay mình. Đó là quyết định thế nào mới là một sản phẩm đạt yêu cầu.</p><p>Một slide có thể đúng hết các thông số mà vẫn khó đọc. Một điểm chuyển slide có thể khớp từng từ với lời giảng nhưng lại khiến người xem cảm thấy hụt hẫng vì giảng viên chưa nói hết ý.</p><p>Để nhận ra những điều đó, mình vẫn cần đến kinh nghiệm của một editor.</p><p>Vì vậy, ở mỗi công đoạn, mình đều giữ lại một bước kiểm duyệt. Kết quả của AI phải được mình kiểm tra và chấp nhận trước khi trở thành đầu vào cho công đoạn tiếp theo.</p><p>AI giúp mình làm phần lớn những công việc tay chân và tăng tốc độ làm việc lên rất nhiều. Nhưng người quyết định điều gì là đúng, điều gì cần sửa và sản phẩm đã đủ tốt để gửi cho khách hàng hay chưa vẫn là mình.</p></div>
 <div class="canh" data-canh="sv-duyet"><img src={duyet.src} width={duyet.width} height={duyet.height} loading="lazy" alt="Robot đưa khay slide, Hùng kiểm tra rồi đóng dấu từng tấm"></div></div></section>
 </main>
-<a class="tiep" href="/du-an/money-lab/"><div class="k"><div><p>Câu chuyện khác</p><h2>Money Lab</h2><p>Muốn học về tiền, mình xây luôn một phòng thí nghiệm.</p><span class="nut">Đọc câu chuyện</span></div><div class="man"><Anh ten="ml-lab" alt="" /></div></div></a>
+<CuoiBai slug="slide-toi-video" />
 <script>import '../../nhan-vat/slide-video.js';</script>
 </NhanVat>

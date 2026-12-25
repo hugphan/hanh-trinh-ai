@@ -1,21 +1,28 @@
 ---
-// Video giới thiệu sản phẩm đặt sau màn đầu của bài. Ảnh bìa đã có sẵn lớp phủ đen và tiêu đề (am-thanh/bia.py), nút play vẽ ở đây. File nằm ở public/video/<ten>.mp4 và <ten>.webp, nguồn dựng ở monorepo video-san-pham/.
+// Video giới thiệu sản phẩm đặt ĐẦU bài, trước màn đầu, gần kín màn hình (Hùng chốt 2026-12-26). `nen` lấy đúng màu màn đầu để thanh trên, video và màn đầu liền một khối. Ảnh bìa đã có sẵn lớp phủ đen và tiêu đề (am-thanh/bia.py), nút play vẽ ở đây. File nằm ở public/video/<ten>.mp4 và <ten>.webp, nguồn dựng ở monorepo video-san-pham/.
 // gon: chỉ hiện khung video, dùng trong thẻ dự án ở trang chủ.
 interface Props { ten: string; tua: string; ta: string; nen?: string; gon?: boolean }
 const { ten, tua, ta, nen = 'none', gon = false } = Astro.props;
+// Chữ trắng trên nền đậm, chữ xanh đậm trên nền sáng
+const [r, g, b] = (nen.match(/[\da-f]{2}/gi) ?? ['ff', 'ff', 'ff']).map((x) => parseInt(x, 16));
+const chu = r * 0.3 + g * 0.59 + b * 0.11 < 128 ? '#fff' : '#1b2150';
 ---
-<section class:list={['vsp', gon && 'gon']} style={`--nen:${nen}`}>
-  {!gon && <div><h2>{tua}</h2><p>{ta}</p></div>}
-  <div class="khung"><video controls playsinline preload="none" poster={`/video/${ten}.webp?v=2`} width="1920" height="1080" aria-label={`${tua}. ${ta}`}><source src={`/video/${ten}.mp4`} type="video/mp4" /></video><button type="button" hidden aria-label="Xem video"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z" fill="currentColor" /></svg></button></div>
+<section class:list={['vsp', gon && 'gon']} style={`--nen:${nen};--chu:${chu}`}>
+  <div class="khung"><video controls playsinline preload="none" poster={`/video/${ten}.webp?v=3`} width="1920" height="1080" aria-label={`${tua}. ${ta}`}><source src={`/video/${ten}.mp4?v=3`} type="video/mp4" /></video><button type="button" hidden aria-label="Xem video"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z" fill="currentColor" /></svg></button></div>
+  {!gon && <a class="xuong" href="#vao-bai">Đọc câu chuyện <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2 7.5 7 12.5l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>}
+  {!gon && <span id="vao-bai"></span>}
 </section>
 <style>
-  .vsp{background:var(--nen);color:#1b2150;padding:60px var(--le) 68px}
-  .vsp>div:not(.khung){display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-bottom:22px}.vsp h2{margin:0}.vsp p{margin:0}
+  /* Cao vừa màn hình trừ thanh trên và một dải hé phần đọc bên dưới, để biết còn cuộn được */
+  .vsp{background:var(--nen);padding:66px 40px 0;margin-bottom:-1px}
+  .xuong{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:20px auto 0;padding:8px 14px;color:var(--chu);font-weight:600;font-size:15px;line-height:1.5;text-decoration:none;border-radius:30px}.xuong svg{width:13px}.xuong:hover{text-decoration:underline;text-underline-offset:5px}.xuong:focus-visible{outline:3px solid var(--chu)}
+  .vsp:not(.gon) .khung{width:min(100%,max(320px,calc((100svh - 150px)*16/9)));margin:auto}
+  .vsp:not(.gon)~:global(.dau){padding-top:32px}
   video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#1b2150}
   .khung{position:relative}button{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(68px,9vw,116px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:#ffc533;color:#1b2150;cursor:pointer;transition:transform .15s,background .15s}button svg{width:34%;margin-left:9%}button:hover,video:hover+button{background:#fff;transform:translate(-50%,-50%) scale(1.06)}button[hidden]{display:none}button:focus-visible{outline:4px solid #fff;outline-offset:4px}
   .vsp.gon{padding:0}.vsp.gon video{width:100%;margin:0;border-radius:14px}
   video:focus-visible{outline:3px solid #2340d9;outline-offset:4px}
-  @media(max-width:800px){.vsp{padding-block:44px}video{border-radius:0;width:calc(100% + 2*var(--le));margin-inline:calc(-1*var(--le))}}
+  @media(max-width:800px){.vsp{padding-inline:0}.xuong{display:none}video{border-radius:0}.vsp:not(.gon)~:global(.dau){padding-top:32px}}
 </style>
 <script>
   // Video luôn có tiếng (Hùng chốt 2026-12-24): lần đầu đứng ở ảnh bìa, người xem bấm mới phát.

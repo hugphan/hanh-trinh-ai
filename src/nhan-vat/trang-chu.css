@@ -53,3 +53,5 @@ main.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;
 @media(max-width:800px){.da h3 a::after{top:44px}}
 /* Thẻ có video ở mục Sắp kể */
 .ds .co-video{display:block;grid-column:1/-1;max-width:860px}.ds .co-video .khung{display:block}.ds .co-video h3{margin-top:18px}
+/* Không còn dự án nào ở mục Sắp kể thì lưới dự án tự chừa khoảng trước dải cuối */
+main.k:has(+.ve){padding-bottom:88px}@media(max-width:800px){main.k:has(+.ve){padding-bottom:64px}}

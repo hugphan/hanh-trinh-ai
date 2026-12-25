@@ -1,0 +1,41 @@
+---
+// Trang AI Window Hub (Hùng duyệt 2026-12-26). Chữ sửa ở file này, bản gốc ở bai-nhap/ai-window-hub.md.
+// Kiểu và chuyển động: src/nhan-vat/window-hub.css, window-hub.js. Ảnh cảnh giữ nguyên kích thước vì toạ độ chuyển động tính theo ảnh.
+// Các cửa sổ trong trang là dữ liệu mẫu, vẽ theo app thật.
+import NhanVat from '../../layouts/NhanVat.astro';
+import moDau from '../../assets/nhan-vat/window-hub/a-mo-dau.webp';
+import minhCho from '../../assets/nhan-vat/window-hub/b-minh-cho.webp';
+import robotCho from '../../assets/nhan-vat/window-hub/b-robot-cho.webp';
+import tim from '../../assets/nhan-vat/window-hub/c-tim.webp';
+import nhin from '../../assets/nhan-vat/window-hub/d-nhin.webp';
+import CuoiBai from '../../components/CuoiBai.astro';
+import VideoSanPham from '../../components/VideoSanPham.astro';
+import '../../nhan-vat/window-hub.css';
+---
+<NhanVat chiaSe="ai-window-hub" title="AI Window Hub" description="Mình ngồi chờ AI làm xong, còn AI thì chờ mình bấm Cho phép. Đây là chuyện mình làm AI Window Hub để gom các cửa sổ AI về một màn hình." mau="#fe9ac4">
+<main>
+<VideoSanPham ten="ai-window-hub" tua="Xem AI Window Hub chạy" ta="Gom các cửa sổ về một chỗ, rồi tìm đúng cửa sổ đang chờ mình." nen="#fe9ac4" />
+<section class="dau"><div><p class="ten">AI Window Hub</p><h1>Sao mãi mà AI <span>chưa làm xong?</span></h1><p>Trong lúc chờ Claude làm xong một việc, mình thường chuyển sang ChatGPT để làm việc khác. Một lúc sau quay lại, mình mới thấy Claude đang hỏi có được phép mở một thư mục hay không.</p><a class="nut" href="/thu/ai-window-hub/">Dùng thử AI Window Hub</a></div>
+<div class="canh" data-canh="wh-mo"><img src={moDau.src} width={moDau.width} height={moDau.height} fetchpriority="high" alt="Hùng ngồi gõ laptop trước một màn hình lớn. Hùng đang nhắn ChatGPT, mở cửa sổ Claude nằm khuất phía sau lên mới thấy Claude đang xin phép"><div class="lap" id="hoi" aria-hidden="true"><div class="w Claude cl"><span class="t">Claude</span><div class="xq"><small>Đã chờ 12 phút</small><b>Cho phép Claude mở thư mục “Dự án”?</b><span><i>Cho phép</i><i>Từ chối</i></span></div></div><div class="w ChatGPT gp"><span class="t">ChatGPT</span><div class="tn"><p class="toi">Viết lời mời sinh nhật</p><div class="dap"><i></i><i></i><i></i></div><div class="go"><span></span></div></div></div></div></div></section>
+
+
+<section class="cho"><div class="noi" aria-hidden="true"><svg><path/></svg><span class="thiep">Cho phép nhé?</span><span class="thiep">Cho phép nhé?</span><span class="thiep">Cho phép nhé?</span></div><div><p>Mình thì ngồi chờ kết quả.</p><div class="canh" data-canh="wh-cho"><img src={minhCho.src} width={minhCho.width} height={minhCho.height} loading="lazy" alt="Hùng ngồi chống cằm nhìn đồng hồ, dưới chân ghế là mấy tờ xin phép Claude gửi sang"><span class="nghi">Xong chưa nhỉ?</span></div></div>
+<div><p>Còn Claude thì chờ mình bấm “Cho phép”.</p><div class="canh" data-canh="wh-robot"><img src={robotCho.src} width={robotCho.width} height={robotCho.height} loading="lazy" alt="Một chú robot ngồi ghế, giơ tấm bảng xin phép"><div class="lap bien" id="bien"><button>Cho phép</button></div></div></div></section>
+
+<section class="d gom"><div class="hai"><p class="chu1">Mình dùng cùng lúc Claude, ChatGPT và Antigravity. Mỗi ứng dụng lại mở vài cửa sổ, mỗi nơi thông báo một kiểu. Muốn biết bên nào đang làm, bên nào cần mình trả lời, mình cứ phải mở từng cửa sổ lên xem.</p>
+<div class="ban" id="ban" role="img" aria-label="Màn hình máy tính với chín cửa sổ AI chồng lên nhau"></div>
+<p class="chu2" style="margin-top:0">Thế là mình làm AI Window Hub để gom các cửa sổ về một màn hình. Mỗi cửa sổ thu nhỏ thành một ô. Muốn làm tiếp ở đâu, mình bấm vào ô đó.</p>
+<div class="hub" id="hub"></div></div></section>
+
+<section class="d tim"><div class="hai"><div><h2>Gom lại rồi vẫn phải tìm</h2><p>Ban đầu, mình xếp các cửa sổ của cùng một ứng dụng cạnh nhau.</p><p>Nhưng một dự án mình có thể làm với cả Claude lẫn ChatGPT. Muốn xem dự án đó đến đâu rồi, mình vẫn phải tìm một lượt bên Claude, rồi lại tìm bên ChatGPT.</p><div class="canh" data-canh="wh-tim"><img src={tim.src} width={tim.width} height={tim.height} loading="lazy" alt="Hùng cầm kính lúp soi giữa các khung cửa sổ"></div></div>
+<div class="hub" id="theo-app" role="img" aria-label="Cửa sổ xếp theo ứng dụng: ba cửa sổ của dự án Dashboard nằm rải ở ba nhóm Claude, ChatGPT và Antigravity"></div></div></section>
+
+<section class="d tab"><div class="hai"><div class="hub"><div class="dh">AI Window Hub</div><div class="tabs" role="tablist" aria-label="Dự án"></div><div class="luoi" id="theo-du-an" role="tabpanel"></div></div>
+<div><p>Thế là mình đổi cách xếp. Mỗi dự án có một tab riêng. Bấm vào tên dự án là thấy các cửa sổ liên quan nằm cạnh nhau.</p></div></div></section>
+
+<section class="d nhin"><div><p>Giờ mình có thể nhìn một lượt xem các AI đang làm gì. Còn để biết cửa sổ nào đang chờ mình bấm “Cho phép”, mình vẫn phải tự nhìn từng ô. Đấy là việc tiếp theo mình muốn Hub làm giúp.</p><p class="thu" aria-live="polite">Bạn thử tìm xem ô nào đang chờ.</p></div>
+<div class="canh" data-canh="wh-nhin"><img src={nhin.src} width={nhin.width} height={nhin.height} loading="lazy" alt="Hùng chống cằm, nheo mắt nhìn một màn hình lớn đầy cửa sổ"><div class="lap tuong" id="tuong"></div></div></section>
+</main>
+<CuoiBai slug="ai-window-hub" />
+<script>import '../../nhan-vat/window-hub.js';</script>
+</NhanVat>

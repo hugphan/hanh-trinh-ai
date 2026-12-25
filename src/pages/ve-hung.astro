@@ -26,8 +26,7 @@ import '../nhan-vat/ve-hung.css';
 // Bài còn nháp thì bản công khai chỉ ghi "sắp kể", không có liên kết
 const coBai = new Set((await layDuAn()).map((d) => d.id));
 ---
-<NhanVat title="Về Hùng" description="Mình là Hùng, làm AI Automation. Mình tìm hiểu cách công việc vận hành, tìm ra điểm chưa hợp lý và xây dựng giải pháp để mọi thứ đơn giản hơn." mau="#7bcbfd" trang="ve-hung">
-<a slot="muc" href="#lien-he">Liên hệ</a>
+<NhanVat chiaSe="ve-hung" title="Về Hùng" description="Mình là Hùng, làm AI Automation. Mình tìm hiểu cách công việc vận hành, tìm ra điểm chưa hợp lý và xây dựng giải pháp để mọi thứ đơn giản hơn." mau="#7bcbfd" trang="ve-hung">
 <main>
 <section class="dau"><div><h1>Chào, mình là Hùng</h1><p class="nghe">AI Automation</p><p>Mình thích tìm hiểu cách mọi thứ vận hành, tìm ra những điểm chưa hợp lý và xây dựng giải pháp để công việc trở nên đơn giản hơn.</p><p>AI và tự động hóa là hai công cụ mình sử dụng để làm điều đó.</p><a class="nut" href="#cach-lam">Khám phá cách mình làm việc</a></div>
 <div class="canh" data-canh="mo-dau" data-manh={[aSau, aGiay].map((m) => m.src).join(" ")}><img src={moDau.src} width={moDau.width} height={moDau.height} fetchpriority="high" alt="Hùng chống cằm, chỉ vào bước đang bị kẹt giấy trong một mô hình quy trình" /></div></section>
